@@ -19,16 +19,23 @@ window.SITE = {
   // Palabras que se alternan con el lema en la cinta bajo el hero
   tickerWords: ["Constancia", "Sacrificio", "Código limpio", "Trabajo en equipo"],
 
+  // Frase larga del manifiesto (sección de la firma). Las palabras entre
+  // *asteriscos* se resaltan con el degradado.
+  manifesto:
+    "Detrás de cada línea que funciona hay *cien que fallaron.* Noches que nadie vio, planes que aparqué y la misma pregunta de siempre: *¿y si lo intento una vez más?* No creo en los atajos. Creo en volver cada día *un poco mejor que ayer,* porque el esfuerzo no se ve… *hasta que se nota.*",
+
   hero: {
     kicker: "Disponible para prácticas · 2027", // TODO: confirma qué buscas y cuándo
     headline:
       "Ingeniero informático en formación, rama de Tecnologías de la Información. Construyo webs rápidas, accesibles y con carácter.",
     image: {
-      src: "assets/img/hero-cutout.webp",
-      srcSmall: "assets/img/hero-cutout-800.webp",
-      width: 722,
-      height: 1232,
-      alt: "Marcos Heredia Cerro, de perfil, con camisa azul marino",
+      src: "assets/img/hero-front.webp",
+      srcSmall: "assets/img/hero-front-640.webp",
+      android: "assets/img/hero-android.webp",
+      androidSmall: "assets/img/hero-android-640.webp",
+      width: 1086,
+      height: 1222,
+      alt: "Marcos Heredia Cerro de frente, con camiseta negra",
     },
   },
 
