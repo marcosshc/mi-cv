@@ -56,12 +56,12 @@ window.SITE = {
     {
       year: "2025",
       title: "Rama de Tecnologías de la Información",
-      text: "Elijo TI: redes, sistemas, servicios web. Primer gran proyecto en equipo: un clon de Spotify.", // TODO: confirma el proyecto
+      text: "Elijo TI: redes, sistemas y servicios. Construyo Spotifice, un sistema distribuido de streaming de música en Python.",
     },
     {
       year: "2026",
       title: "4º curso · primer cliente real",
-      text: "Diseñamos y desarrollamos en equipo la web del Club Balonmano Pozuelo de Calatrava.",
+      text: "Desarrollamos en un equipo de cinco la plataforma web y la tienda del Club Balonmano Pozuelo de Calatrava.",
     },
     {
       year: "2027",
@@ -71,34 +71,48 @@ window.SITE = {
   ],
 
   // Hall of Fame (fase 3)
+  // Los repos de Spotifice y Balonmano son privados: solo se enlaza lo que
+  // cualquiera puede abrir (la web en Vercel). Si algún repo se hace público,
+  // añade su URL en "repo".
   projects: [
     {
-      name: "Web Club Balonmano Pozuelo CVA",
+      name: "Club Balonmano Pozuelo CVA",
       year: "2026",
-      tagline: "Web para un club real, hecha por un equipo de 5 en sprints.",
-      tags: ["WordPress", "SEO", "UX"],
-      link: "", // TODO: URL de la web o del repo
+      status: "En desarrollo",
+      context: "Comercio Electrónico · equipo de 5 · cliente real",
+      tagline:
+        "Plataforma web y tienda online de Las Espartanas, primer equipo femenino de Castilla-La Mancha en la Liga Guerreras Iberdrola: web pública, panel para que el club lo edite todo en tiempo real, tienda con pagos y cuentas de socios.",
+      tags: ["React", "TypeScript", "Supabase", "Stripe", "Playwright"],
+      link: "https://pagina-balonmano-fem.vercel.app",
+      repo: "",
     },
     {
-      name: "Spotify clone", // TODO: nombre real del proyecto
+      name: "Spotifice",
       year: "2025",
-      tagline: "Reproductor de música en streaming con playlists y búsqueda.",
-      tags: ["Java", "Spring Boot", "JavaScript"], // TODO
-      link: "", // TODO: GitHub
+      status: "Terminado",
+      context: "Sistemas Distribuidos · ESI-UCLM",
+      tagline:
+        "Sistema distribuido de streaming de música: servidor de medios, reproductor y control remoto comunicados por middleware RPC, con playlists y usuarios.",
+      tags: ["Python", "ZeroC Ice", "RPC", "Linux"],
+      link: "",
+      repo: "",
     },
     {
       name: "Este portfolio",
       year: "2026",
-      tagline: "HTML, CSS y JS puros con animaciones controladas por scroll.",
-      tags: ["HTML", "CSS", "GSAP"],
-      link: "", // TODO: GitHub
+      status: "En desarrollo",
+      context: "Comercio Electrónico · trabajo individual",
+      tagline: "Mi CV como web: animaciones con scroll, versión androide generada a partir de mi foto y contenido editable desde un solo archivo.",
+      tags: ["HTML", "CSS", "JavaScript", "GSAP"],
+      link: "",
+      repo: "https://github.com/marcosshc/mi-cv", // privado por ahora
     },
   ],
 
-  // Contadores tipo "telemetría" (fase 3) — TODO: ajusta a números reales
+  // Contadores de la franja de stats (fase 3)
   stats: [
-    { value: 6, suffix: "+", label: "Proyectos" },
-    { value: 8, suffix: "", label: "Lenguajes" },
+    { value: 3, suffix: "", label: "Proyectos destacados" },
+    { value: 8, suffix: "+", label: "Lenguajes y tecnologías web" },
     { value: 5, suffix: "", label: "Años programando" },
     { value: 1, suffix: "", label: "Cliente real" },
   ],
@@ -116,23 +130,77 @@ window.SITE = {
       place: "Salesianos Hermano Gárate, Ciudad Real",
     },
   ],
-  experience: [], // TODO: prácticas, trabajos, voluntariado...
-  skills: {
-    // TODO: revisa la lista y deja solo lo que domines
-    Lenguajes: ["Java", "Python", "JavaScript", "C", "SQL", "HTML", "CSS", "Bash"],
-    "Web y frameworks": ["Spring Boot", "Node.js", "WordPress", "GSAP"],
-    "Sistemas y herramientas": ["Git y GitHub", "Linux", "Docker", "Redes TCP/IP"],
-  },
-  softSkills: ["Trabajo en equipo", "Metodologías ágiles (Scrum)", "Comunicación", "Resolución de problemas"], // TODO
+  experience: [], // Prácticas en el futuro: se añadirán aquí
+
+  // Niveles: "Avanzado" · "Intermedio-alto" · "Intermedio".
+  // Si alguna no te convence, bórrala o cámbiale el nivel.
+  skills: [
+    {
+      group: "Lenguajes",
+      items: [
+        { name: "Python", level: "Avanzado" },
+        { name: "Java", level: "Avanzado" },
+        { name: "JavaScript", level: "Avanzado" },
+        { name: "SQL", level: "Avanzado" },
+        { name: "TypeScript", level: "Intermedio-alto" },
+        { name: "C", level: "Intermedio-alto" },
+        { name: "Bash", level: "Intermedio-alto" },
+      ],
+    },
+    {
+      group: "Desarrollo web",
+      items: [
+        { name: "HTML y CSS", level: "Avanzado" },
+        { name: "React + Vite", level: "Intermedio-alto" },
+        { name: "Tailwind CSS", level: "Intermedio-alto" },
+        { name: "GSAP (animación)", level: "Intermedio-alto" },
+        { name: "WordPress", level: "Intermedio-alto" },
+        { name: "APIs REST", level: "Intermedio-alto" },
+      ],
+    },
+    {
+      group: "Datos y servicios",
+      items: [
+        { name: "PostgreSQL", level: "Intermedio-alto" },
+        { name: "Supabase", level: "Intermedio-alto" },
+        { name: "Pagos con Stripe", level: "Intermedio" },
+      ],
+    },
+    {
+      group: "Sistemas y redes",
+      items: [
+        { name: "Linux", level: "Avanzado" },
+        { name: "Redes TCP/IP", level: "Intermedio-alto" },
+        { name: "Sistemas distribuidos (ZeroC Ice, RPC)", level: "Intermedio-alto" },
+        { name: "Docker", level: "Intermedio" },
+      ],
+    },
+    {
+      group: "Herramientas y forma de trabajar",
+      items: [
+        { name: "Git y GitHub (ramas, pull requests)", level: "Avanzado" },
+        { name: "Scrum y sprints", level: "Intermedio-alto" },
+        { name: "Tests E2E con Playwright", level: "Intermedio" },
+        { name: "Despliegue en Vercel y GitHub Pages", level: "Intermedio-alto" },
+      ],
+    },
+  ],
+  softSkills: [
+    { name: "Constancia", text: "No suelto un problema hasta que funciona." },
+    { name: "Trabajo en equipo", text: "Cinco personas, un repositorio, ramas y revisiones sin pisarnos." },
+    { name: "Resolución de problemas", text: "Divido, pruebo y depuro hasta encontrar la causa." },
+    { name: "Aprendizaje rápido", text: "De ZeroC Ice a React y Supabase en el mismo curso." },
+    { name: "Trato con el cliente", text: "Requisitos, entregas y cambios con un club de verdad." },
+  ],
   languages: [
     { name: "Español", level: "Nativo" },
-    { name: "Inglés", level: "B2" }, // TODO
+    { name: "Inglés", level: "B1 · Cambridge B1 Preliminary", note: "Preparando el Cambridge B2 First" },
   ],
 
   contact: {
-    email: "", // TODO
-    linkedin: "", // TODO
-    github: "", // TODO
-    cvPdf: "assets/cv-marcos-heredia.pdf", // TODO: añade el PDF
+    email: "marcos.heredia@alu.uclm.es",
+    linkedin: "", // pendiente de crear
+    github: "https://github.com/marcosshc",
+    cvPdf: "assets/cv-marcos-heredia.pdf", // TODO: el PDF se genera en la fase 4
   },
 };
