@@ -10,19 +10,20 @@ window.SITE = {
     full: "Marcos Heredia Cerro",
   },
 
-  // Lema (preloader, firma y cinta). Alternativas:
-  //  "Lo que no se entrena, no se gana."
-  //  "Sin atajos. Solo horas."
-  //  "El talento abre la puerta; la constancia la mantiene abierta."
-  //  "Cada línea cuenta."
+  // Lema corto (pantalla de carga)
   motto: "El esfuerzo no se ve, hasta que se nota.",
-  // Palabras que se alternan con el lema en la cinta bajo el hero
-  tickerWords: ["Constancia", "Sacrificio", "Código limpio", "Trabajo en equipo"],
 
-  // Frase larga del manifiesto (sección de la firma). Las palabras entre
-  // *asteriscos* se resaltan con el degradado.
-  manifesto:
-    "Detrás de cada línea que funciona hay *cien que fallaron.* Noches que nadie vio, planes que aparqué y la misma pregunta de siempre: *¿y si lo intento una vez más?* No creo en los atajos. Creo en volver cada día *un poco mejor que ayer,* porque el esfuerzo no se ve… *hasta que se nota.*",
+  // Frase grande tras la firma. Las palabras entre *asteriscos* van en serif
+  // turquesa. Alternativas:
+  //  "Sin *atajos*. Solo horas, *hambre* y código que *funciona*."
+  //  "Cada línea *cuenta*. Cada error *enseña*. Cada día, *mejor*."
+  statement: "Programando mi *futuro* línea a línea. Sin atajos, con *hambre* y dejando *huella* dentro y fuera del código.",
+
+  // Texto gigante que se desliza detrás de la firma (dos filas en sentidos opuestos)
+  marquee: {
+    serif: ["Constancia", "Disciplina", "Sacrificio"],
+    sans: ["Ingeniero informático", "ESI · UCLM", "Ciudad Real"],
+  },
 
   hero: {
     kicker: "Disponible para prácticas · 2027", // TODO: confirma qué buscas y cuándo

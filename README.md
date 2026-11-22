@@ -13,7 +13,7 @@ assets/originals/ fotos originales (ignoradas por git)
 ```
 
 ## Tecnologías
-HTML, CSS y JavaScript sin build · [GSAP](https://gsap.com/) + ScrollTrigger · [Lenis](https://lenis.darkroom.engineering/) (scroll suave) · fotos recortadas con `rembg`.
+HTML, CSS y JavaScript sin build · Inter Tight + Instrument Serif · [GSAP](https://gsap.com/) + ScrollTrigger · [Lenis](https://lenis.darkroom.engineering/) (scroll suave) · fotos recortadas con `rembg`.
 
 ## Editar contenido
 Abre `data.js`. Todo lo marcado con `// TODO` está pendiente de revisar.
@@ -31,7 +31,7 @@ Sube el repo a GitHub como `USUARIO.github.io` → Settings → Pages → rama `
 | Fase | Contenido | Estado |
 |---|---|---|
 | 1 | Hero: foto frontal, nombre gigante, escáner y lente "modo androide", parallax | ✅ |
-| 1b | Manifiesto: firma real escrita con el scroll + frase; paleta verde neón | ✅ |
+| 1b | Nueva identidad (turquesa #00F0C0, Inter Tight + Instrument Serif), androide v2 con malla 3D, sección "Mensaje" con firma neón y lema | ✅ |
 | 2 | Cinemáticas de trayectoria (pinned + ScrollTrigger) | ⏳ |
 | 3 | Hall of Fame de proyectos + stats animados | ⏳ |
 | 4 | CV clásico + contacto + PDF | ⏳ |

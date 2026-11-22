@@ -8,17 +8,23 @@
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const get = (obj, path) => path.split(".").reduce((o, k) => (o ? o[k] : undefined), obj);
   const root = document.documentElement;
+  const el = (tag, cls, text) => {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  };
 
   /* ======================================================================
      1. Contenido desde data.js
      ====================================================================== */
-  $$("[data-bind]").forEach((el) => {
-    const v = get(SITE, el.dataset.bind);
-    if (typeof v === "string" && v) el.textContent = v;
+  $$("[data-bind]").forEach((n) => {
+    const v = get(SITE, n.dataset.bind);
+    if (typeof v === "string" && v) n.textContent = v;
   });
   if (SITE.name) {
-    $$('[data-name="first"]').forEach((el) => (el.textContent = SITE.name.first));
-    $$('[data-name="last"]').forEach((el) => (el.textContent = SITE.name.last));
+    $$('[data-name="first"]').forEach((n) => (n.textContent = SITE.name.first));
+    $$('[data-name="last"]').forEach((n) => (n.textContent = SITE.name.last));
     $("#hero-title").textContent = SITE.name.full;
   }
   const photo = $(".hero__photo");
@@ -35,44 +41,38 @@
   }
   if (SITE.contact && SITE.contact.cvPdf) $$("[data-cv-link]").forEach((a) => (a.href = SITE.contact.cvPdf));
 
-  // Manifiesto: palabra a palabra; *entre asteriscos* = resaltado
-  const mText = $("[data-manifesto]");
-  if (mText && SITE.manifesto) {
-    mText.textContent = "";
-    SITE.manifesto.split(/(\*[^*]+\*)/).forEach((chunk) => {
+  // Frase grande: cada palabra en su "ventana" para poder subirla; *x* = acento serif
+  const stmt = $("[data-statement]");
+  if (stmt && SITE.statement) {
+    stmt.textContent = "";
+    SITE.statement.split(/(\*[^*]+\*)/).forEach((chunk) => {
       if (!chunk) return;
-      const hl = chunk.startsWith("*");
-      chunk.replace(/\*/g, "").split(/(\s+)/).forEach((w) => {
+      const accent = chunk.startsWith("*");
+      chunk.replace(/\*/g, "").split(/\s+/).forEach((w) => {
         if (!w) return;
-        if (/^\s+$/.test(w)) return mText.append(" ");
-        const s = document.createElement("span");
-        s.className = hl ? "w hl" : "w";
-        s.textContent = w;
-        mText.append(s);
+        const wrap = el("span", "wrap");
+        wrap.append(el("span", accent ? "w accent" : "w", w));
+        stmt.append(wrap, " ");
       });
     });
   }
 
-  // Cinta: lema + palabras, alternando relleno y contorno
-  const track = $("[data-ticker]");
-  if (track) {
-    const words = [SITE.motto || "El esfuerzo no se ve, hasta que se nota.", ...(SITE.tickerWords || [])];
-    const item = () => {
-      const span = document.createElement("span");
-      span.className = "ticker__item";
-      words.forEach((w, i) => {
-        const t = document.createElement("span");
-        t.textContent = w;
-        if (i % 2) t.className = "o";
-        const star = document.createElement("span");
-        star.className = "star";
-        star.textContent = "✦";
-        span.append(t, star);
-      });
-      return span;
+  // Filas de texto gigante detrás de la firma
+  const rows = $$("[data-marquee]");
+  const fillRow = (row) => {
+    const words = (SITE.marquee && SITE.marquee[row.dataset.marquee]) || [];
+    if (!words.length) return;
+    row.textContent = "";
+    const seq = () => {
+      const f = document.createDocumentFragment();
+      words.forEach((w) => { f.append(el("span", null, w), el("i", null, "·")); });
+      return f;
     };
-    track.append(item(), item());
-  }
+    // Rellenar hasta superar el ancho de pantalla y duplicar para el bucle infinito
+    do row.append(seq()); while (row.scrollWidth < innerWidth * 1.2 && row.childNodes.length < 60);
+    row.append(...[...row.childNodes].map((n) => n.cloneNode(true)));
+  };
+  rows.forEach(fillRow);
 
   /* ---------- Nav con fondo al hacer scroll ---------- */
   const nav = $("[data-nav]");
@@ -81,29 +81,7 @@
   onScroll();
 
   /* ======================================================================
-     2. Utilidades
-     ====================================================================== */
-  function splitChars(line) {
-    const text = line.textContent;
-    line.textContent = "";
-    [...text].forEach((ch) => {
-      const s = document.createElement("span");
-      s.className = "char";
-      s.textContent = ch;
-      line.appendChild(s);
-    });
-    line.dataset.split = "";
-  }
-  // Reparte el degradado por la línea completa aunque cada letra se mueva sola
-  function paintGradient() {
-    $$(".hero__name--fill .hero__line").forEach((line) => {
-      line.style.setProperty("--line-w", line.scrollWidth + "px");
-      $$(".char", line).forEach((c) => c.style.setProperty("--char-x", -c.offsetLeft + "px"));
-    });
-  }
-
-  /* ======================================================================
-     3. Animaciones
+     2. Animaciones
      ====================================================================== */
   if (!window.gsap) {
     root.classList.remove("anim", "motion");
@@ -112,15 +90,19 @@
   window.__heroReady = true;
   gsap.registerPlugin(ScrollTrigger);
 
-  $$(".hero__line").forEach(splitChars);
-  paintGradient();
+  // Separar letras del nombre
+  $$(".hero__line").forEach((line) => {
+    const text = line.textContent;
+    line.textContent = "";
+    [...text].forEach((ch) => line.appendChild(el("span", "char", ch)));
+  });
 
   const decode = (im) => (im.decode ? im.decode().catch(() => {}) : Promise.resolve());
-  const assetsReady = Promise.all([decode(photo), document.fonts ? document.fonts.ready : 0]).then(paintGradient);
+  const assetsReady = Promise.all([decode(photo), document.fonts ? document.fonts.ready : 0]);
   let rz;
   window.addEventListener("resize", () => {
     clearTimeout(rz);
-    rz = setTimeout(() => { paintGradient(); ScrollTrigger.refresh(); }, 200);
+    rz = setTimeout(() => ScrollTrigger.refresh(), 200);
   });
 
   const mm = gsap.matchMedia();
@@ -137,6 +119,11 @@
     const figure = $(".hero__figure");
     const hudStatus = $("[data-hud-status]");
     const setStatus = (t) => { if (hudStatus) hudStatus.textContent = t; };
+    const glitch = () => {
+      android.classList.remove("is-glitch");
+      void android.offsetWidth; // reinicia la animación CSS
+      android.classList.add("is-glitch");
+    };
 
     /* ---------- Scroll suave ---------- */
     let lenis;
@@ -167,11 +154,10 @@
     intro
       .from(".hero__glow", { scale: 0.2, duration: 2.2 }, 0)
       .from(".hero__name--fill .char", { yPercent: 110, duration: 1.4, stagger: 0.05 }, 0)
-      .from(".hero__name--outline .char", { yPercent: -110, duration: 1.4, stagger: 0.05 }, 0.15)
       // clip-path para no chocar con las propiedades que usa el parallax (x, y, scale)
       .from(".hero__figure", { clipPath: "inset(100% -20% 0% -20%)", duration: 1.5, ease: "expo.inOut" }, 0)
-      // Escáner: una franja recorre la figura y la convierte en androide al pasar
-      .add(() => setStatus("ESCANEANDO…"), 1.1)
+      // Escáner: la franja recorre la figura y la convierte en androide al pasar
+      .add(() => { setStatus("ESCANEANDO…"); glitch(); }, 1.1)
       .to(scan, { p: 125, duration: 1.8, ease: "power2.inOut", onUpdate: setScan }, 1.1)
       .add(() => setStatus("HUMANO"), 2.9)
       .from(".hud", { opacity: 0, y: 12, duration: 0.8, stagger: 0.1 }, 1.1)
@@ -211,10 +197,10 @@
 
     /* ---------- Parallax con el ratón ---------- */
     if (fine) {
-      const setters = $$("[data-depth]").map((el) => ({
-        d: +el.dataset.depth,
-        x: gsap.quickTo(el, "x", { duration: 0.9, ease: "power3" }),
-        y: gsap.quickTo(el, "y", { duration: 0.9, ease: "power3" }),
+      const setters = $$("[data-depth]").map((n) => ({
+        d: +n.dataset.depth,
+        x: gsap.quickTo(n, "x", { duration: 0.9, ease: "power3" }),
+        y: gsap.quickTo(n, "y", { duration: 0.9, ease: "power3" }),
       }));
       const glow = $("[data-glow]");
       const gx = gsap.quickTo(glow, "x", { duration: 1.6, ease: "power3" });
@@ -232,7 +218,7 @@
     /* ---------- Lente: revela al androide ---------- */
     const lensEl = $(".lens");
     const hero = $(".hero");
-    const R = fine ? 150 : 95;
+    const R = fine ? 165 : 100;
     const lens = { x: innerWidth / 2, y: innerHeight / 2, r: 0 };
     const lx = gsap.quickTo(lens, "x", { duration: 0.45, ease: "power3" });
     const ly = gsap.quickTo(lens, "y", { duration: 0.45, ease: "power3" });
@@ -244,13 +230,15 @@
       android.style.setProperty("--r", lens.r * k + "px");
       lensEl.style.transform = `translate(${lens.x}px, ${lens.y}px)`;
       lensEl.style.setProperty("--d", lens.r * 2 + "px");
-      lensEl.style.opacity = Math.min(1, lens.r / R);
+      // se apaga al salir del hero (si no, en móvil se queda flotando sobre otras secciones)
+      const vis = Math.max(0, Math.min(1, rect.bottom / (innerHeight * 0.6)));
+      lensEl.style.opacity = Math.min(1, lens.r / R) * vis;
     };
     gsap.ticker.add(renderLens);
     cleanups.push(() => gsap.ticker.remove(renderLens));
 
     if (fine) {
-      const enter = () => { gsap.to(lens, { r: R, duration: 0.6, ease: "back.out(1.6)" }); setStatus("ANDROIDE"); };
+      const enter = () => { gsap.to(lens, { r: R, duration: 0.6, ease: "back.out(1.6)" }); setStatus("ANDROIDE"); glitch(); };
       const leave = () => { gsap.to(lens, { r: 0, duration: 0.4, ease: "power3.in" }); setStatus("HUMANO"); };
       const move = (e) => { lx(e.clientX); ly(e.clientY); };
       hero.addEventListener("pointerenter", enter);
@@ -276,81 +264,84 @@
       cleanups.push(() => gsap.ticker.remove(wander));
     }
 
-    /* ---------- Parallax al hacer scroll ---------- */
+    /* ---------- Parallax del hero al hacer scroll ---------- */
     gsap.timeline({
       scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true },
     })
       .to(".hero__name--fill", { yPercent: 45, scale: 0.92, ease: "none" }, 0)
-      .to(".hero__name--outline", { yPercent: 70, scale: 0.9, opacity: 0, ease: "none" }, 0)
       .to(".hero__figure", { yPercent: -6, scale: 1.08, ease: "none" }, 0)
       .to([".hero__meta", ".hero__cta", ".hero__scroll", ".hero__hud"], { y: -60, opacity: 0, ease: "none" }, 0)
       .to(".hero__glow", { opacity: 0.3, ease: "none" }, 0);
 
-    /* ---------- Manifiesto: la firma se escribe con el scroll ---------- */
-    const strokes = $$(".manifesto .sig-m");
+    /* ---------- Mensaje: la firma se escribe entera al llegar ---------- */
+    const strokes = $$(".message .sig-m");
     if (strokes.length) {
-      const sigwrap = $(".manifesto__sigwrap");
-      const textEl = $(".manifesto__text");
       const lens2 = strokes.map((p) => p.getTotalLength());
       const total = lens2.reduce((a, b) => a + b, 0);
-      // Centrar la firma mientras la frase aún no está
-      const centerY = () => (textEl.offsetHeight + parseFloat(getComputedStyle(textEl).marginTop)) / 2;
-
-      const mf = gsap.timeline({
-        defaults: { ease: "none" },
-        scrollTrigger: { trigger: ".manifesto", start: "top top", end: "bottom bottom", scrub: 0.8, invalidateOnRefresh: true },
-      });
-      gsap.set(textEl, { opacity: 0 });
-      mf.fromTo(sigwrap, { y: centerY, scale: 1.12 }, { y: centerY, scale: 1.12, duration: 0.6 }, 0);
-      let t = 0.3;
+      const sig = gsap.timeline({ paused: true });
+      let t = 0;
       strokes.forEach((p, i) => {
-        const len = lens2[i];
-        const dur = Math.max(0.12, (len / total) * 5);
+        const dur = Math.max(0.06, (lens2[i] / total) * 1.9);
         // opacity 0 hasta su turno: la punta redondeada de la máscara revelaría un punto
-        gsap.set(p, { strokeDasharray: len, strokeDashoffset: len, opacity: 0 });
-        mf.set(p, { opacity: 1 }, t).to(p, { strokeDashoffset: 0, duration: dur, ease: "power1.inOut" }, t);
-        t += dur * 0.92;
+        gsap.set(p, { strokeDasharray: lens2[i], strokeDashoffset: lens2[i], opacity: 0 });
+        sig.set(p, { opacity: 1 }, t).to(p, { strokeDashoffset: 0, duration: dur, ease: "power1.inOut" }, t);
+        t += dur * 0.9;
       });
-      mf.to(".manifesto__spark", { opacity: 1, duration: 0.3 }, t)
-        .to(sigwrap, { y: 0, scale: 0.82, duration: 1.2, ease: "power2.inOut" }, t + 0.4)
-        .to(textEl, { opacity: 1, duration: 0.5 }, t + 0.9)
-        .to(".manifesto__text .w", { opacity: 1, duration: 0.25, stagger: 0.09 }, t + 1.1)
-        .to({}, { duration: 0.8 }); // pausa final antes de soltar el pin
-      cleanups.push(() => mf.scrollTrigger && mf.scrollTrigger.kill());
+      sig.from(".message__sig", { scale: 1.06, duration: t + 0.4, ease: "power2.out" }, 0);
+
+      const st = ScrollTrigger.create({
+        trigger: ".message", start: "top 55%", end: "bottom 20%",
+        onEnter: () => sig.timeScale(1).play(),
+        onLeaveBack: () => sig.timeScale(2.5).reverse(),
+      });
+      // La tarjeta y su foto se mueven a distinta velocidad (profundidad)
+      const par = gsap.timeline({ scrollTrigger: { trigger: ".message", start: "top bottom", end: "bottom top", scrub: true } })
+        .fromTo(".message__card", { yPercent: 12 }, { yPercent: -12, ease: "none" }, 0)
+        .fromTo(".message__card img", { yPercent: -16 }, { yPercent: 0, ease: "none" }, 0)
+        .fromTo(".message__sig", { yPercent: 18 }, { yPercent: -18, ease: "none" }, 0);
+      cleanups.push(() => { st.kill(); par.scrollTrigger.kill(); });
     }
 
-    /* ---------- Cinta que reacciona a la velocidad del scroll ---------- */
-    if (track) {
-      let x = 0, dir = 1, boost = 0;
+    /* ---------- Filas gigantes: bucle infinito, aceleran con el scroll ---------- */
+    if (rows.length) {
+      const state = rows.map((r) => ({ r, x: 0, dir: +r.dataset.dir || 1 }));
+      let boost = 0, sdir = 1;
       const tick = (time, dt) => {
         boost *= 0.92;
-        x -= (0.06 + boost) * dir * dt;
-        const h = track.scrollWidth / 2;
-        if (x <= -h) x += h;
-        if (x > 0) x -= h;
-        track.style.transform = `translate3d(${x}px,0,0)`;
+        state.forEach((s) => {
+          s.x -= (0.05 + boost) * s.dir * sdir * dt;
+          const half = s.r.scrollWidth / 2;
+          if (s.x <= -half) s.x += half;
+          if (s.x > 0) s.x -= half;
+          s.r.style.transform = `translate3d(${s.x}px,0,0)`;
+        });
       };
       gsap.ticker.add(tick);
       const vt = ScrollTrigger.create({
-        trigger: ".ticker", start: "top bottom", end: "bottom top",
-        onUpdate: (self) => {
-          dir = self.direction;
-          boost = Math.min(1.2, Math.abs(self.getVelocity()) / 2500);
-        },
+        trigger: ".message", start: "top bottom", end: "bottom top",
+        onUpdate: (self) => { sdir = self.direction; boost = Math.min(1.4, Math.abs(self.getVelocity()) / 2200); },
       });
       cleanups.push(() => { gsap.ticker.remove(tick); vt.kill(); });
+    }
+
+    /* ---------- Frase: las palabras suben desde su ventana ---------- */
+    if (stmt) {
+      const tl = gsap.timeline({
+        scrollTrigger: { trigger: ".statement", start: "top 78%", end: "center 52%", scrub: 0.6 },
+      });
+      tl.from(".statement__text .w", { yPercent: 110, rotate: 4, duration: 1, stagger: 0.12, ease: "power3.out" });
+      cleanups.push(() => tl.scrollTrigger && tl.scrollTrigger.kill());
     }
 
     /* ---------- Botones magnéticos ---------- */
     if (fine) {
       $$(".hero__cta .btn, .nav .btn").forEach((btn) => {
-        btn.classList.add("magnetic");
         const bx = gsap.quickTo(btn, "x", { duration: 0.4, ease: "power3" });
         const by = gsap.quickTo(btn, "y", { duration: 0.4, ease: "power3" });
         btn.addEventListener("pointermove", (e) => {
           const r = btn.getBoundingClientRect();
-          bx((e.clientX - r.left - r.width / 2) * 0.35);
-          by((e.clientY - r.top - r.height / 2) * 0.35);
+          bx((e.clientX - r.left - r.width / 2) * 0.3);
+          by((e.clientY - r.top - r.height / 2) * 0.3);
         });
         btn.addEventListener("pointerleave", () => {
           gsap.to(btn, { x: 0, y: 0, duration: 0.8, ease: "elastic.out(1, 0.4)" });
