@@ -25,7 +25,7 @@ python -m http.server 8000
 y abre http://localhost:8000
 
 ## Desplegar
-Repo `marcosshc.github.io` (privado de momento). Para publicarlo: hazlo público → Settings → Pages → rama `main`, carpeta raíz.
+Repo `mi-cv` (privado de momento). Para publicarlo: hazlo público → Settings → Pages → rama `main`, carpeta raíz. Quedará en https://marcosshc.github.io/mi-cv/
 
 ## Bitácora
 | Fase | Contenido | Estado |
