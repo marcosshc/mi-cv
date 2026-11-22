@@ -10,6 +10,15 @@ window.SITE = {
     full: "Marcos Heredia Cerro",
   },
 
+  // Lema (preloader, firma y cinta). Alternativas:
+  //  "Lo que no se entrena, no se gana."
+  //  "Sin atajos. Solo horas."
+  //  "El talento abre la puerta; la constancia la mantiene abierta."
+  //  "Cada línea cuenta."
+  motto: "El esfuerzo no se ve, hasta que se nota.",
+  // Palabras que se alternan con el lema en la cinta bajo el hero
+  tickerWords: ["Constancia", "Sacrificio", "Código limpio", "Trabajo en equipo"],
+
   hero: {
     kicker: "Disponible para prácticas · 2027", // TODO: confirma qué buscas y cuándo
     headline:

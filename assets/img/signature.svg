@@ -1,0 +1,17 @@
+<svg class="signature" xmlns="http://www.w3.org/2000/svg" viewBox="150 215 1560 450" fill="none" role="img" aria-label="Firma de Marcos Heredia Cerro">
+  <!-- M -->
+  <path class="sig-stroke" d="M198 546 C182 548 172 538 186 524 C290 440 500 330 716 266 C722 264 724 270 718 276 C600 380 420 540 282 646"/>
+  <path class="sig-stroke" d="M446 520 C520 460 620 400 706 370 C716 367 718 374 712 382 C690 410 672 440 662 470"/>
+  <circle class="sig-dot" cx="578" cy="490" r="9"/>
+  <!-- H -->
+  <path class="sig-stroke" d="M1054 236 C1060 242 1056 252 1048 262 C960 370 860 480 768 570"/>
+  <path class="sig-stroke" d="M908 362 C892 392 870 430 846 468"/>
+  <path class="sig-stroke" d="M792 440 C880 412 990 388 1088 380"/>
+  <circle class="sig-dot" cx="986" cy="462" r="9"/>
+  <!-- C + cola -->
+  <path class="sig-stroke" d="M1272 352 C1256 350 1258 316 1290 310 C1230 300 1110 370 1074 436 C1054 474 1092 494 1160 470 C1260 436 1360 404 1440 384 C1520 368 1600 360 1676 358"/>
+  <!-- subrayado -->
+  <path class="sig-swoosh" d="M520 610 C800 540 1200 496 1522 494"/>
+  <!-- destello -->
+  <path class="sig-star" d="M1447 322 Q1451 374 1468 383 Q1451 392 1447 442 Q1443 392 1426 383 Q1443 374 1447 322Z"/>
+</svg>

@@ -26,9 +26,28 @@
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="assets/img/hero-cutout.webp" imagesrcset="assets/img/hero-cutout-800.webp 469w, assets/img/hero-cutout.webp 722w" imagesizes="(max-width: 700px) 70vw, 40vw" fetchpriority="high">
   <link rel="stylesheet" href="css/styles.css">
+  <script>
+    (function () {
+      var d = document.documentElement;
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      d.classList.add("anim");
+      // Si algo falla al cargar (sin GSAP), nunca dejar la página tapada
+      setTimeout(function () { if (!window.__heroReady) d.classList.remove("anim"); }, 6000);
+    })();
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#cv">Saltar directamente al CV</a>
+
+  <div class="loader" aria-hidden="true">
+    <div class="loader__inner">
+      <span class="loader__logo">MH<span>.</span></span>
+      <p class="loader__motto" data-bind="motto">El esfuerzo no se ve, hasta que se nota.</p>
+      <span class="loader__count" data-count>00</span>
+    </div>
+    <div class="loader__bar"><i data-bar></i></div>
+    <div class="loader__panel"></div>
+  </div>
 
   <header class="nav" data-nav>
     <a class="nav__logo" href="#inicio" aria-label="Inicio">MH<span>.</span></a>
@@ -60,18 +79,44 @@
           <span class="hero__line" data-name="last">Heredia</span>
         </div>
 
-        <img class="hero__photo" data-depth="10"
-             src="assets/img/hero-cutout.webp"
-             srcset="assets/img/hero-cutout-800.webp 469w, assets/img/hero-cutout.webp 722w"
-             sizes="(max-width: 700px) 70vw, 40vw"
-             width="722" height="1232" fetchpriority="high" decoding="async"
-             alt="Marcos Heredia Cerro, de perfil, con camisa azul marino">
+        <div class="hero__figure" data-depth="10">
+          <img class="hero__photo"
+               src="assets/img/hero-cutout.webp"
+               srcset="assets/img/hero-cutout-800.webp 469w, assets/img/hero-cutout.webp 722w"
+               sizes="(max-width: 700px) 70vw, 40vw"
+               width="722" height="1232" fetchpriority="high" decoding="async"
+               alt="Marcos Heredia Cerro, de perfil, con camisa azul marino">
+          <canvas class="hero__ascii" aria-hidden="true"></canvas>
+        </div>
 
         <div class="hero__name hero__name--outline" aria-hidden="true" data-depth="-30">
           <span class="hero__line" data-name="first">Marcos</span>
           <span class="hero__line" data-name="last">Heredia</span>
         </div>
       </div>
+
+      <figure class="hero__sign" data-depth="24">
+        <blockquote class="hero__motto"><p data-bind="motto">El esfuerzo no se ve, hasta que se nota.</p></blockquote>
+        <svg class="signature" xmlns="http://www.w3.org/2000/svg" viewBox="150 215 1560 450" fill="none" role="img" aria-label="Firma de Marcos Heredia Cerro">
+          <!-- M -->
+          <path class="sig-stroke" d="M198 546 C182 548 172 538 186 524 C290 440 500 330 716 266 C722 264 724 270 718 276 C600 380 420 540 282 646"/>
+          <path class="sig-stroke" d="M446 520 C520 460 620 400 706 370 C716 367 718 374 712 382 C690 410 672 440 662 470"/>
+          <circle class="sig-dot" cx="578" cy="490" r="9"/>
+          <!-- H -->
+          <path class="sig-stroke" d="M1054 236 C1060 242 1056 252 1048 262 C960 370 860 480 768 570"/>
+          <path class="sig-stroke" d="M908 362 C892 392 870 430 846 468"/>
+          <path class="sig-stroke" d="M792 440 C880 412 990 388 1088 380"/>
+          <circle class="sig-dot" cx="986" cy="462" r="9"/>
+          <!-- C + cola -->
+          <path class="sig-stroke" d="M1272 352 C1256 350 1258 316 1290 310 C1230 300 1110 370 1074 436 C1054 474 1092 494 1160 470 C1260 436 1360 404 1440 384 C1520 368 1600 360 1676 358"/>
+          <!-- subrayado -->
+          <path class="sig-swoosh" d="M520 610 C800 540 1200 496 1522 494"/>
+          <!-- destello -->
+          <path class="sig-star" d="M1447 322 Q1451 374 1468 383 Q1451 392 1447 442 Q1443 392 1426 383 Q1443 374 1447 322Z"/>
+        </svg>
+      </figure>
+
+      <div class="lens" aria-hidden="true"><span>&lt;/dev&gt;</span></div>
 
       <div class="hero__meta">
         <p class="hero__kicker"><span class="pulse" aria-hidden="true"></span><span data-bind="hero.kicker">Disponible para prácticas · 2027</span></p>
@@ -85,6 +130,8 @@
 
       <div class="hero__scroll" aria-hidden="true"><span>Scroll</span><i></i></div>
     </section>
+
+    <div class="ticker" aria-hidden="true"><div class="ticker__track" data-ticker></div></div>
 
     <!-- ============ FASES SIGUIENTES (en construcción) ============ -->
     <section class="soon" id="trayectoria" aria-labelledby="t-trayectoria">
