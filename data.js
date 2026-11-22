@@ -45,53 +45,53 @@ window.SITE = {
   journeyTitle: "De *player one* a ingeniero",
   timeline: [
     {
-      year: "2005",
+      year: "2005", tag: "Origen", icon: "gamepad", color: "#FF5DA2",
       title: "Player *one*",
       text: "Nace un curioso de los que desmontan las cosas para ver cómo funcionan.",
       code: ["const marcos = new Developer();", "// cargando curiosidad..."],
     },
     {
-      year: "2021",
+      year: "2021", tag: "Bachillerato", icon: "flask", color: "#FFB547",
       title: "Bachillerato *Tecnológico*",
       text: "Salesianos Hermano Gárate, Ciudad Real. Primeras líneas de código y la certeza de querer dedicarme a esto.",
       code: ["import { curiosidad } from 'salesianos';", "decidir('ingeniería informática');"],
     },
     {
-      year: "2023",
+      year: "2023", tag: "Universidad", icon: "university", color: "#4F8CFF",
       title: "Ingeniería *Informática*",
       text: "Entro en la Escuela Superior de Informática de la UCLM, en Ciudad Real. Algoritmos, sistemas, redes y muchas horas de práctica.",
       code: ["$ git init carrera", "Initialized empty repository in ~/esi-uclm"],
     },
     {
-      year: "2025",
+      year: "2025", tag: "Rama TI", icon: "nodes", color: "#B794F6",
       title: "Rama de *TI*",
       text: "Elijo Tecnologías de la Información: redes, sistemas y servicios. Construyo Spotifice, un sistema distribuido de streaming de música en Python.",
       code: ["$ ./run.sh spotifice", "media_server  ▸ listo · 3 nodos conectados"],
     },
     {
-      year: "2026",
+      year: "2026", tag: "Cliente real", icon: "ball", color: "#FF5A4E",
       title: "Primer cliente *real*",
       text: "En un equipo de cinco desarrollamos la plataforma web y la tienda del Club Balonmano Pozuelo de Calatrava, con sprints, ramas y revisiones.",
       code: ["$ git push origin marcos", "✓ PR aprobado · desplegado en Vercel"],
     },
     {
-      year: "2027",
+      year: "2027", tag: "FORTE", icon: "briefcase", color: "#00F0C0",
       title: "Programa *FORTE*",
-      text: "Termino el grado y doy el salto al mundo laboral con el programa FORTE: aprender rápido dentro de una empresa y aportar desde el primer día.",
+      text: "Termino el grado y entro en el programa FORTE de la UCLM, el convenio con empresas del sector para dar el salto profesional: aprender rápido y aportar desde el primer día.",
       code: ["$ git checkout -b forte", "Switched to a new branch 'forte'"],
     },
     {
-      year: "2028",
+      year: "2028", tag: "Máster IA · UPM", icon: "brain", color: "#6EE7FF",
       title: "Máster en *IA*",
-      text: "El siguiente nivel: un máster en Inteligencia Artificial compaginado con el trabajo. Seguir aprendiendo sin dejar de construir.",
+      text: "El siguiente nivel: el Máster Universitario en Inteligencia Artificial de la Universidad Politécnica de Madrid, primero en la categoría de Informática del ranking de El Mundo 2026/27, compaginado con el trabajo.",
       code: ["model.fit(experiencia, epochs=∞)", "// ¿lo escribimos juntos? _"],
     },
   ],
 
   // Próximos pasos (bloque del CV)
   nextSteps: [
-    { period: "2027", title: "Programa FORTE", text: "Primer paso profesional tras terminar el grado.", icon: "rocket", color: "#00F0C0" },
-    { period: "2028 →", title: "Máster en Inteligencia Artificial", text: "Compaginado con el trabajo.", icon: "brain", color: "#B794F6" },
+    { period: "2027", title: "Programa FORTE · UCLM", text: "Convenio de la UCLM con empresas del sector: mi primer paso profesional al terminar el grado.", icon: "rocket", color: "#00F0C0" },
+    { period: "2028 →", title: "Máster en Inteligencia Artificial · UPM", text: "Universidad Politécnica de Madrid: 1.º en Informática en el ranking de másteres de El Mundo 2026/27. Compaginado con el trabajo.", icon: "brain", color: "#6EE7FF" },
   ],
 
   // Hall of Fame (fase 3)
@@ -151,11 +151,11 @@ window.SITE = {
   // CV clásico (fase 4)
   cv: {
     summary:
-      "Estudiante de 4º de Ingeniería Informática (Tecnologías de la Información) en la ESI de la UCLM. Me muevo con soltura entre el desarrollo web y los sistemas: he construido un sistema distribuido de streaming y, ahora, la plataforma de un club real en un equipo de cinco. Mi siguiente paso es el programa FORTE y, después, un máster en Inteligencia Artificial compaginado con el trabajo.",
+      "Estudiante de 4º de Ingeniería Informática (Tecnologías de la Información) en la ESI de la UCLM. Me muevo con soltura entre el desarrollo web y los sistemas: he construido un sistema distribuido de streaming y, ahora, la plataforma de un club real en un equipo de cinco. Mi siguiente paso es el programa FORTE y, después, el Máster en Inteligencia Artificial de la UPM compaginado con el trabajo.",
     facts: [
       { label: "Ubicación", value: "Ciudad Real, España" },
       { label: "Disponibilidad", value: "Programa FORTE · 2027" },
-      { label: "Objetivo", value: "Máster en IA" },
+      { label: "Objetivo", value: "Máster en IA · UPM" },
       { label: "Áreas", value: "Desarrollo web · Sistemas" },
     ],
   },

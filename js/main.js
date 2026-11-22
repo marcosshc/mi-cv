@@ -85,22 +85,45 @@
   $$("[data-rich]").forEach((n) => { const v = get(SITE, n.dataset.rich); if (v) richInto(n, v); });
   const pad = (n) => String(n).padStart(2, "0");
 
-  /* ---------- 02 · Trayectoria: un capítulo por etapa ---------- */
+  /* ---------- 02 · Trayectoria: un capítulo (nivel) por etapa ---------- */
+  // Ilustraciones de cada nivel (trazo, 48×48)
+  const ART = {
+    gamepad: '<path d="M14 18h20a9 9 0 0 1 8.7 6.7l2 8A6 6 0 0 1 35 38l-4-4H17l-4 4a6 6 0 0 1-9.7-5.3l2-8A9 9 0 0 1 14 18z"/><path d="M14 24v6M11 27h6"/><circle cx="31" cy="25" r="1.6"/><circle cx="35" cy="29" r="1.6"/><path d="M24 18v-5a3 3 0 0 1 3-3h3"/>',
+    flask: '<path d="M19 6h10M21 6v12L9 38a3 3 0 0 0 2.6 4.5h24.8A3 3 0 0 0 39 38L27 18V6"/><path d="M14 30h20"/><circle cx="21" cy="35" r="1.6"/><circle cx="28" cy="37" r="1.2"/><path d="M33 10l3-3M37 14h3"/>',
+    university: '<path d="M4 18 24 8l20 10-20 10z"/><path d="M12 22v10c0 3 5.4 6 12 6s12-3 12-6V22"/><path d="M44 18v12"/><circle cx="44" cy="32" r="2"/>',
+    nodes: '<circle cx="24" cy="10" r="5"/><circle cx="9" cy="36" r="5"/><circle cx="39" cy="36" r="5"/><circle cx="24" cy="27" r="3"/><path d="M24 15v9M21.5 28.6 13 33.5M26.5 28.6l8.5 4.9M14 36h20"/>',
+    ball: '<circle cx="24" cy="24" r="17"/><path d="M24 7c-6 5-8 11-8 17s2 12 8 17M24 7c6 5 8 11 8 17s-2 12-8 17M8 18c5 3 11 4 16 4s11-1 16-4M8 30c5-3 11-4 16-4s11 1 16 4"/>',
+    briefcase: '<rect x="5" y="14" width="38" height="26" rx="4"/><path d="M17 14v-3a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v3M5 25h38"/><rect x="20" y="22" width="8" height="6" rx="1.5"/><path d="M36 5l2-3M41 9l3-1"/>',
+    brain: '<path d="M24 10a6 6 0 1 0-11.8 1.6A8 8 0 0 0 8 26a8 8 0 0 0 4 13.2A6 6 0 0 0 24 38z"/><path d="M24 10a6 6 0 1 1 11.8 1.6A8 8 0 0 1 40 26a8 8 0 0 1-4 13.2A6 6 0 0 1 24 38z"/><path d="M24 10v28M17 20h3l2 4M31 20h-3l-2 4M16 30h4M28 30h4"/>',
+  };
   const jTrack = $("[data-journey]");
   const chaptersData = SITE.timeline || [];
   if (jTrack) {
     chaptersData.forEach((c, i) => {
       const li = el("li", "chapter");
+      li.style.setProperty("--c", c.color || "var(--acc)");
+      li.dataset.color = c.color || "#00F0C0";
       const yr = el("span", "chapter__year");
       yr.setAttribute("aria-hidden", "true");
       yr.append(el("span", null, c.year));
 
       const body = el("div", "chapter__body");
       const idx = el("p", "chapter__idx");
-      idx.append(el("b", null, c.year), ` · ${pad(i + 1)} / ${pad(chaptersData.length)}`);
+      const lvlBadge = el("span", "lvl", `Nivel ${pad(i + 1)}`);
+      idx.append(lvlBadge, el("b", null, c.year), el("span", "chapter__tag", c.tag || ""));
       const h = el("h3", "chapter__title");
       richInto(h, c.title);
-      body.append(idx, h, el("p", "chapter__text", c.text));
+      const xp = el("div", "xp");
+      xp.setAttribute("aria-hidden", "true");
+      const xpBar = el("i");
+      xpBar.style.setProperty("--p", ((i + 1) / chaptersData.length).toFixed(3));
+      xp.append(el("span", null, "Progreso"), xpBar, el("span", null, `${Math.round(((i + 1) / chaptersData.length) * 100)}%`));
+      body.append(idx, h, el("p", "chapter__text", c.text), xp);
+
+      const art = el("div", "chapter__art");
+      art.setAttribute("aria-hidden", "true");
+      art.innerHTML = `<i class="ring ring--1"></i><i class="ring ring--2"></i><i class="ring ring--3"></i>
+        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${ART[c.icon] || ART.nodes}</svg>`;
 
       const term = el("div", "term");
       term.setAttribute("aria-hidden", "true");
@@ -115,11 +138,20 @@
         pre.append(ln);
       });
       term.append(bar, pre);
-      li.append(yr, body, term);
+      const side = el("div", "chapter__side");
+      side.append(art, term);
+      li.append(yr, body, side);
       jTrack.append(li);
     });
+    // Mapa de niveles: punto + año + etiqueta
     const ticks = $("[data-journey-ticks]");
-    chaptersData.forEach((c) => ticks.append(el("li", null, c.year)));
+    chaptersData.forEach((c, i) => {
+      const li = el("li");
+      li.style.setProperty("--c", c.color || "var(--acc)");
+      li.append(el("i"), el("b", null, c.year), el("span", null, c.tag || ""));
+      li.dataset.i = i;
+      ticks.append(li);
+    });
   }
 
   /* ---------- 03 · Proyectos ---------- */
@@ -220,7 +252,7 @@
       const a = el("a", null, "hablemos");
       a.href = "#contacto";
       sub.append(a, ".");
-      txt.append(el("strong", null, "Buscando mis primeras prácticas · 2027"), sub);
+      txt.append(el("strong", null, "Abierto a prácticas y al programa FORTE · 2027"), sub);
       box.append(el("span", "pulse"), txt);
       exp.append(box);
     }
@@ -370,6 +402,27 @@
   }
   // El PDF del CV se enlaza en todos los botones
   if (SITE.contact && SITE.contact.cvPdf) $$("[data-cv-link]").forEach((a) => (a.href = SITE.contact.cvPdf));
+
+  /* ---------- Indicador de sección + enlace activo en la nav ---------- */
+  const secnav = $("[data-secnav]");
+  const secIds = ["trayectoria", "proyectos", "cv", "contacto"];
+  const updateSec = () => {
+    const mid = innerHeight * 0.45;
+    let cur = null;
+    secIds.forEach((id) => {
+      const s = document.getElementById(id);
+      if (!s) return;
+      const r = s.getBoundingClientRect();
+      if (r.top <= mid && r.bottom > mid) cur = id;
+    });
+    if (secnav) {
+      secnav.classList.toggle("is-on", !!cur && cur !== "trayectoria"); // la trayectoria tiene su propio mapa
+      $$("a", secnav).forEach((a) => a.classList.toggle("is-active", a.dataset.sec === cur));
+    }
+    $$(".nav__links a").forEach((a) => a.classList.toggle("is-active", a.getAttribute("href") === `#${cur}`));
+  };
+  window.addEventListener("scroll", updateSec, { passive: true });
+  updateSec();
 
   /* ---------- Menú móvil ---------- */
   const burger = $("[data-burger]");
@@ -695,9 +748,11 @@
     };
     const chapterIn = (ch) =>
       gsap.timeline({ paused: true })
-        .from($$(".chapter__idx, .chapter__title, .chapter__text", ch), { y: 70, opacity: 0, duration: 0.9, stagger: 0.09, ease: "power3.out" }, 0)
-        .from($(".term", ch), { y: 90, rotate: 3, opacity: 0, duration: 1, ease: "power3.out" }, 0.15)
-        .add(typeTerm(ch), 0.55);
+        .from($$(".chapter__idx, .chapter__title, .chapter__text, .xp", ch), { y: 70, opacity: 0, duration: 0.9, stagger: 0.08, ease: "power3.out" }, 0)
+        .from($(".chapter__art", ch), { scale: 0.4, rotate: -25, opacity: 0, duration: 1.1, ease: "back.out(1.6)" }, 0.05)
+        .from($(".xp i", ch), { "--fill": 0, duration: 1.2, ease: "power3.out" }, 0.4)
+        .from($(".term", ch), { y: 70, opacity: 0, duration: 0.9, ease: "power3.out" }, 0.25)
+        .add(typeTerm(ch), 0.65);
 
     /* ---------- 02 · Trayectoria ---------- */
     if (desk && chapters.length) {
@@ -706,19 +761,45 @@
       const track = $(".journey__track");
       const fill = $("[data-journey-fill]");
       const ticks = $$("[data-journey-ticks] li");
+      const now = $("[data-journey-now]");
       const dist = () => track.scrollWidth - innerWidth;
+      let active = -1;
+      const setActive = (a) => {
+        if (a === active) return;
+        active = a;
+        const c = chapters[a];
+        journey.style.setProperty("--jc", c.dataset.color);
+        ticks.forEach((t, k) => { t.classList.toggle("is-active", k === a); t.classList.toggle("is-done", k < a); });
+        chapters.forEach((ch, k) => ch.classList.toggle("is-current", k === a));
+        if (now) {
+          const d = chaptersData[a];
+          now.innerHTML = "";
+          now.append(el("b", null, `Nivel ${pad(a + 1)}/${pad(chaptersData.length)}`), el("span", null, `${d.year} · ${d.tag}`));
+          gsap.fromTo(now, { y: 8, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "power3.out" });
+        }
+      };
+      setActive(0);
       const film = gsap.to(track, {
         x: () => -dist(),
         ease: "none",
         scrollTrigger: {
           trigger: journey, start: "top top", end: () => "+=" + dist(),
           pin: true, scrub: 0.8, invalidateOnRefresh: true, refreshPriority: 1,
+          snap: { snapTo: 1 / (chapters.length - 1), duration: { min: 0.25, max: 0.7 }, delay: 0.12, ease: "power2.inOut" },
+          onToggle: (self) => root.classList.toggle("in-journey", self.isActive),
           onUpdate: (self) => {
             fill.style.transform = `scaleX(${self.progress})`;
-            const a = Math.round(self.progress * (ticks.length - 1));
-            ticks.forEach((t, k) => t.classList.toggle("is-active", k === a));
+            setActive(Math.round(self.progress * (ticks.length - 1)));
           },
         },
+      });
+      // Saltar a un nivel al hacer clic en el mapa
+      ticks.forEach((t, k) => {
+        t.addEventListener("click", () => {
+          const st = film.scrollTrigger;
+          const y = st.start + (st.end - st.start) * (k / (ticks.length - 1));
+          window.__lenis ? window.__lenis.scrollTo(y, { duration: 1.4 }) : scrollTo({ top: y, behavior: "smooth" });
+        });
       });
       chapters.forEach((ch, i) => {
         const tl = chapterIn(ch);

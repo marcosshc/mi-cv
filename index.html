@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;800;900&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="assets/img/hero-front.webp" imagesrcset="assets/img/hero-front-640.webp 640w, assets/img/hero-front.webp 1086w" imagesizes="(max-width: 700px) 95vw, 50vw" fetchpriority="high">
-  <link rel="stylesheet" href="css/styles.css?v=202611221841">
+  <link rel="stylesheet" href="css/styles.css?v=202611221847">
   <script>
     (function () {
       var d = document.documentElement;
@@ -65,6 +65,14 @@
       </button>
     </div>
   </header>
+
+  <!-- Indicador de sección (escritorio): siempre sabes dónde estás -->
+  <nav class="secnav" aria-label="Secciones" data-secnav>
+    <a href="#trayectoria" data-sec="trayectoria"><b>02</b><span>Trayectoria</span></a>
+    <a href="#proyectos" data-sec="proyectos"><b>03</b><span>Proyectos</span></a>
+    <a href="#cv" data-sec="cv"><b>04</b><span>Currículum</span></a>
+    <a href="#contacto" data-sec="contacto"><b>05</b><span>Contacto</span></a>
+  </nav>
 
   <!-- Menú a pantalla completa (móvil) -->
   <div class="menu" id="menu" hidden data-menu>
@@ -186,8 +194,11 @@
         </header>
         <ol class="journey__track" data-journey></ol>
         <div class="journey__rail" aria-hidden="true">
-          <div class="journey__line"><i data-journey-fill></i></div>
-          <ol class="journey__ticks" data-journey-ticks></ol>
+          <p class="journey__now" data-journey-now></p>
+          <div class="journey__map">
+            <div class="journey__line"><i data-journey-fill></i></div>
+            <ol class="journey__ticks" data-journey-ticks></ol>
+          </div>
         </div>
       </div>
     </section>
@@ -275,10 +286,10 @@
     <a class="footer__top" href="#inicio">Volver arriba <i aria-hidden="true">↑</i></a>
   </footer>
 
-  <script src="data.js?v=202611221841" defer></script>
+  <script src="data.js?v=202611221847" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
   <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
-  <script src="js/main.js?v=202611221841" defer></script>
+  <script src="js/main.js?v=202611221847" defer></script>
 </body>
 </html>

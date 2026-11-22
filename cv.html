@@ -101,7 +101,7 @@
     </main>
   </article>
 
-  <script src="data.js?v=202611221841"></script>
+  <script src="data.js?v=202611221847"></script>
   <script>
     (() => {
       const S = window.SITE, $ = (id) => document.getElementById(id);
@@ -146,7 +146,7 @@
         $("projects").append(row(p.year, t, p.tagline, tags));
       });
       if (S.experience.length) S.experience.forEach((e) => $("exp").append(row(e.period, h("h4", null, e.title), e.place)));
-      else { const n = h("div", "note", "Buscando mis primeras prácticas · 2027"); n.append(h("small", null, "Desarrollo web, sistemas o redes. Incorporación según calendario académico.")); $("exp").append(n); }
+      else { const n = h("div", "note", "Abierto a prácticas y al programa FORTE · 2027"); n.append(h("small", null, "Desarrollo web, sistemas o redes. Incorporación según calendario académico.")); $("exp").append(n); }
 
       const lv = (l) => (/^avanzado/i.test(l) ? 3 : /alto/i.test(l) ? 2 : 1);
       S.skills.forEach((g) => {
