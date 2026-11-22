@@ -25,7 +25,7 @@ python -m http.server 8000
 y abre http://localhost:8000
 
 ## Desplegar
-Sube el repo a GitHub como `USUARIO.github.io` → Settings → Pages → rama `main`, carpeta raíz.
+Repo `marcosshc.github.io` (privado de momento). Para publicarlo: hazlo público → Settings → Pages → rama `main`, carpeta raíz.
 
 ## Bitácora
 | Fase | Contenido | Estado |
