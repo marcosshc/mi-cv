@@ -76,10 +76,22 @@ window.SITE = {
     },
     {
       year: "2027",
-      title: "Próximo *capítulo*",
-      text: "Terminar el grado y dar el salto al mundo laboral. Busco unas prácticas donde aprender rápido y aportar desde el primer día.",
-      code: ["await futuro.contratar('marcos');", "// ¿lo escribimos juntos? _"],
+      title: "Programa *FORTE*",
+      text: "Termino el grado y doy el salto al mundo laboral con el programa FORTE: aprender rápido dentro de una empresa y aportar desde el primer día.",
+      code: ["$ git checkout -b forte", "Switched to a new branch 'forte'"],
     },
+    {
+      year: "2028",
+      title: "Máster en *IA*",
+      text: "El siguiente nivel: un máster en Inteligencia Artificial compaginado con el trabajo. Seguir aprendiendo sin dejar de construir.",
+      code: ["model.fit(experiencia, epochs=∞)", "// ¿lo escribimos juntos? _"],
+    },
+  ],
+
+  // Próximos pasos (bloque del CV)
+  nextSteps: [
+    { period: "2027", title: "Programa FORTE", text: "Primer paso profesional tras terminar el grado.", icon: "rocket", color: "#00F0C0" },
+    { period: "2028 →", title: "Máster en Inteligencia Artificial", text: "Compaginado con el trabajo.", icon: "brain", color: "#B794F6" },
   ],
 
   // Hall of Fame (fase 3)
@@ -114,16 +126,17 @@ window.SITE = {
       repo: "",
     },
     {
-      name: "Este portfolio",
+      name: "Préstamo de bicis eléctricas",
       year: "2026",
       status: "En desarrollo",
-      context: "Comercio Electrónico · trabajo individual",
-      tagline: "Mi CV como web: animaciones con scroll, versión androide generada a partir de mi foto y contenido editable desde un solo archivo.",
-      tags: ["HTML", "CSS", "JavaScript", "GSAP"],
-      image: "assets/img/projects/portfolio",
+      context: "Tecnologías y Sistemas Web · ESI-UCLM",
+      tagline:
+        "Plataforma para que los ayuntamientos gestionen un servicio de bicis eléctricas: 3 microservicios en Spring Boot (cuentas, estaciones y bicis, y un simulador de circulación), 2 frontends en Angular para ayuntamientos y ciudadanos, y MySQL.",
+      tags: ["Java 21", "Spring Boot", "Angular", "MySQL", "REST · Swagger"],
+      image: "assets/img/projects/bicis",
       linkLabel: "",
       link: "",
-      repo: "https://github.com/marcosshc/mi-cv", // privado por ahora
+      repo: "",
     },
   ],
 
@@ -138,10 +151,11 @@ window.SITE = {
   // CV clásico (fase 4)
   cv: {
     summary:
-      "Estudiante de 4º de Ingeniería Informática (Tecnologías de la Información) en la ESI de la UCLM. Me muevo con soltura entre el desarrollo web y los sistemas: he construido un sistema distribuido de streaming y, ahora, la plataforma de un club real en un equipo de cinco. Busco mis primeras prácticas para aprender rápido y aportar desde el primer día.",
+      "Estudiante de 4º de Ingeniería Informática (Tecnologías de la Información) en la ESI de la UCLM. Me muevo con soltura entre el desarrollo web y los sistemas: he construido un sistema distribuido de streaming y, ahora, la plataforma de un club real en un equipo de cinco. Mi siguiente paso es el programa FORTE y, después, un máster en Inteligencia Artificial compaginado con el trabajo.",
     facts: [
       { label: "Ubicación", value: "Ciudad Real, España" },
-      { label: "Disponibilidad", value: "Prácticas · 2027" },
+      { label: "Disponibilidad", value: "Programa FORTE · 2027" },
+      { label: "Objetivo", value: "Máster en IA" },
       { label: "Áreas", value: "Desarrollo web · Sistemas" },
     ],
   },
@@ -160,64 +174,69 @@ window.SITE = {
   experience: [], // Prácticas en el futuro: se añadirán aquí
 
   // Niveles: "Avanzado" · "Intermedio-alto" · "Intermedio".
-  // Si alguna no te convence, bórrala o cámbiale el nivel.
+  // icons: nombres de archivo en assets/icons/ (logos oficiales a color).
+  // Si alguna skill no te convence, bórrala o cámbiale el nivel.
   skills: [
     {
-      group: "Lenguajes",
+      group: "Lenguajes", icon: "code", color: "#00F0C0",
       items: [
-        { name: "Python", level: "Avanzado" },
-        { name: "Java", level: "Avanzado" },
-        { name: "JavaScript", level: "Avanzado" },
-        { name: "SQL", level: "Avanzado" },
-        { name: "TypeScript", level: "Intermedio-alto" },
-        { name: "C", level: "Intermedio-alto" },
-        { name: "Bash", level: "Intermedio-alto" },
+        { name: "Python", level: "Avanzado", icons: ["python"] },
+        { name: "Java", level: "Avanzado", icons: ["openjdk"] },
+        { name: "JavaScript", level: "Avanzado", icons: ["javascript"] },
+        { name: "SQL", level: "Avanzado", icons: ["sql"] },
+        { name: "TypeScript", level: "Intermedio-alto", icons: ["typescript"] },
+        { name: "C", level: "Intermedio-alto", icons: ["c"] },
+        { name: "Bash", level: "Intermedio-alto", icons: ["gnubash"] },
       ],
     },
     {
-      group: "Desarrollo web",
+      group: "Desarrollo web", icon: "layout", color: "#61DAFB",
       items: [
-        { name: "HTML y CSS", level: "Avanzado" },
-        { name: "React + Vite", level: "Intermedio-alto" },
-        { name: "Tailwind CSS", level: "Intermedio-alto" },
-        { name: "GSAP (animación)", level: "Intermedio-alto" },
-        { name: "WordPress", level: "Intermedio-alto" },
-        { name: "APIs REST", level: "Intermedio-alto" },
+        { name: "HTML y CSS", level: "Avanzado", icons: ["html5", "css3"] },
+        { name: "React + Vite", level: "Intermedio-alto", icons: ["react", "vite"] },
+        { name: "Angular", level: "Intermedio-alto", icons: ["angular"] },
+        { name: "Tailwind CSS", level: "Intermedio-alto", icons: ["tailwindcss"] },
+        { name: "GSAP (animación)", level: "Intermedio-alto", icons: ["greensock"] },
+        { name: "WordPress", level: "Intermedio-alto", icons: ["wordpress"] },
+        { name: "Spring Boot (APIs REST)", level: "Intermedio-alto", icons: ["springboot"] },
+        { name: "APIs REST", level: "Intermedio-alto", icons: ["api"] },
       ],
     },
     {
-      group: "Datos y servicios",
+      group: "Datos y servicios", icon: "database", color: "#3FCF8E",
       items: [
-        { name: "PostgreSQL", level: "Intermedio-alto" },
-        { name: "Supabase", level: "Intermedio-alto" },
-        { name: "Pagos con Stripe", level: "Intermedio" },
+        { name: "PostgreSQL", level: "Intermedio-alto", icons: ["postgresql"] },
+        { name: "MySQL", level: "Intermedio-alto", icons: ["mysql"] },
+        { name: "Supabase", level: "Intermedio-alto", icons: ["supabase"] },
+        { name: "Pagos con Stripe", level: "Intermedio", icons: ["stripe"] },
       ],
     },
     {
-      group: "Sistemas y redes",
+      group: "Sistemas y redes", icon: "server", color: "#FCC624",
       items: [
-        { name: "Linux", level: "Avanzado" },
-        { name: "Redes TCP/IP", level: "Intermedio-alto" },
-        { name: "Sistemas distribuidos (ZeroC Ice, RPC)", level: "Intermedio-alto" },
-        { name: "Docker", level: "Intermedio" },
+        { name: "Linux", level: "Avanzado", icons: ["linux"] },
+        { name: "Redes TCP/IP", level: "Intermedio-alto", icons: ["network"] },
+        { name: "Sistemas distribuidos (ZeroC Ice, RPC)", level: "Intermedio-alto", icons: ["distributed"] },
+        { name: "Docker", level: "Intermedio", icons: ["docker"] },
       ],
     },
     {
-      group: "Herramientas y forma de trabajar",
+      group: "Herramientas y forma de trabajar", icon: "tools", color: "#FF8A65",
       items: [
-        { name: "Git y GitHub (ramas, pull requests)", level: "Avanzado" },
-        { name: "Scrum y sprints", level: "Intermedio-alto" },
-        { name: "Tests E2E con Playwright", level: "Intermedio" },
-        { name: "Despliegue en Vercel y GitHub Pages", level: "Intermedio-alto" },
+        { name: "Git y GitHub (ramas, pull requests)", level: "Avanzado", icons: ["git", "github"] },
+        { name: "Scrum y sprints", level: "Intermedio-alto", icons: ["scrum"] },
+        { name: "Despliegue en Vercel y GitHub Pages", level: "Intermedio-alto", icons: ["vercel", "githubpages"] },
+        { name: "Tests E2E con Playwright", level: "Intermedio", icons: ["tests"] },
       ],
     },
   ],
+  // icon: uno de los iconos de trazo definidos en main.js (ICONS)
   softSkills: [
-    { name: "Constancia", text: "No suelto un problema hasta que funciona." },
-    { name: "Trabajo en equipo", text: "Cinco personas, un repositorio, ramas y revisiones sin pisarnos." },
-    { name: "Resolución de problemas", text: "Divido, pruebo y depuro hasta encontrar la causa." },
-    { name: "Aprendizaje rápido", text: "De ZeroC Ice a React y Supabase en el mismo curso." },
-    { name: "Trato con el cliente", text: "Requisitos, entregas y cambios con un club de verdad." },
+    { name: "Constancia", text: "No suelto un problema hasta que funciona.", icon: "flame", color: "#FF8A65" },
+    { name: "Trabajo en equipo", text: "Cinco personas, un repositorio, ramas y revisiones sin pisarnos.", icon: "users", color: "#61DAFB" },
+    { name: "Resolución de problemas", text: "Divido, pruebo y depuro hasta encontrar la causa.", icon: "puzzle", color: "#B794F6" },
+    { name: "Aprendizaje rápido", text: "De ZeroC Ice a React y Supabase en el mismo curso.", icon: "zap", color: "#FCC624" },
+    { name: "Trato con el cliente", text: "Requisitos, entregas y cambios con un club de verdad.", icon: "handshake", color: "#00F0C0" },
   ],
   languages: [
     { name: "Español", level: "Nativo" },

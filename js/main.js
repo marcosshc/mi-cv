@@ -225,29 +225,77 @@
       exp.append(box);
     }
   }
+  // Iconos de trazo (24×24) para grupos, soft skills y próximos pasos
+  const ICONS = {
+    code: '<path d="m8 6-6 6 6 6"/><path d="m16 6 6 6-6 6"/>',
+    layout: '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/>',
+    database: '<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>',
+    server: '<rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7 6.5h.01M7 17.5h.01"/>',
+    tools: '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/>',
+    flame: '<path d="M12 22c4 0 7-2.8 7-7 0-4-3-6.5-4-10-2 2-2.5 4-2.5 4S10 7 9 3C6.5 6 5 9.5 5 15c0 4.2 3 7 7 7z"/><path d="M12 22c-1.7 0-3-1.3-3-3 0-2 1.5-3 3-5 1.5 2 3 3 3 5 0 1.7-1.3 3-3 3z"/>',
+    users: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 21a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18.5 14.5a6.5 6.5 0 0 1 3 6.5"/>',
+    puzzle: '<path d="M9 3h4a2 2 0 1 1 3 0h3v5a2 2 0 1 0 0 3v5h-5a2 2 0 1 1-3 0H6v-5a2 2 0 1 0 0-3V3z"/>',
+    zap: '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
+    handshake: '<path d="m11 17 2 2a1.4 1.4 0 0 0 2-2"/><path d="m14 14 2.5 2.5a1.4 1.4 0 0 0 2-2l-3.9-3.9a2 2 0 0 0-2.8 0l-.9.9a1.4 1.4 0 0 1-2-2L11.6 6.8a3 3 0 0 1 4 0L19 9.5h3M2 9.5h3l5 5"/><path d="M2 4v9M22 4v9"/>',
+    rocket: '<path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2-.1-2.8a2.1 2.1 0 0 0-2.9-.2z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.9A12.9 12.9 0 0 1 22 2c0 2.7-.8 7.5-6 11a22 22 0 0 1-4 2z"/><path d="M9 12H4s.6-3 2-4c1.6-1.1 5 0 5 0M12 15v5s3-.6 4-2c1.1-1.6 0-5 0-5"/>',
+    brain: '<path d="M12 5a3 3 0 1 0-5.9.8A4 4 0 0 0 4 13a4 4 0 0 0 2 6.6A3 3 0 0 0 12 19z"/><path d="M12 5a3 3 0 1 1 5.9.8A4 4 0 0 1 20 13a4 4 0 0 1-2 6.6A3 3 0 0 1 12 19z"/><path d="M12 5v14"/>',
+  };
+  const icon = (name, color) => {
+    const t = el("span", "ico");
+    t.style.setProperty("--c", color || "var(--acc)");
+    t.setAttribute("aria-hidden", "true");
+    t.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICONS[name] || ICONS.code}</svg>`;
+    return t;
+  };
+
+  const nextEl = $("[data-next]");
+  (SITE.nextSteps || []).forEach((n) => {
+    if (!nextEl) return;
+    const li = el("li", "next__item");
+    li.style.setProperty("--c", n.color);
+    const box = el("div");
+    box.append(el("time", null, n.period), el("h4", null, n.title), el("p", null, n.text));
+    li.append(icon(n.icon, n.color), box);
+    nextEl.append(li);
+  });
+
   const lvl = (l) => (/^avanzado/i.test(l) ? 3 : /alto/i.test(l) ? 2 : 1);
   const skillsEl = $("[data-skills]");
   (SITE.skills || []).forEach((g) => {
     if (!skillsEl) return;
     const box = el("div", "skill-group");
+    box.style.setProperty("--c", g.color || "var(--acc)");
+    const head = el("div", "skill-group__head");
+    head.append(icon(g.icon, g.color), el("h4", null, g.group), el("span", "skill-group__count", pad(g.items.length)));
     const ul = el("ul");
     g.items.forEach((s) => {
       const li = el("li");
+      if (lvl(s.level) === 3) li.className = "is-top";
+      const logos = el("span", "logos");
+      logos.setAttribute("aria-hidden", "true");
+      (s.icons || []).forEach((ic) => {
+        const im = el("img");
+        im.src = `assets/icons/${ic}.svg`; im.alt = ""; im.width = 20; im.height = 20; im.loading = "lazy";
+        logos.append(im);
+      });
       const m = el("i", "meter");
       m.dataset.lv = lvl(s.level);
       m.setAttribute("role", "img");
       m.setAttribute("aria-label", `Nivel: ${s.level}`);
       m.append(el("b"), el("b"), el("b"));
-      li.append(el("span", null, s.name), m);
+      li.append(logos, el("span", "skill__name", s.name), m);
       ul.append(li);
     });
-    box.append(el("h4", null, g.group), ul);
+    box.append(head, ul);
     skillsEl.append(box);
   });
   const softs = $("[data-softs]");
   (SITE.softSkills || []).forEach((s) => {
     const li = el("li");
-    li.append(el("h4", null, s.name), el("p", null, s.text));
+    li.style.setProperty("--c", s.color || "var(--acc)");
+    const txt = el("div");
+    txt.append(el("h4", null, s.name), el("p", null, s.text));
+    li.append(icon(s.icon, s.color), txt);
     softs && softs.append(li);
   });
   const langs = $("[data-languages]");
