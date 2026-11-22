@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Marcos Heredia Cerro · Ingeniero Informático</title>
+  <meta name="description" content="Portfolio y CV de Marcos Heredia Cerro, estudiante de 4º de Ingeniería Informática (Tecnologías de la Información) en la ESI de la UCLM. Disponible para prácticas.">
+  <meta name="author" content="Marcos Heredia Cerro">
+  <meta name="theme-color" content="#0B0A12">
+  <!-- TODO: cambia USUARIO por tu usuario de GitHub cuando publiques -->
+  <link rel="canonical" href="https://USUARIO.github.io/">
+
+  <!-- Open Graph / LinkedIn -->
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="Marcos Heredia Cerro · Ingeniero Informático">
+  <meta property="og:description" content="Estudiante de 4º de Ingeniería Informática en la UCLM. Trayectoria, proyectos y CV.">
+  <meta property="og:url" content="https://USUARIO.github.io/">
+  <meta property="og:image" content="https://USUARIO.github.io/assets/img/og-image.jpg">
+  <meta property="og:locale" content="es_ES">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23FF5A1F'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='Arial Black,Arial' font-weight='900' font-size='30' fill='%230B0A12'%3EMH%3C/text%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="assets/img/hero-cutout.webp" imagesrcset="assets/img/hero-cutout-800.webp 469w, assets/img/hero-cutout.webp 722w" imagesizes="(max-width: 700px) 70vw, 40vw" fetchpriority="high">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#cv">Saltar directamente al CV</a>
+
+  <header class="nav" data-nav>
+    <a class="nav__logo" href="#inicio" aria-label="Inicio">MH<span>.</span></a>
+    <nav aria-label="Principal">
+      <ul class="nav__links">
+        <li><a href="#trayectoria">Trayectoria</a></li>
+        <li><a href="#proyectos">Proyectos</a></li>
+        <li><a href="#cv">CV</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn--small btn--primary" href="assets/cv-marcos-heredia.pdf" download data-cv-link>Descargar CV</a>
+  </header>
+
+  <main id="main">
+    <!-- ============ FASE 1 · HERO ============ -->
+    <section class="hero" id="inicio" aria-labelledby="hero-title">
+      <div class="hero__bg" aria-hidden="true">
+        <div class="hero__glow" data-glow></div>
+        <div class="hero__grid"></div>
+        <div class="hero__noise"></div>
+      </div>
+
+      <h1 id="hero-title" class="sr-only">Marcos Heredia Cerro</h1>
+
+      <div class="hero__stage">
+        <div class="hero__name hero__name--fill" aria-hidden="true" data-depth="-18">
+          <span class="hero__line" data-name="first">Marcos</span>
+          <span class="hero__line" data-name="last">Heredia</span>
+        </div>
+
+        <img class="hero__photo" data-depth="10"
+             src="assets/img/hero-cutout.webp"
+             srcset="assets/img/hero-cutout-800.webp 469w, assets/img/hero-cutout.webp 722w"
+             sizes="(max-width: 700px) 70vw, 40vw"
+             width="722" height="1232" fetchpriority="high" decoding="async"
+             alt="Marcos Heredia Cerro, de perfil, con camisa azul marino">
+
+        <div class="hero__name hero__name--outline" aria-hidden="true" data-depth="-30">
+          <span class="hero__line" data-name="first">Marcos</span>
+          <span class="hero__line" data-name="last">Heredia</span>
+        </div>
+      </div>
+
+      <div class="hero__meta">
+        <p class="hero__kicker"><span class="pulse" aria-hidden="true"></span><span data-bind="hero.kicker">Disponible para prácticas · 2027</span></p>
+        <p class="hero__headline" data-bind="hero.headline">Ingeniero informático en formación, rama de Tecnologías de la Información.</p>
+      </div>
+
+      <div class="hero__cta">
+        <a class="btn btn--primary" href="#trayectoria">Ver mi trayectoria</a>
+        <a class="btn btn--ghost" href="#cv">Ir al CV</a>
+      </div>
+
+      <div class="hero__scroll" aria-hidden="true"><span>Scroll</span><i></i></div>
+    </section>
+
+    <!-- ============ FASES SIGUIENTES (en construcción) ============ -->
+    <section class="soon" id="trayectoria" aria-labelledby="t-trayectoria">
+      <p class="eyebrow">02 · Fase 2</p>
+      <h2 id="t-trayectoria">Trayectoria</h2>
+      <p>Cinemáticas controladas por scroll. En construcción.</p>
+    </section>
+    <section class="soon" id="proyectos" aria-labelledby="t-proyectos">
+      <p class="eyebrow">03 · Fase 3</p>
+      <h2 id="t-proyectos">Hall of Fame</h2>
+      <p>Proyectos y estadísticas. En construcción.</p>
+    </section>
+    <section class="soon" id="cv" aria-labelledby="t-cv">
+      <p class="eyebrow">04 · Fase 4</p>
+      <h2 id="t-cv">Currículum</h2>
+      <p>Formación, skills, idiomas y descarga en PDF. En construcción.</p>
+    </section>
+    <section class="soon" id="contacto" aria-labelledby="t-contacto">
+      <p class="eyebrow">05 · Fase 4</p>
+      <h2 id="t-contacto">Contacto</h2>
+      <p>En construcción.</p>
+    </section>
+  </main>
+
+  <script src="data.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>

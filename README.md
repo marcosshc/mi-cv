@@ -1,0 +1,37 @@
+# Marcos Heredia Cerro · Portfolio / CV
+
+Página web personal para el trabajo teórico de **Comercio Electrónico** (Grado en Ingeniería Informática, ESI · UCLM).
+
+## Estructura
+```
+index.html        página única
+data.js           TODO el contenido (textos, trayectoria, proyectos, skills...)
+css/styles.css    estilos (paleta y tipografías en :root)
+js/main.js        render desde data.js + animaciones
+assets/img/       imágenes optimizadas (webp)
+assets/originals/ fotos originales (ignoradas por git)
+```
+
+## Tecnologías
+HTML, CSS y JavaScript sin build · [GSAP](https://gsap.com/) + ScrollTrigger · [Lenis](https://lenis.darkroom.engineering/) (scroll suave) · fotos recortadas con `rembg`.
+
+## Editar contenido
+Abre `data.js`. Todo lo marcado con `// TODO` está pendiente de revisar.
+
+## Ver en local
+```
+python -m http.server 8000
+```
+y abre http://localhost:8000
+
+## Desplegar
+Sube el repo a GitHub como `USUARIO.github.io` → Settings → Pages → rama `main`, carpeta raíz.
+
+## Bitácora
+| Fase | Contenido | Estado |
+|---|---|---|
+| 1 | Hero: foto recortada, nombre gigante en dos capas, parallax ratón/scroll | ✅ |
+| 2 | Cinemáticas de trayectoria (pinned + ScrollTrigger) | ⏳ |
+| 3 | Hall of Fame de proyectos + stats animados | ⏳ |
+| 4 | CV clásico + contacto + PDF | ⏳ |
+| 5 | Pulido, responsive, accesibilidad, OG image | ⏳ |
