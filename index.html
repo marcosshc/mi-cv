@@ -58,8 +58,26 @@
         <li><a href="#contacto">Contacto</a></li>
       </ul>
     </nav>
-    <a class="btn btn--small btn--primary" href="assets/cv-marcos-heredia.pdf" download data-cv-link><span>Descargar CV</span></a>
+    <div class="nav__right">
+      <a class="btn btn--small btn--primary" href="assets/cv-marcos-heredia.pdf" download data-cv-link><span>Descargar CV</span></a>
+      <button class="burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu" data-burger>
+        <i></i><i></i>
+      </button>
+    </div>
   </header>
+
+  <!-- Menú a pantalla completa (móvil) -->
+  <div class="menu" id="menu" hidden data-menu>
+    <nav aria-label="Menú móvil">
+      <ol class="menu__links">
+        <li><a href="#trayectoria"><span>02</span>Trayectoria</a></li>
+        <li><a href="#proyectos"><span>03</span>Proyectos</a></li>
+        <li><a href="#cv"><span>04</span>Currículum</a></li>
+        <li><a href="#contacto"><span>05</span>Contacto</a></li>
+      </ol>
+    </nav>
+    <p class="menu__foot"><a data-email-link href="mailto:marcos.heredia@alu.uclm.es">marcos.heredia@alu.uclm.es</a></p>
+  </div>
 
   <main id="main">
     <!-- ============ HERO ============ -->
@@ -159,28 +177,99 @@
       <p class="statement__text" data-statement>Programando mi futuro línea a línea.</p>
     </section>
 
-    <!-- ============ FASES SIGUIENTES (en construcción) ============ -->
-    <section class="soon" id="trayectoria" aria-labelledby="t-trayectoria">
-      <p class="eyebrow">02 · Fase 2</p>
-      <h2 id="t-trayectoria">Trayectoria</h2>
-      <p>Cinemáticas controladas por scroll. En construcción.</p>
+    <!-- ============ 02 · TRAYECTORIA (película horizontal) ============ -->
+    <section class="journey" id="trayectoria" aria-labelledby="journey-title">
+      <div class="journey__pin">
+        <header class="journey__head">
+          <p class="eyebrow">02 — Trayectoria</p>
+          <h2 class="sec-title" id="journey-title" data-rich="journeyTitle">De player one a ingeniero</h2>
+        </header>
+        <ol class="journey__track" data-journey></ol>
+        <div class="journey__rail" aria-hidden="true">
+          <div class="journey__line"><i data-journey-fill></i></div>
+          <ol class="journey__ticks" data-journey-ticks></ol>
+        </div>
+      </div>
     </section>
-    <section class="soon" id="proyectos" aria-labelledby="t-proyectos">
-      <p class="eyebrow">03 · Fase 3</p>
-      <h2 id="t-proyectos">Hall of Fame</h2>
-      <p>Proyectos y estadísticas. En construcción.</p>
+
+    <!-- ============ 03 · HALL OF FAME ============ -->
+    <section class="fame" id="proyectos" aria-labelledby="fame-title">
+      <header class="sec-head">
+        <p class="eyebrow">03 — Proyectos</p>
+        <h2 class="sec-title" id="fame-title">Hall of <em>fame</em></h2>
+        <p class="sec-lead">Lo que he construido hasta ahora: de la idea al despliegue.</p>
+      </header>
+      <div class="fame__grid" data-projects></div>
+      <dl class="stats" data-stats></dl>
     </section>
-    <section class="soon" id="cv" aria-labelledby="t-cv">
-      <p class="eyebrow">04 · Fase 4</p>
-      <h2 id="t-cv">Currículum</h2>
-      <p>Formación, skills, idiomas y descarga en PDF. En construcción.</p>
+
+    <!-- ============ 04 · CURRÍCULUM ============ -->
+    <section class="cv" id="cv" aria-labelledby="cv-title">
+      <div class="cv__grid">
+        <aside class="cv__side">
+          <p class="eyebrow">04 — Currículum</p>
+          <h2 class="sec-title" id="cv-title">El <em>CV</em>,<br>sin rodeos</h2>
+          <p class="cv__summary" data-bind="cv.summary"></p>
+          <dl class="cv__facts" data-facts></dl>
+          <div class="cv__actions">
+            <a class="btn btn--primary" href="assets/cv-marcos-heredia.pdf" download data-cv-link><span>Descargar PDF</span></a>
+            <a class="btn btn--ghost" href="#contacto"><span>Contactar</span></a>
+          </div>
+        </aside>
+
+        <div class="cv__main">
+          <section class="cv-block" aria-labelledby="cvb-edu">
+            <h3 class="cv-block__title" id="cvb-edu"><span>01</span>Formación</h3>
+            <ol class="cv-rows" data-education></ol>
+          </section>
+          <section class="cv-block" aria-labelledby="cvb-exp">
+            <h3 class="cv-block__title" id="cvb-exp"><span>02</span>Experiencia</h3>
+            <div data-experience></div>
+          </section>
+          <section class="cv-block" aria-labelledby="cvb-skills">
+            <h3 class="cv-block__title" id="cvb-skills"><span>03</span>Skills técnicas</h3>
+            <div class="skills" data-skills></div>
+            <p class="skills__legend" aria-hidden="true">
+              <span><i class="meter" data-lv="3"><b></b><b></b><b></b></i>Avanzado</span>
+              <span><i class="meter" data-lv="2"><b></b><b></b><b></b></i>Intermedio-alto</span>
+              <span><i class="meter" data-lv="1"><b></b><b></b><b></b></i>Intermedio</span>
+            </p>
+          </section>
+          <section class="cv-block" aria-labelledby="cvb-soft">
+            <h3 class="cv-block__title" id="cvb-soft"><span>04</span>Soft skills</h3>
+            <ul class="softs" data-softs></ul>
+          </section>
+          <section class="cv-block" aria-labelledby="cvb-lang">
+            <h3 class="cv-block__title" id="cvb-lang"><span>05</span>Idiomas</h3>
+            <div class="langs" data-languages></div>
+          </section>
+        </div>
+      </div>
     </section>
-    <section class="soon" id="contacto" aria-labelledby="t-contacto">
-      <p class="eyebrow">05 · Fase 4</p>
-      <h2 id="t-contacto">Contacto</h2>
-      <p>En construcción.</p>
+
+    <!-- ============ 05 · CONTACTO ============ -->
+    <section class="contact" id="contacto" aria-labelledby="contact-title">
+      <img class="topo" src="assets/img/topo.svg" alt="" aria-hidden="true" loading="lazy">
+      <p class="eyebrow">05 — Contacto</p>
+      <h2 class="contact__title" id="contact-title">
+        <span class="contact__line">¿Trabajamos</span>
+        <span class="contact__line"><em>juntos</em>?</span>
+      </h2>
+      <div class="contact__mailrow">
+        <a class="contact__mail" data-email-link href="mailto:marcos.heredia@alu.uclm.es"><span data-email>marcos.heredia@alu.uclm.es</span><i aria-hidden="true">↗</i></a>
+        <button class="btn btn--ghost copy" type="button" data-copy><span>Copiar email</span></button>
+      </div>
+      <ul class="contact__links" data-contact-links></ul>
     </section>
   </main>
+
+  <footer class="footer">
+    <svg class="footer__sig" viewBox="0 0 1542 459" aria-hidden="true"><path fill-rule="evenodd" data-sig-copy/></svg>
+    <p>© <span data-year>2026</span> Marcos Heredia Cerro</p>
+    <p>Ciudad Real · <time data-clock>--:--</time></p>
+    <p>Hecho a mano con HTML, CSS y JS</p>
+    <a class="footer__top" href="#inicio">Volver arriba <i aria-hidden="true">↑</i></a>
+  </footer>
 
   <script src="data.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>

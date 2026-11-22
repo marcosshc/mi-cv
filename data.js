@@ -40,33 +40,45 @@ window.SITE = {
     },
   },
 
-  // Etapas para las cinemáticas (fase 2)
+  // Trayectoria: cada etapa es un capítulo. "accent" va en serif turquesa
+  // dentro del título; "code" es la línea de la terminal de ese capítulo.
+  journeyTitle: "De *player one* a ingeniero",
   timeline: [
-    { year: "2005", title: "Player one", text: "Empieza la partida." },
+    {
+      year: "2005",
+      title: "Player *one*",
+      text: "Nace un curioso de los que desmontan las cosas para ver cómo funcionan.",
+      code: ["const marcos = new Developer();", "// cargando curiosidad..."],
+    },
     {
       year: "2021",
-      title: "Bachillerato Tecnológico",
+      title: "Bachillerato *Tecnológico*",
       text: "Salesianos Hermano Gárate, Ciudad Real. Primeras líneas de código y la certeza de querer dedicarme a esto.",
+      code: ["import { curiosidad } from 'salesianos';", "decidir('ingeniería informática');"],
     },
     {
       year: "2023",
-      title: "Ingeniería Informática",
-      text: "Entro en la Escuela Superior de Informática de la UCLM, en Ciudad Real.",
+      title: "Ingeniería *Informática*",
+      text: "Entro en la Escuela Superior de Informática de la UCLM, en Ciudad Real. Algoritmos, sistemas, redes y muchas horas de práctica.",
+      code: ["$ git init carrera", "Initialized empty repository in ~/esi-uclm"],
     },
     {
       year: "2025",
-      title: "Rama de Tecnologías de la Información",
-      text: "Elijo TI: redes, sistemas y servicios. Construyo Spotifice, un sistema distribuido de streaming de música en Python.",
+      title: "Rama de *TI*",
+      text: "Elijo Tecnologías de la Información: redes, sistemas y servicios. Construyo Spotifice, un sistema distribuido de streaming de música en Python.",
+      code: ["$ ./run.sh spotifice", "media_server  ▸ listo · 3 nodos conectados"],
     },
     {
       year: "2026",
-      title: "4º curso · primer cliente real",
-      text: "Desarrollamos en un equipo de cinco la plataforma web y la tienda del Club Balonmano Pozuelo de Calatrava.",
+      title: "Primer cliente *real*",
+      text: "En un equipo de cinco desarrollamos la plataforma web y la tienda del Club Balonmano Pozuelo de Calatrava, con sprints, ramas y revisiones.",
+      code: ["$ git push origin marcos", "✓ PR aprobado · desplegado en Vercel"],
     },
     {
       year: "2027",
-      title: "Próximo capítulo",
-      text: "Terminar el grado y dar el salto al mundo laboral. ¿Lo escribimos juntos?",
+      title: "Próximo *capítulo*",
+      text: "Terminar el grado y dar el salto al mundo laboral. Busco unas prácticas donde aprender rápido y aportar desde el primer día.",
+      code: ["await futuro.contratar('marcos');", "// ¿lo escribimos juntos? _"],
     },
   ],
 
@@ -83,6 +95,8 @@ window.SITE = {
       tagline:
         "Plataforma web y tienda online de Las Espartanas, primer equipo femenino de Castilla-La Mancha en la Liga Guerreras Iberdrola: web pública, panel para que el club lo edite todo en tiempo real, tienda con pagos y cuentas de socios.",
       tags: ["React", "TypeScript", "Supabase", "Stripe", "Playwright"],
+      image: "assets/img/projects/balonmano",
+      linkLabel: "Ver la web",
       link: "https://pagina-balonmano-fem.vercel.app",
       repo: "",
     },
@@ -94,6 +108,8 @@ window.SITE = {
       tagline:
         "Sistema distribuido de streaming de música: servidor de medios, reproductor y control remoto comunicados por middleware RPC, con playlists y usuarios.",
       tags: ["Python", "ZeroC Ice", "RPC", "Linux"],
+      image: "assets/img/projects/spotifice",
+      linkLabel: "",
       link: "",
       repo: "",
     },
@@ -104,6 +120,8 @@ window.SITE = {
       context: "Comercio Electrónico · trabajo individual",
       tagline: "Mi CV como web: animaciones con scroll, versión androide generada a partir de mi foto y contenido editable desde un solo archivo.",
       tags: ["HTML", "CSS", "JavaScript", "GSAP"],
+      image: "assets/img/projects/portfolio",
+      linkLabel: "",
       link: "",
       repo: "https://github.com/marcosshc/mi-cv", // privado por ahora
     },
@@ -118,6 +136,15 @@ window.SITE = {
   ],
 
   // CV clásico (fase 4)
+  cv: {
+    summary:
+      "Estudiante de 4º de Ingeniería Informática (Tecnologías de la Información) en la ESI de la UCLM. Me muevo con soltura entre el desarrollo web y los sistemas: he construido un sistema distribuido de streaming y, ahora, la plataforma de un club real en un equipo de cinco. Busco mis primeras prácticas para aprender rápido y aportar desde el primer día.",
+    facts: [
+      { label: "Ubicación", value: "Ciudad Real, España" },
+      { label: "Disponibilidad", value: "Prácticas · 2027" },
+      { label: "Áreas", value: "Desarrollo web · Sistemas" },
+    ],
+  },
   education: [
     {
       period: "2023 – actualidad",
@@ -201,6 +228,6 @@ window.SITE = {
     email: "marcos.heredia@alu.uclm.es",
     linkedin: "", // pendiente de crear
     github: "https://github.com/marcosshc",
-    cvPdf: "assets/cv-marcos-heredia.pdf", // TODO: el PDF se genera en la fase 4
+    cvPdf: "assets/cv-marcos-heredia.pdf", // se regenera con tools/generar_cv_pdf.py
   },
 };

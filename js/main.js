@@ -74,6 +74,278 @@
   };
   rows.forEach(fillRow);
 
+  // Texto con *acentos* → <em> (serif turquesa)
+  const richInto = (node, str) => {
+    node.textContent = "";
+    String(str).split(/(\*[^*]+\*)/).forEach((ch) => {
+      if (!ch) return;
+      node.append(ch.startsWith("*") ? el("em", null, ch.slice(1, -1)) : ch);
+    });
+  };
+  $$("[data-rich]").forEach((n) => { const v = get(SITE, n.dataset.rich); if (v) richInto(n, v); });
+  const pad = (n) => String(n).padStart(2, "0");
+
+  /* ---------- 02 · Trayectoria: un capítulo por etapa ---------- */
+  const jTrack = $("[data-journey]");
+  const chaptersData = SITE.timeline || [];
+  if (jTrack) {
+    chaptersData.forEach((c, i) => {
+      const li = el("li", "chapter");
+      const yr = el("span", "chapter__year");
+      yr.setAttribute("aria-hidden", "true");
+      yr.append(el("span", null, c.year));
+
+      const body = el("div", "chapter__body");
+      const idx = el("p", "chapter__idx");
+      idx.append(el("b", null, c.year), ` · ${pad(i + 1)} / ${pad(chaptersData.length)}`);
+      const h = el("h3", "chapter__title");
+      richInto(h, c.title);
+      body.append(idx, h, el("p", "chapter__text", c.text));
+
+      const term = el("div", "term");
+      term.setAttribute("aria-hidden", "true");
+      const bar = el("div", "term__bar");
+      bar.append(el("i"), el("i"), el("i"), el("span", null, "marcos@esi:~"));
+      const pre = el("pre");
+      (c.code || []).forEach((line, k, arr) => {
+        const ln = el("span", "ln");
+        if (line.startsWith("$ ")) ln.append(el("span", "p", "$ "), line.slice(2));
+        else ln.append(line);
+        if (k === arr.length - 1) ln.append(el("span", "caret"));
+        pre.append(ln);
+      });
+      term.append(bar, pre);
+      li.append(yr, body, term);
+      jTrack.append(li);
+    });
+    const ticks = $("[data-journey-ticks]");
+    chaptersData.forEach((c) => ticks.append(el("li", null, c.year)));
+  }
+
+  /* ---------- 03 · Proyectos ---------- */
+  const grid = $("[data-projects]");
+  (SITE.projects || []).forEach((p, i) => {
+    if (!grid) return;
+    const card = el("article", i === 0 ? "pcard pcard--feature" : "pcard");
+    card.tabIndex = 0;
+    card.setAttribute("aria-labelledby", `pname-${i}`);
+
+    const media = el("div", "pcard__media");
+    if (p.image) {
+      const im = el("img");
+      im.src = `${p.image}.webp`;
+      im.srcset = `${p.image}-640.webp 640w, ${p.image}.webp 1200w`;
+      im.sizes = i === 0 ? "(max-width: 900px) 100vw, 95vw" : "(max-width: 900px) 100vw, 48vw";
+      im.width = 1200; im.height = 750; im.loading = "lazy"; im.decoding = "async";
+      im.alt = `Captura de ${p.name}`;
+      media.append(im);
+    }
+    const top = el("div", "pcard__top");
+    top.append(
+      el("span", "pcard__num", pad(i + 1)),
+      el("span", p.status === "En desarrollo" ? "pill pill--live" : "pill", p.status || ""),
+      el("span", "pcard__year", p.year)
+    );
+    const body = el("div", "pcard__body");
+    const name = el("h3", "pcard__name", p.name);
+    name.id = `pname-${i}`;
+    const reveal = el("div", "pcard__reveal");
+    const inner = el("div");
+    const tags = el("ul", "tags");
+    (p.tags || []).forEach((t) => tags.append(el("li", null, t)));
+    const foot = el("div", "pcard__foot");
+    if (p.link) {
+      const a = el("a", "pcard__link");
+      a.href = p.link; a.target = "_blank"; a.rel = "noopener";
+      a.append(p.linkLabel || "Ver proyecto", el("i", null, "↗"));
+      a.setAttribute("aria-label", `${p.linkLabel || "Ver proyecto"}: ${p.name} (se abre en otra pestaña)`);
+      foot.append(a);
+    }
+    if (p.repo && !p.link) {
+      foot.append(el("span", "pcard__private", "Lo estás viendo ahora mismo ✦"));
+    } else if (!p.repo) {
+      foot.append(el("span", "pcard__private", "Código en repositorio privado"));
+    }
+    inner.append(el("p", "pcard__desc", p.tagline), tags, foot);
+    reveal.append(inner);
+    body.append(el("p", "pcard__ctx", p.context || ""), name, reveal);
+    card.append(media, el("div", "pcard__glare"), top, body);
+    grid.append(card);
+  });
+
+  const statsEl = $("[data-stats]");
+  (SITE.stats || []).forEach((s) => {
+    if (!statsEl) return;
+    const box = el("div", "stat");
+    const dd = el("dd");
+    const num = el("span", "stat__num", String(s.value));
+    num.dataset.to = s.value;
+    dd.append(num);
+    if (s.suffix) dd.append(el("sup", null, s.suffix));
+    box.append(dd, el("dt", null, s.label));
+    statsEl.append(box);
+  });
+
+  /* ---------- 04 · Currículum ---------- */
+  const facts = $("[data-facts]");
+  ((SITE.cv && SITE.cv.facts) || []).forEach((f) => {
+    const d = el("div");
+    d.append(el("dt", null, f.label), el("dd", null, f.value));
+    facts && facts.append(d);
+  });
+  const edu = $("[data-education]");
+  (SITE.education || []).forEach((e) => {
+    const li = el("li");
+    const box = el("div");
+    box.append(el("h4", null, e.title), el("p", null, e.place));
+    li.append(el("time", null, e.period), box);
+    edu && edu.append(li);
+  });
+  const exp = $("[data-experience]");
+  if (exp) {
+    if ((SITE.experience || []).length) {
+      const ol = el("ol", "cv-rows");
+      SITE.experience.forEach((e) => {
+        const li = el("li");
+        const box = el("div");
+        box.append(el("h4", null, e.title), el("p", null, e.place));
+        li.append(el("time", null, e.period), box);
+        ol.append(li);
+      });
+      exp.append(ol);
+    } else {
+      const box = el("div", "cv-empty");
+      const txt = el("div");
+      const sub = el("span", null, "Si tu empresa tiene un hueco, ");
+      const a = el("a", null, "hablemos");
+      a.href = "#contacto";
+      sub.append(a, ".");
+      txt.append(el("strong", null, "Buscando mis primeras prácticas · 2027"), sub);
+      box.append(el("span", "pulse"), txt);
+      exp.append(box);
+    }
+  }
+  const lvl = (l) => (/^avanzado/i.test(l) ? 3 : /alto/i.test(l) ? 2 : 1);
+  const skillsEl = $("[data-skills]");
+  (SITE.skills || []).forEach((g) => {
+    if (!skillsEl) return;
+    const box = el("div", "skill-group");
+    const ul = el("ul");
+    g.items.forEach((s) => {
+      const li = el("li");
+      const m = el("i", "meter");
+      m.dataset.lv = lvl(s.level);
+      m.setAttribute("role", "img");
+      m.setAttribute("aria-label", `Nivel: ${s.level}`);
+      m.append(el("b"), el("b"), el("b"));
+      li.append(el("span", null, s.name), m);
+      ul.append(li);
+    });
+    box.append(el("h4", null, g.group), ul);
+    skillsEl.append(box);
+  });
+  const softs = $("[data-softs]");
+  (SITE.softSkills || []).forEach((s) => {
+    const li = el("li");
+    li.append(el("h4", null, s.name), el("p", null, s.text));
+    softs && softs.append(li);
+  });
+  const langs = $("[data-languages]");
+  const CEFR = ["A1", "A2", "B1", "B2", "C1", "C2"];
+  (SITE.languages || []).forEach((l) => {
+    if (!langs) return;
+    const box = el("div", "lang");
+    const head = el("div", "lang__head");
+    head.append(el("span", "lang__name", l.name), el("span", "lang__level", l.level));
+    box.append(head);
+    if (l.note) box.append(el("p", "lang__note", l.note));
+    const native = /nativ/i.test(l.level);
+    const got = CEFR.indexOf((l.level.match(/[ABC][12]/) || [])[0]);
+    const doing = CEFR.indexOf(((l.note || "").match(/[ABC][12]/) || [])[0]);
+    const scale = el("div", "cefr");
+    scale.setAttribute("aria-hidden", "true");
+    CEFR.forEach((c, k) => scale.append(el("span", native || k <= got ? "on" : k === doing ? "doing" : null, c)));
+    box.append(scale);
+    langs.append(box);
+  });
+
+  /* ---------- 05 · Contacto y pie ---------- */
+  const email = (SITE.contact && SITE.contact.email) || "";
+  if (email) {
+    $$("[data-email-link]").forEach((a) => (a.href = `mailto:${email}`));
+    $$("[data-email]").forEach((s) => (s.textContent = email));
+  }
+  const links = $("[data-contact-links]");
+  if (links && SITE.contact) {
+    const add = (node) => { const li = el("li"); li.append(node); links.append(li); };
+    if (SITE.contact.github) {
+      const a = el("a", "chip-link", "GitHub ↗");
+      a.href = SITE.contact.github; a.target = "_blank"; a.rel = "noopener";
+      add(a);
+    }
+    if (SITE.contact.linkedin) {
+      const a = el("a", "chip-link", "LinkedIn ↗");
+      a.href = SITE.contact.linkedin; a.target = "_blank"; a.rel = "noopener";
+      add(a);
+    } else {
+      const s = el("span", "chip-link chip-link--off", "LinkedIn · ");
+      s.append(el("em", null, "próximamente"));
+      add(s);
+    }
+    const cv = el("a", "chip-link", "Descargar CV ↓");
+    cv.href = SITE.contact.cvPdf; cv.setAttribute("download", "");
+    add(cv);
+  }
+  const copyBtn = $("[data-copy]");
+  if (copyBtn) {
+    const label = copyBtn.querySelector("span");
+    copyBtn.addEventListener("click", () => {
+      const done = (t) => {
+        label.textContent = t;
+        copyBtn.classList.add("is-copied");
+        setTimeout(() => { label.textContent = "Copiar email"; copyBtn.classList.remove("is-copied"); }, 2200);
+      };
+      if (navigator.clipboard) navigator.clipboard.writeText(email).then(() => done("¡Copiado!"), () => done("Cópialo a mano"));
+      else done("Cópialo a mano");
+    });
+  }
+  const sigSrc = $(".sig-ink");
+  const sigCopy = $("[data-sig-copy]");
+  if (sigSrc && sigCopy) sigCopy.setAttribute("d", sigSrc.getAttribute("d"));
+  $$("[data-year]").forEach((n) => (n.textContent = new Date().getFullYear()));
+  const clock = $("[data-clock]");
+  if (clock) {
+    const fmt = new Intl.DateTimeFormat("es-ES", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Madrid" });
+    const tickClock = () => (clock.textContent = fmt.format(new Date()));
+    tickClock();
+    setInterval(tickClock, 20000);
+  }
+  // El PDF del CV se enlaza en todos los botones
+  if (SITE.contact && SITE.contact.cvPdf) $$("[data-cv-link]").forEach((a) => (a.href = SITE.contact.cvPdf));
+
+  /* ---------- Menú móvil ---------- */
+  const burger = $("[data-burger]");
+  const menu = $("[data-menu]");
+  if (burger && menu) {
+    const setMenu = (open) => {
+      burger.setAttribute("aria-expanded", String(open));
+      burger.setAttribute("aria-label", open ? "Cerrar menú" : "Abrir menú");
+      menu.hidden = !open;
+      root.classList.toggle("menu-open", open);
+      if (window.__lenis) open ? window.__lenis.stop() : window.__lenis.start();
+      if (open) {
+        if (window.gsap) gsap.from(".menu__links li, .menu__foot", { y: 40, opacity: 0, duration: 0.6, stagger: 0.06, ease: "power3.out" });
+        const first = menu.querySelector("a");
+        first && first.focus();
+      }
+    };
+    burger.addEventListener("click", () => setMenu(burger.getAttribute("aria-expanded") !== "true"));
+    menu.addEventListener("click", (e) => { if (e.target.closest("a")) setMenu(false); });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !menu.hidden) { setMenu(false); burger.focus(); }
+    });
+  }
+
   /* ---------- Nav con fondo al hacer scroll ---------- */
   const nav = $("[data-nav]");
   const onScroll = () => nav.classList.toggle("is-scrolled", window.scrollY > 40);
@@ -134,6 +406,7 @@
       gsap.ticker.add(raf);
       gsap.ticker.lagSmoothing(0);
       lenis.stop(); // bloqueado mientras está el preloader
+      window.__lenis = lenis;
       $$('a[href^="#"]').forEach((a) =>
         a.addEventListener("click", (e) => {
           const target = $(a.getAttribute("href"));
@@ -350,5 +623,151 @@
     }
 
     return () => cleanups.forEach((fn) => fn());
+  });
+
+  /* ======================================================================
+     3. Secciones 02–05 (se recrean si se cruza el punto de corte de 900px)
+     ====================================================================== */
+  mm.add({ motion: "(prefers-reduced-motion: no-preference)", desk: "(min-width: 900px)" }, (ctx) => {
+    const { motion, desk } = ctx.conditions;
+    if (!motion) return;
+    const fine = matchMedia("(pointer: fine)").matches;
+    const journey = $(".journey");
+    const chapters = $$(".chapter");
+
+    // "Escribe" cada línea de la terminal con un recorte por pasos
+    const typeTerm = (ch) => {
+      const tl = gsap.timeline();
+      $$(".ln", ch).forEach((ln, k) => {
+        const n = Math.max(6, ln.textContent.length);
+        tl.fromTo(ln, { clipPath: "inset(0 100% 0 0)" },
+          { clipPath: "inset(0 0% 0 0)", duration: n * 0.028, ease: `steps(${n})` }, k ? "+=0.15" : 0);
+      });
+      return tl;
+    };
+    const chapterIn = (ch) =>
+      gsap.timeline({ paused: true })
+        .from($$(".chapter__idx, .chapter__title, .chapter__text", ch), { y: 70, opacity: 0, duration: 0.9, stagger: 0.09, ease: "power3.out" }, 0)
+        .from($(".term", ch), { y: 90, rotate: 3, opacity: 0, duration: 1, ease: "power3.out" }, 0.15)
+        .add(typeTerm(ch), 0.55);
+
+    /* ---------- 02 · Trayectoria ---------- */
+    if (desk && chapters.length) {
+      // Película horizontal: la sección se fija y los capítulos pasan de lado
+      journey.classList.add("journey--h");
+      const track = $(".journey__track");
+      const fill = $("[data-journey-fill]");
+      const ticks = $$("[data-journey-ticks] li");
+      const dist = () => track.scrollWidth - innerWidth;
+      const film = gsap.to(track, {
+        x: () => -dist(),
+        ease: "none",
+        scrollTrigger: {
+          trigger: journey, start: "top top", end: () => "+=" + dist(),
+          pin: true, scrub: 0.8, invalidateOnRefresh: true, refreshPriority: 1,
+          onUpdate: (self) => {
+            fill.style.transform = `scaleX(${self.progress})`;
+            const a = Math.round(self.progress * (ticks.length - 1));
+            ticks.forEach((t, k) => t.classList.toggle("is-active", k === a));
+          },
+        },
+      });
+      chapters.forEach((ch, i) => {
+        const tl = chapterIn(ch);
+        ScrollTrigger.create(i === 0
+          ? { trigger: journey, start: "top 55%", onEnter: () => tl.play(), onLeaveBack: () => tl.reverse() }
+          : { trigger: ch, containerAnimation: film, start: "left 62%", onEnter: () => tl.play(), onLeaveBack: () => tl.reverse() });
+        // El año gigante se desliza más despacio que el capítulo (profundidad)
+        gsap.fromTo($(".chapter__year span", ch), { xPercent: 22 }, {
+          xPercent: -22, ease: "none",
+          scrollTrigger: { trigger: ch, containerAnimation: film, start: "left right", end: "right left", scrub: true },
+        });
+      });
+    } else {
+      chapters.forEach((ch) => {
+        const tl = chapterIn(ch);
+        ScrollTrigger.create({ trigger: ch, start: "top 78%", onEnter: () => tl.play() });
+      });
+    }
+    gsap.from(".journey__head > *", {
+      y: 60, opacity: 0, duration: 1, stagger: 0.1, ease: "power3.out",
+      scrollTrigger: { trigger: journey, start: "top 80%" },
+    });
+
+    /* ---------- Cabeceras de sección ---------- */
+    $$(".sec-head, .cv__side").forEach((h) =>
+      gsap.from(h.children, {
+        y: 60, opacity: 0, duration: 1, stagger: 0.08, ease: "power3.out",
+        scrollTrigger: { trigger: h, start: "top 82%" },
+      })
+    );
+
+    /* ---------- 03 · Tarjetas de proyectos ---------- */
+    gsap.from(".pcard", {
+      y: 110, opacity: 0, rotateX: 10, transformOrigin: "50% 100%", duration: 1.2, stagger: 0.14, ease: "power3.out",
+      scrollTrigger: { trigger: ".fame__grid", start: "top 82%" },
+    });
+    if (fine) {
+      $$(".pcard").forEach((card) => {
+        const rx = gsap.quickTo(card, "rotationX", { duration: 0.6, ease: "power3" });
+        const ry = gsap.quickTo(card, "rotationY", { duration: 0.6, ease: "power3" });
+        card.addEventListener("pointermove", (e) => {
+          const r = card.getBoundingClientRect();
+          const px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+          const k = card.classList.contains("pcard--feature") ? 3 : 6; // la grande se inclina menos
+          ry((px - 0.5) * k * 2); rx((0.5 - py) * k);
+          card.style.setProperty("--gx", px * 100 + "%");
+          card.style.setProperty("--gy", py * 100 + "%");
+        });
+        card.addEventListener("pointerleave", () => { rx(0); ry(0); });
+      });
+    }
+
+    /* ---------- Contadores ---------- */
+    $$(".stat__num").forEach((n) => {
+      const to = +n.dataset.to, o = { v: 0 };
+      n.textContent = "0";
+      gsap.to(o, {
+        v: to, duration: 1.8, ease: "power3.out",
+        onUpdate: () => (n.textContent = Math.round(o.v)),
+        scrollTrigger: { trigger: ".stats", start: "top 85%" },
+      });
+    });
+    gsap.from(".stat", { y: 40, opacity: 0, duration: 0.9, stagger: 0.1, ease: "power3.out", scrollTrigger: { trigger: ".stats", start: "top 85%" } });
+
+    /* ---------- 04 · CV ---------- */
+    $$(".cv-block").forEach((b) => {
+      gsap.from(b.children, {
+        y: 50, opacity: 0, duration: 0.9, stagger: 0.08, ease: "power3.out",
+        scrollTrigger: { trigger: b, start: "top 82%" },
+      });
+    });
+    gsap.from(".cv-rows li, .skill-group, .softs li", {
+      y: 30, opacity: 0, duration: 0.7, stagger: 0.05, ease: "power2.out",
+      scrollTrigger: { trigger: ".cv__main", start: "top 75%" },
+    });
+    const skillsBox = $(".skills");
+    if (skillsBox) ScrollTrigger.create({ trigger: skillsBox, start: "top 75%", onEnter: () => skillsBox.classList.add("is-in") });
+    gsap.from(".cefr span", {
+      scaleY: 0, transformOrigin: "50% 100%", duration: 0.5, stagger: 0.04, ease: "power3.out",
+      scrollTrigger: { trigger: ".langs", start: "top 85%" },
+    });
+
+    /* ---------- 05 · Contacto ---------- */
+    $$(".contact__line").forEach((line) => {
+      const s = el("span");
+      s.append(...line.childNodes);
+      line.append(s);
+    });
+    gsap.timeline({ scrollTrigger: { trigger: ".contact", start: "top 70%" } })
+      .from(".contact .eyebrow", { y: 30, opacity: 0, duration: 0.7 })
+      .from(".contact__line > span", { yPercent: 110, duration: 1.1, stagger: 0.12, ease: "expo.out" }, 0.1)
+      .from(".contact__mailrow, .contact__links li", { y: 40, opacity: 0, duration: 0.8, stagger: 0.07, ease: "power3.out" }, 0.5);
+
+    ScrollTrigger.sort();
+    return () => {
+      journey.classList.remove("journey--h");
+      gsap.set(".journey__track", { clearProps: "transform" });
+    };
   });
 })();

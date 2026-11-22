@@ -18,6 +18,14 @@ HTML, CSS y JavaScript sin build · Inter Tight + Instrument Serif · [GSAP](htt
 ## Editar contenido
 Abre `data.js`. Todo lo marcado con `// TODO` está pendiente de revisar.
 
+## Regenerar el PDF del CV
+`cv.html` es la versión imprimible (lee `data.js`). Con la web servida en local:
+```
+pip install playwright && playwright install chromium
+python tools/generar_cv_pdf.py
+```
+Genera `assets/cv-marcos-heredia.pdf` (una página A4).
+
 ## Ver en local
 ```
 python -m http.server 8000
@@ -32,7 +40,7 @@ Repo `mi-cv` (privado de momento). Para publicarlo: hazlo público → Settings 
 |---|---|---|
 | 1 | Hero: foto frontal, nombre gigante, escáner y lente "modo androide", parallax | ✅ |
 | 1b | Nueva identidad (turquesa #00F0C0, Inter Tight + Instrument Serif), androide v2 con malla 3D, sección "Mensaje" con firma neón y lema | ✅ |
-| 2 | Cinemáticas de trayectoria (pinned + ScrollTrigger) | ⏳ |
-| 3 | Hall of Fame de proyectos + stats animados | ⏳ |
-| 4 | CV clásico + contacto + PDF | ⏳ |
+| 2 | Trayectoria: película horizontal fijada con 6 capítulos, terminal que se escribe sola y línea de tiempo | ✅ |
+| 3 | Hall of Fame (tarjetas con duotono → color e inclinación 3D) + contadores | ✅ |
+| 4 | CV clásico (formación, experiencia, skills por niveles, soft skills, idiomas MCER), contacto, menú móvil, pie y PDF A4 | ✅ |
 | 5 | Pulido, responsive, accesibilidad, OG image | ⏳ |
