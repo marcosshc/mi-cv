@@ -1494,3 +1494,6 @@ html.motion .skills:not(.is-in) .meter b { transform: scaleY(0); }
   .cv__main .softs li:nth-child(4), .cv__main .softs li:nth-child(5) { grid-column: span 3; }
 }
 .cv-block::after { background: var(--line) !important; }
+@media (min-width: 1101px) {
+  .cv__main .softs li:nth-child(4):nth-child(n), .cv__main .softs li:nth-child(5):last-child:nth-child(odd) { grid-column: span 3; }
+}
