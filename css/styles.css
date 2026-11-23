@@ -1407,3 +1407,90 @@ html.motion .skills:not(.is-in) .meter b { transform: scaleY(0); }
 .skills__legend .meter b:nth-child(3) { height: 16px !important; }
 .skills__legend { gap: .8rem 2rem; }
 .skills__legend span { padding: .5em .8em; border-radius: 8px; border: 1px solid var(--line); background: var(--ink-2); }
+
+
+/* ---- Skills: etiqueta de nivel encima, logos sin solaparse ---- */
+.skill-group li .meter::before {
+  right: -4px !important; bottom: calc(100% + 8px) !important; translate: 0 4px !important;
+  padding: .45em .6em; border-radius: 6px; background: var(--ink); border: 1px solid color-mix(in srgb, var(--on) 50%, transparent);
+  z-index: 3;
+}
+.skill-group li:hover .meter::before { translate: 0 0 !important; }
+.skill-group li { position: relative; }
+.logos { gap: 4px; }
+.logos img + img { margin-left: 0 !important; box-shadow: none !important; }
+
+/* ---- Contacto: título sin cortes ---- */
+@media (min-width: 1001px) {
+  .contact__title { font-size: clamp(3rem, 5.7vw, 7.2rem) !important; }
+}
+
+/* ---- Formulario tipo ventana con borde de luz giratorio ---- */
+@property --ang { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+.cform {
+  position: relative; padding: 0 !important; gap: 0 !important; overflow: hidden; isolation: isolate;
+  border: 0 !important; border-radius: 20px; background: transparent !important;
+  box-shadow: 0 40px 100px rgb(0 0 0 / .5), 0 0 80px rgb(var(--acc-rgb) / .12);
+}
+.cform::before { /* borde de luz */
+  content: ""; position: absolute; inset: 0; z-index: -2; border-radius: inherit;
+  background: conic-gradient(from var(--ang), transparent 0 70%, var(--acc) 82%, #6EE7FF 88%, transparent 96%);
+  animation: ang 5s linear infinite;
+}
+.cform::after { content: ""; position: absolute; inset: 1.5px; z-index: -1; border-radius: 19px; background: rgb(11 22 20 / .97); }
+@keyframes ang { to { --ang: 360deg; } }
+.cform__bar { display: flex; align-items: center; gap: 7px; padding: 13px 18px; border-bottom: 1px solid var(--line); }
+.cform__bar i { width: 11px; height: 11px; border-radius: 50%; background: rgb(228 236 232 / .16); }
+.cform__bar i:first-child { background: #FF5F57; } .cform__bar i:nth-child(2) { background: #FEBC2E; } .cform__bar i:nth-child(3) { background: #28C840; }
+.cform__bar span { margin-left: auto; font: 500 .72rem/1 var(--f-mono); color: var(--muted); letter-spacing: .06em; }
+.cform__body { display: grid; gap: 16px; padding: clamp(1.3rem, 2.4vw, 2rem); }
+.cform__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .6rem 1rem; }
+.cform__title { margin: 0; font: 900 clamp(1.5rem, 2.2vw, 2rem)/1 var(--f-display) !important; letter-spacing: -.035em; text-transform: uppercase; }
+.cform__title em { font: 400 1.12em/1 var(--f-serif); font-style: normal; color: var(--acc); text-transform: none; }
+.cform__avail { display: inline-flex; align-items: center; gap: .55rem; margin: 0; font: 500 .68rem/1 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--acc); padding: .5em .75em; border-radius: 999px; background: rgb(var(--acc-rgb) / .1); border: 1px solid rgb(var(--acc-rgb) / .3); }
+.cfield { position: relative; }
+.cfield span b { color: var(--acc); font-weight: 700; margin-right: .35em; }
+.cfield input, .cfield textarea {
+  border: 0 !important; border-bottom: 1.5px solid rgb(228 236 232 / .18) !important; border-radius: 0 !important;
+  background: transparent !important; padding: .7rem .1rem !important; font-size: 1.05rem !important;
+  box-shadow: none !important;
+  background-image: linear-gradient(var(--acc), var(--acc)) !important; background-size: 0 2px !important;
+  background-repeat: no-repeat !important; background-position: left bottom !important;
+  transition: background-size .5s var(--ease), border-color .3s !important;
+}
+.cfield input:focus, .cfield textarea:focus { background-size: 100% 2px !important; }
+.cfield:focus-within > span { color: var(--paper); }
+.cfield__err { min-height: 0; font: 600 .78rem/1.3 var(--f-body); font-style: normal; color: #FF6B6B; }
+.cfield__err:empty { display: none; }
+.cfield.is-bad input, .cfield.is-bad textarea { border-bottom-color: #FF6B6B !important; background-image: linear-gradient(#FF6B6B, #FF6B6B) !important; background-size: 100% 2px !important; }
+.cfield.is-bad > span { color: #FF6B6B; }
+.cfield__err::before { content: "⚠ "; }
+.cform.shake { animation: shake .45s var(--ease); }
+@keyframes shake { 20% { transform: translateX(-8px); } 40% { transform: translateX(7px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(2px); } }
+.cform__send { gap: .6rem; padding-inline: 1.4em 1.2em; }
+.cform__send i { font-style: normal; transition: transform .4s var(--ease); }
+.cform__send:hover i { transform: translateX(5px); }
+.soc:not(.soc--soon):hover { box-shadow: 0 0 30px rgb(var(--acc-rgb) / .45); }
+
+/* Última fila del CV (soft skills + idiomas): sin línea ni margen extra */
+.cv__main > .cv-block[aria-labelledby="cvb-soft"],
+.cv__main > .cv-block[aria-labelledby="cvb-lang"] { margin-bottom: 0; padding-bottom: 0; }
+.cv__main > .cv-block[aria-labelledby="cvb-soft"]::after,
+.cv__main > .cv-block[aria-labelledby="cvb-lang"]::after { display: none; }
+.cv { padding-bottom: clamp(3.5rem, 8vh, 5rem); }
+.contact { padding-top: clamp(4rem, 10vh, 6.5rem); }
+.cv__main > .cv-block[aria-labelledby="cvb-soft"] { grid-column: 1 / -1; padding-bottom: clamp(2.2rem, 5vh, 3.4rem); margin-bottom: clamp(2.2rem, 5vh, 3.4rem); }
+.cv__main > .cv-block[aria-labelledby="cvb-soft"]::after { display: block; right: 0; }
+.cv__main > .cv-block[aria-labelledby="cvb-lang"] { grid-column: 1 / -1; }
+.cv__main .softs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.cv__main .softs li:last-child:nth-child(odd) { grid-column: auto; }
+.langs { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.lang, .lang:first-child { padding: 1.3rem 1.4rem; border: 1px solid var(--line); border-radius: 16px; background: var(--ink-2); }
+@media (max-width: 1100px) { .cv__main .softs { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 700px) { .cv__main .softs, .langs { grid-template-columns: 1fr; } }
+@media (min-width: 1101px) {
+  .cv__main .softs { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .cv__main .softs li { grid-column: span 2; }
+  .cv__main .softs li:nth-child(4), .cv__main .softs li:nth-child(5) { grid-column: span 3; }
+}
+.cv-block::after { background: var(--line) !important; }

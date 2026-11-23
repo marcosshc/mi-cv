@@ -327,7 +327,7 @@ window.SITE = {
       items: [
         { name: "Git y GitHub (ramas, pull requests)", level: "Avanzado", icons: ["git", "github"] },
         { name: "Scrum y sprints", level: "Intermedio-alto", icons: ["scrum"] },
-        { name: "Despliegue en Vercel y GitHub Pages", level: "Intermedio-alto", icons: ["vercel", "githubpages"] },
+        { name: "Despliegue en Vercel y GitHub Pages", level: "Intermedio-alto", icons: ["vercel", "github"] },
         { name: "Tests E2E con Playwright", level: "Intermedio", icons: ["tests"] },
       ],
     },

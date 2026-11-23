@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;800;900&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="assets/img/hero-front.webp" imagesrcset="assets/img/hero-front-640.webp 640w, assets/img/hero-front.webp 1086w" imagesizes="(max-width: 700px) 95vw, 50vw" fetchpriority="high">
-  <link rel="stylesheet" href="css/styles.css?v=202611231919">
+  <link rel="stylesheet" href="css/styles.css?v=202611231928">
   <script>
     (function () {
       var d = document.documentElement;
@@ -286,19 +286,25 @@
       </ul>
         </div>
         <form class="cform" data-cform action="https://formsubmit.co/ajax/marcos.heredia@alu.uclm.es" method="POST" novalidate>
-          <p class="cform__title">Escríbeme directamente</p>
-          <input type="hidden" name="_subject" value="Nuevo mensaje desde tu web">
-          <input type="hidden" name="_template" value="table">
-          <input type="text" name="_honey" tabindex="-1" autocomplete="off" class="cform__hp" aria-hidden="true">
-          <div class="cform__row">
-            <label class="cfield"><span>Nombre</span><input name="nombre" required autocomplete="name" placeholder="Tu nombre"></label>
-            <label class="cfield"><span>Email</span><input name="email" type="email" required autocomplete="email" placeholder="tu@empresa.com"></label>
-          </div>
-          <label class="cfield"><span>Empresa <i>(opcional)</i></span><input name="empresa" autocomplete="organization" placeholder="¿Dónde trabajas?"></label>
-          <label class="cfield"><span>Mensaje</span><textarea name="mensaje" required rows="5" placeholder="Cuéntame qué tienes en mente…"></textarea></label>
-          <div class="cform__foot">
-            <button class="btn btn--primary" type="submit"><span>Enviar mensaje →</span></button>
-            <p class="cform__status" role="status" aria-live="polite"></p>
+          <div class="cform__bar" aria-hidden="true"><i></i><i></i><i></i><span>nuevo_mensaje.txt</span></div>
+          <div class="cform__body">
+            <div class="cform__head">
+              <p class="cform__title">Escríbeme <em>directamente</em></p>
+              <p class="cform__avail"><span class="pulse"></span>Disponible · respondo en menos de 24 h</p>
+            </div>
+            <input type="hidden" name="_subject" value="Nuevo mensaje desde tu web">
+            <input type="hidden" name="_template" value="table">
+            <input type="text" name="_honey" tabindex="-1" autocomplete="off" class="cform__hp" aria-hidden="true">
+            <div class="cform__row">
+              <label class="cfield"><span><b>01</b> Nombre</span><input name="nombre" required autocomplete="name" placeholder="Tu nombre" aria-describedby="err-nombre"><em class="cfield__err" id="err-nombre"></em></label>
+              <label class="cfield"><span><b>02</b> Email</span><input name="email" type="email" required autocomplete="email" placeholder="tu@empresa.com" aria-describedby="err-email"><em class="cfield__err" id="err-email"></em></label>
+            </div>
+            <label class="cfield"><span><b>03</b> Empresa <i>(opcional)</i></span><input name="empresa" autocomplete="organization" placeholder="¿Dónde trabajas?"></label>
+            <label class="cfield"><span><b>04</b> Mensaje</span><textarea name="mensaje" required rows="4" placeholder="Cuéntame qué tienes en mente…" aria-describedby="err-mensaje"></textarea><em class="cfield__err" id="err-mensaje"></em></label>
+            <div class="cform__foot">
+              <button class="btn btn--primary cform__send" type="submit"><span>Enviar mensaje</span><i aria-hidden="true">→</i></button>
+              <p class="cform__status" role="status" aria-live="polite"></p>
+            </div>
           </div>
         </form>
       </div>
@@ -320,10 +326,10 @@
   <!-- Ficha de proyecto a pantalla completa (se rellena desde data.js) -->
   <div class="case" id="case" role="dialog" aria-modal="true" aria-labelledby="case-title" hidden data-lenis-prevent></div>
 
-  <script src="data.js?v=202611231919" defer></script>
+  <script src="data.js?v=202611231928" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
   <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
-  <script src="js/main.js?v=202611231919" defer></script>
+  <script src="js/main.js?v=202611231928" defer></script>
 </body>
 </html>

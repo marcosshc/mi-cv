@@ -395,11 +395,29 @@
   // si falla, abre el correo del visitante con todo rellenado.
   const cform = $("[data-cform]");
   if (cform) {
+    $$("input, textarea", cform).forEach((f) => f.addEventListener("input", () => {
+      const c = f.closest(".cfield"); if (c && c.classList.contains("is-bad")) { c.classList.remove("is-bad"); const e = cform.querySelector("#err-" + f.name); if (e) e.textContent = ""; }
+    }));
     const status = $(".cform__status", cform);
     const btn = $("button[type=submit]", cform);
     cform.addEventListener("submit", async (e) => {
       e.preventDefault();
-      if (!cform.checkValidity()) { cform.reportValidity(); return; }
+      // Validación propia (sin los avisos del navegador)
+      const msgs = { nombre: "Dime cómo te llamas", email: "Necesito un email válido para responderte", mensaje: "Escribe un mensaje" };
+      let firstBad = null;
+      $$("input[required], textarea[required]", cform).forEach((f) => {
+        const err = cform.querySelector("#err-" + f.name);
+        const bad = !f.value.trim() || (f.type === "email" && !f.validity.valid);
+        f.closest(".cfield").classList.toggle("is-bad", bad);
+        f.setAttribute("aria-invalid", bad ? "true" : "false");
+        if (err) err.textContent = bad ? msgs[f.name] : "";
+        if (bad && !firstBad) firstBad = f;
+      });
+      if (firstBad) {
+        firstBad.focus();
+        cform.classList.remove("shake"); void cform.offsetWidth; cform.classList.add("shake");
+        return;
+      }
       const data = Object.fromEntries(new FormData(cform));
       if (data._honey) return;
       btn.disabled = true; status.className = "cform__status"; status.textContent = "Enviando…";
