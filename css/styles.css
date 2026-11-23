@@ -320,13 +320,14 @@ html.anim body { overflow: hidden; }
   /* ocupa exactamente una pantalla y la frase cabe entera (tamaño según ancho Y alto) */
   min-height: 100vh; min-height: 100svh;
   display: grid; place-items: center;
-  padding: calc(70px + 4vh) var(--gutter) 6vh;
+  height: 100vh; height: 100svh; min-height: 0;
+  padding: 76px var(--gutter) 3vh;
   background: var(--ink);
 }
 .statement .topo { opacity: .7; }
 .statement__text {
   margin: 0 auto; max-width: 17ch; text-align: center;
-  font: 900 min(7.4vw, 12.2svh, 8.2rem)/.92 var(--f-display);
+  font: 900 min(8.6vw, 14.2svh, 10rem)/.9 var(--f-display);
   letter-spacing: -.045em; text-transform: uppercase; color: var(--paper);
 }
 .statement__text .wrap { display: inline-block; overflow: hidden; vertical-align: top; padding: .16em .02em .14em; margin: -.16em -.02em -.14em; }
@@ -1086,3 +1087,15 @@ html.case-open, html.case-open body { overflow: hidden; }
   font-size: .64rem !important;
 }
 .lens span b { color: var(--acc); font-weight: 700; font-variant-numeric: tabular-nums; }
+
+
+/* ==========================================================================
+   Transformación por estela (sigue al ratón y se desvanece)
+   ========================================================================== */
+.hero__android {
+  /* ya no hay lente circular: solo la franja del escáner de la intro */
+  -webkit-mask-image: linear-gradient(to bottom, transparent calc(var(--scan) - 26%), #000 calc(var(--scan) - 3%), #000 var(--scan), transparent calc(var(--scan) + .4%)) !important;
+          mask-image: linear-gradient(to bottom, transparent calc(var(--scan) - 26%), #000 calc(var(--scan) - 3%), #000 var(--scan), transparent calc(var(--scan) + .4%)) !important;
+}
+.hero__trail { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.hero__trail.is-glitch { animation: glitch .3s steps(2) 1; }

@@ -786,7 +786,6 @@
       .add(() => { setStatus("ESCANEANDO…"); glitch(); }, 1.1)
       .to(scan, { p: 125, duration: 1.8, ease: "power2.inOut", onUpdate: setScan }, 1.1)
       .add(() => setStatus("HUMANO"), 2.9)
-      .from(".hud", { opacity: 0, y: 12, duration: 0.8, stagger: 0.1 }, 1.1)
       .from([".hero__kicker", ".hero__headline", ".hero__cta .btn"], { y: 24, opacity: 0, duration: 1, stagger: 0.1 }, 0.8)
       .from(".nav", { y: -30, opacity: 0, duration: 1 }, 0.8);
 
@@ -841,91 +840,99 @@
       cleanups.push(() => window.removeEventListener("mousemove", onMove));
     }
 
-    /* ---------- Lente: revela al androide ---------- */
-    const lensEl = $(".lens");
+    /* ---------- Transformación: el ratón "pinta" al androide sobre la cara ---------- */
+    // Una estela (canvas) se pinta bajo el cursor y se desvanece poco a poco; el
+    // androide se dibuja recortado por esa estela. La imagen androide solo cubre
+    // la cabeza, así que fuera de la cara no aparece nada.
     const hero = $(".hero");
-    const R = fine ? 165 : 100;
-    const lens = { x: innerWidth / 2, y: innerHeight / 2, r: 0 };
-    const lx = gsap.quickTo(lens, "x", { duration: 0.45, ease: "power3" });
-    const ly = gsap.quickTo(lens, "y", { duration: 0.45, ease: "power3" });
-    const androidLayers = $$(".hero__android");
-    const pctEl = $("[data-scan-pct]");
-    const renderLens = () => {
-      const rect = figure.getBoundingClientRect();
-      const k = figure.offsetWidth / rect.width; // compensa el scale del parallax
-      for (const layer of androidLayers) {
-        layer.style.setProperty("--mx", (lens.x - rect.left) * k + "px");
-        layer.style.setProperty("--my", (lens.y - rect.top) * k + "px");
-        layer.style.setProperty("--r", lens.r * k + "px");
-      }
-      if (pctEl) pctEl.textContent = String(Math.round(Math.min(1, lens.r / R) * 100)).padStart(2, "0") + "%";
-      lensEl.style.transform = `translate(${lens.x}px, ${lens.y}px)`;
-      lensEl.style.setProperty("--d", lens.r * 2 + "px");
-      // se apaga al salir del hero (si no, en móvil se queda flotando sobre otras secciones)
-      const vis = Math.max(0, Math.min(1, rect.bottom / (innerHeight * 0.6)));
-      lensEl.style.opacity = Math.min(1, lens.r / R) * vis;
+    const out = $(".hero__trail");
+    const robot = new Image();
+    robot.decoding = "async";
+    robot.src = android.currentSrc || android.src;
+    const trail = document.createElement("canvas");
+    const octx = out.getContext("2d");
+    const tctx = trail.getContext("2d");
+    let ow = 0, oh = 0, sc = 1;
+    const sizeCanvas = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      ow = Math.round(figure.offsetWidth * dpr); oh = Math.round(figure.offsetHeight * dpr);
+      sc = dpr;
+      out.width = trail.width = ow; out.height = trail.height = oh;
     };
-    gsap.ticker.add(renderLens);
-    cleanups.push(() => gsap.ticker.remove(renderLens));
+    sizeCanvas();
+    window.addEventListener("resize", sizeCanvas);
+    cleanups.push(() => window.removeEventListener("resize", sizeCanvas));
+
+    const BR = (fine ? 95 : 70);           // radio del pincel en px de pantalla
+    const ptr = { x: -1, y: -1, px: -1, py: -1, on: false };
+    let energy = 0, wasOn = false;
+    const stamp = (x, y, r) => {
+      const g = tctx.createRadialGradient(x, y, 0, x, y, r);
+      g.addColorStop(0, "rgba(0,0,0,1)");
+      g.addColorStop(0.55, "rgba(0,0,0,.9)");
+      g.addColorStop(1, "rgba(0,0,0,0)");
+      tctx.fillStyle = g;
+      tctx.beginPath(); tctx.arc(x, y, r, 0, Math.PI * 2); tctx.fill();
+    };
+    const frame = () => {
+      if (!ow || !robot.complete || !robot.naturalWidth) return;
+      const rect = figure.getBoundingClientRect();
+      const k = (figure.offsetWidth / rect.width) * sc; // pantalla → canvas (compensa parallax)
+      // 1) la estela se desvanece
+      if (energy > 0.001) {
+        tctx.globalCompositeOperation = "destination-out";
+        tctx.fillStyle = "rgba(0,0,0,0.045)";
+        tctx.fillRect(0, 0, ow, oh);
+        tctx.globalCompositeOperation = "source-over";
+        energy *= 0.955;
+      }
+      // 2) pintar bajo el cursor (rellenando el recorrido para que no queden huecos)
+      const active = ptr.on && window.scrollY < innerHeight * 0.45;
+      if (active) {
+        const x = (ptr.x - rect.left) * k, y = (ptr.y - rect.top) * k, r = BR * k;
+        const lx = ptr.px < 0 ? x : (ptr.px - rect.left) * k, ly = ptr.py < 0 ? y : (ptr.py - rect.top) * k;
+        const steps = Math.max(1, Math.ceil(Math.hypot(x - lx, y - ly) / (r * 0.25)));
+        for (let s = 1; s <= steps; s++) stamp(lx + (x - lx) * s / steps, ly + (y - ly) * s / steps, r);
+        ptr.px = ptr.x; ptr.py = ptr.y;
+        energy = 1;
+      }
+      if (energy <= 0.001 && !active) { if (wasOn) { octx.clearRect(0, 0, ow, oh); wasOn = false; setStatus("HUMANO"); } return; }
+      // 3) androide recortado por la estela
+      octx.clearRect(0, 0, ow, oh);
+      octx.globalCompositeOperation = "source-over";
+      octx.drawImage(robot, 0, 0, ow, oh);
+      octx.globalCompositeOperation = "destination-in";
+      octx.drawImage(trail, 0, 0);
+      octx.globalCompositeOperation = "source-over";
+      if (!wasOn) { wasOn = true; setStatus("ANDROIDE"); out.classList.remove("is-glitch"); void out.offsetWidth; out.classList.add("is-glitch"); }
+    };
+    gsap.ticker.add(frame);
+    cleanups.push(() => gsap.ticker.remove(frame));
 
     if (fine) {
-      // Solo sobre la cara: se lee el canal alfa del recorte (cabeza = parte opaca
-      // de la foto por encima del cuello). Fuera de ella no aparece nada.
-      const alphaMap = { w: 0, h: 0, data: null };
-      const readAlpha = () => {
-        try {
-          const c = document.createElement("canvas");
-          c.width = 160; c.height = Math.round(160 * photo.naturalHeight / photo.naturalWidth);
-          const x = c.getContext("2d", { willReadFrequently: true });
-          x.drawImage(photo, 0, 0, c.width, c.height);
-          alphaMap.data = x.getImageData(0, 0, c.width, c.height).data;
-          alphaMap.w = c.width; alphaMap.h = c.height;
-        } catch (err) { alphaMap.data = null; }
-      };
-      if (photo.complete && photo.naturalWidth) readAlpha(); else photo.addEventListener("load", readAlpha, { once: true });
-      const onFace = (cx, cy) => {
-        const r = figure.getBoundingClientRect();
-        const u = (cx - r.left) / r.width, v = (cy - r.top) / r.height;
-        if (u < 0 || u > 1 || v < 0 || v > 0.6) return false;
-        if (!alphaMap.data) return u > 0.25 && u < 0.75;
-        const px = Math.min(alphaMap.w - 1, Math.floor(u * alphaMap.w));
-        const py = Math.min(alphaMap.h - 1, Math.floor(v * alphaMap.h));
-        return alphaMap.data[(py * alphaMap.w + px) * 4 + 3] > 140;
-      };
-      let active = false;
-      const ptr = { x: -1, y: -1 };
-      // La transformación crece poco a poco mientras el cursor está en la cara
-      const enter = () => { active = true; gsap.to(lens, { r: R, duration: 1.1, ease: "power2.out", overwrite: true }); setStatus("ANDROIDE"); glitch(); };
-      const leave = () => { if (!active) return; active = false; gsap.to(lens, { r: 0, duration: 0.45, ease: "power3.in", overwrite: true }); setStatus("HUMANO"); };
-      const check = () => {
-        if (ptr.x < 0) return;
-        const f = window.scrollY < innerHeight * 0.45 && onFace(ptr.x, ptr.y);
-        if (f && !active) { if (lens.r < 1) { lens.x = ptr.x; lens.y = ptr.y; } enter(); }
-        else if (!f && active) leave();
-      };
-      const move = (e) => { ptr.x = e.clientX; ptr.y = e.clientY; lx(e.clientX); ly(e.clientY); check(); };
-      const out = () => { ptr.x = -1; leave(); };
-      window.addEventListener("scroll", check, { passive: true });
-      hero.addEventListener("pointerleave", out);
+      const move = (e) => { ptr.x = e.clientX; ptr.y = e.clientY; ptr.on = true; };
+      const leave = () => { ptr.on = false; ptr.px = ptr.py = -1; };
       hero.addEventListener("pointermove", move);
-      cleanups.push(() => {
-        window.removeEventListener("scroll", check);
-        hero.removeEventListener("pointerleave", out);
-        hero.removeEventListener("pointermove", move);
-      });
+      hero.addEventListener("pointerleave", leave);
+      cleanups.push(() => { hero.removeEventListener("pointermove", move); hero.removeEventListener("pointerleave", leave); });
     } else {
-      // Táctil: la lente recorre sola la cara
-      let t = 0;
+      // Táctil: el dedo pinta; sin tocar, un recorrido automático por la cara
+      let t = 0, touching = false;
+      const tmove = (e) => { const p = e.touches ? e.touches[0] : e; ptr.x = p.clientX; ptr.y = p.clientY; ptr.on = true; touching = true; };
+      const tend = () => { touching = false; ptr.px = ptr.py = -1; };
+      hero.addEventListener("touchmove", tmove, { passive: true });
+      hero.addEventListener("touchend", tend);
       const wander = () => {
-        const rect = figure.getBoundingClientRect();
-        if (rect.bottom < 0) return;
-        t += 0.012;
-        lens.x = rect.left + rect.width * (0.5 + 0.2 * Math.sin(t * 1.3));
-        lens.y = rect.top + rect.height * (0.36 + 0.14 * Math.sin(t * 0.9 + 1));
+        if (touching) return;
+        const r = figure.getBoundingClientRect();
+        if (r.bottom < 0) { ptr.on = false; return; }
+        t += 0.014;
+        ptr.x = r.left + r.width * (0.5 + 0.17 * Math.sin(t * 1.3));
+        ptr.y = r.top + r.height * (0.3 + 0.1 * Math.sin(t * 0.9 + 1));
+        ptr.on = t > 3; // empieza tras la intro
       };
       gsap.ticker.add(wander);
-      intro.call(() => gsap.to(lens, { r: R, duration: 0.8, ease: "back.out(1.6)" }), null, 3);
-      cleanups.push(() => gsap.ticker.remove(wander));
+      cleanups.push(() => { gsap.ticker.remove(wander); hero.removeEventListener("touchmove", tmove); hero.removeEventListener("touchend", tend); });
     }
 
     /* ---------- Parallax del hero al hacer scroll ---------- */
@@ -934,7 +941,7 @@
     })
       .to(".hero__name--fill", { yPercent: 45, scale: 0.92, ease: "none" }, 0)
       .to(".hero__figure", { yPercent: -6, scale: 1.08, ease: "none" }, 0)
-      .to([".hero__meta", ".hero__cta", ".hero__scroll", ".hero__hud"], { y: -60, opacity: 0, ease: "none" }, 0)
+      .to([".hero__meta", ".hero__cta", ".hero__scroll"], { y: -60, opacity: 0, ease: "none" }, 0)
       .to(".hero__glow", { opacity: 0.3, ease: "none" }, 0);
 
     /* ---------- Mensaje: la firma se escribe entera al llegar ---------- */
