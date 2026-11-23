@@ -114,7 +114,7 @@ window.SITE = {
       // ---- Ficha del proyecto (vista al pulsar la tarjeta) ----
       slug: "balonmano",
       logo: "assets/img/projects/balonmano-logo.webp",
-      accent: "#FF4D5E",
+      accent: "#D2152B",
       headline: "La web *oficial* de un club de élite",
       facts: [
         { label: "Asignatura", value: "Comercio Electrónico" },
@@ -200,6 +200,19 @@ window.SITE = {
         { src: "assets/img/projects/gallery/trenox-5", caption: "Flujo de producción con IA" },
         { src: "assets/img/projects/gallery/trenox-6", caption: "La app en desarrollo" },
       ],
+      // Aplicación en desarrollo (bloque destacado en la ficha)
+      app: {
+        name: "Trenox Studio",
+        status: "En desarrollo",
+        image: "assets/img/projects/gallery/trenox-6",
+        text: "Una aplicación web con IA para que cualquier persona pueda crear vídeos como los de Trenox. Escribes un tema o una noticia y la app hace el resto usando mis prompts, mi estructura de guion y mi estilo visual.",
+        steps: [
+          "Eliges el tema o pegas una noticia",
+          "Genera el guion con mis prompts y la estructura de gancho que mejor funciona",
+          "Crea la voz, las escenas y las ilustraciones con IA",
+          "Monta el vídeo con subtítulos y portada, listo para YouTube, TikTok e Instagram",
+        ],
+      },
       socials: {
         youtube: "https://www.youtube.com/@SoyTrenox",
         tiktok: "https://www.tiktok.com/@soytrenox",

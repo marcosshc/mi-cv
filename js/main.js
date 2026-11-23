@@ -473,10 +473,17 @@
   const projects = (SITE.projects || []).filter((p) => p.slug);
   let caseIdx = -1, slideIdx = 0, lastFocus = null;
 
+  // Texto oscuro o blanco según lo claro que sea el color del proyecto
+  const inkOn = (hex) => {
+    const m = /^#?([0-9a-f]{6})$/i.exec(hex || ""); if (!m) return "#07110F";
+    const n = parseInt(m[1], 16), r = (n >> 16) / 255, g = ((n >> 8) & 255) / 255, b = (n & 255) / 255;
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.42 ? "#07110F" : "#FFFFFF";
+  };
   function buildCase(i) {
     const p = projects[i];
     const nxt = projects[(i + 1) % projects.length];
     caseEl.style.setProperty("--pa", p.accent || "var(--acc)");
+    caseEl.style.setProperty("--pa-ink", inkOn(p.accent));
     caseEl.innerHTML = "";
     const imgSet = (src) => /gallery\//.test(src) ? [`${src}-800.webp`, `${src}.webp`, "800w", "1600w"] : [`${src}-640.webp`, `${src}.webp`, "640w", "1200w"];
 
@@ -511,7 +518,13 @@
     const toGal = el("button", "btn btn--ghost"); toGal.type = "button"; toGal.dataset.scroll = "gal";
     toGal.append(el("span", null, "Ver galería ↓")); ctas.append(toGal);
     if (p.logo) { const bl = el("img", "cx-hero__brand"); bl.src = p.logo; bl.alt = `Logo de ${p.name}`; txt.append(bl); }
-    txt.append(meta, h, sub, ctas);
+    txt.append(meta, h, sub);
+    if (p.app) {
+      const ap = el("button", "cx-apppill"); ap.type = "button"; ap.dataset.scroll = "app";
+      ap.append(el("span", "pulse"), el("b", null, p.app.status), ` ${p.app.name}: app de IA para crear vídeos ↓`);
+      txt.append(ap);
+    }
+    txt.append(ctas);
 
     const stageWrap = el("div", "cx-hero__mock"); stageWrap.setAttribute("aria-hidden", "true");
     const mock = el("div", "cx-mock");
@@ -586,8 +599,20 @@
     ntxt.append(el("small", null, "Siguiente proyecto"), el("strong", null, nxt.name), el("i", null, "→"));
     nextBox.append(nimg, ntxt);
 
+    let appSec = null;
+    if (p.app) {
+      appSec = el("section", "cx-app"); appSec.id = "cx-app";
+      const left = el("div", "cx-app__txt");
+      const tag = el("p", "cx-app__tag"); tag.append(el("span", "pulse"), p.app.status);
+      const at = el("h3", "cx-app__title"); at.append(p.app.name, el("em", null, " · app de IA"));
+      const ol = el("ol", "cx-app__steps"); p.app.steps.forEach((x) => ol.append(el("li", null, x)));
+      left.append(tag, at, el("p", "cx-app__text", p.app.text), ol);
+      const fig = el("figure", "cx-app__img"); const im = el("img"); im.src = `${p.app.image}.webp`; im.alt = `Maqueta de ${p.app.name}`; im.loading = "lazy";
+      fig.append(im);
+      appSec.append(left, fig);
+    }
     const inner = el("div", "case__inner");
-    inner.append(facts, gal, reto, two, tech, nextBox);
+    inner.append(facts, ...(appSec ? [appSec] : []), gal, reto, two, tech, nextBox);
     caseEl.append(top, hero, inner);
     slideIdx = 0;
     setSlide(0, true);
@@ -635,6 +660,7 @@
         // Cortina del color del proyecto: tapa mientras se monta la ficha y se retira
         const cur = el("div", "case-curtain");
         cur.style.setProperty("--pa", projects[i].accent || "#00F0C0");
+        cur.style.color = inkOn(projects[i].accent);
         if (projects[i].logo) {
           const lg = el("img", "case-curtain__logo"); lg.src = projects[i].logo; lg.alt = "";
           cur.append(lg);
@@ -697,7 +723,7 @@
       else if (t.dataset.go) openCase((caseIdx + +t.dataset.go + projects.length) % projects.length);
       else if (t.dataset.slide) setSlide(slideIdx + +t.dataset.slide);
       else if (t.dataset.to) setSlide(+t.dataset.to);
-      else if (t.dataset.scroll) { const g = $("#cx-gal", caseEl); if (g) caseEl.scrollTo({ top: g.offsetTop - 80, behavior: "smooth" }); }
+      else if (t.dataset.scroll) { const g = $(t.dataset.scroll === "app" ? "#cx-app" : "#cx-gal", caseEl); if (g) caseEl.scrollTo({ top: g.getBoundingClientRect().top + caseEl.scrollTop - 90, behavior: "smooth" }); }
     });
     document.addEventListener("keydown", (e) => {
       if (caseIdx === -1) return;

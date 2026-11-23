@@ -1501,3 +1501,45 @@ html.motion .skills:not(.is-in) .meter b { transform: scaleY(0); }
 .case-curtain { display: flex !important; flex-direction: column; align-items: center; justify-content: center; gap: 1.6rem; }
 .case-curtain__logo { width: clamp(110px, 14vw, 180px); height: auto; aspect-ratio: 1; object-fit: contain; border-radius: 28px; box-shadow: 0 30px 80px rgb(0 0 0 / .35); }
 .cx-hero__brand { display: block; width: 64px; height: 64px; margin-bottom: 1.2rem; border-radius: 16px; object-fit: contain; box-shadow: 0 0 40px color-mix(in srgb, var(--pa) 50%, transparent); }
+
+
+/* ---- Ficha: todo cabe en pantalla, contraste por color ---- */
+.case { --pa-ink: #07110F; }
+.cx-btn { color: var(--pa-ink) !important; }
+.cx-facts div.is-hl { color: var(--pa-ink); }
+.cx-facts .is-hl dt { color: color-mix(in srgb, var(--pa-ink) 70%, transparent); }
+.cx-reto { color: var(--pa-ink); }
+.gal__cap b, .case__cta .btn--primary { color: var(--pa-ink); }
+.cx-hero { min-height: 100svh; height: 100svh; padding-top: 88px; padding-bottom: 4vh; }
+.cx-hero__title { font-size: min(8.2vw, 12.5svh, 10rem) !important; }
+.cx-hero__sub { font-size: min(2.2vw, 3.6svh, 2rem); margin-top: 2vh; }
+.cx-hero__cta { margin-top: 3vh; }
+.cx-hero__brand { width: min(64px, 7svh); height: min(64px, 7svh); margin-bottom: 1.5vh; }
+.cx-mock img { max-height: calc(100svh - 260px); }
+.case .gal__stage { aspect-ratio: 16 / 10; width: min(100%, calc((100svh - 230px) * 1.6)); margin-inline: auto; }
+.case .gal__slide img { object-fit: contain; background: #0b0b0c; }
+.case .gal__bar { width: min(100%, calc((100svh - 230px) * 1.6)); margin-inline: auto; }
+.cx-apppill {
+  display: inline-flex; align-items: center; gap: .6rem; margin-top: 2vh; padding: .7em 1em; border-radius: 999px; cursor: pointer;
+  background: color-mix(in srgb, var(--pa) 16%, transparent); border: 1px solid color-mix(in srgb, var(--pa) 55%, transparent);
+  color: var(--paper); font: 600 .92rem/1 var(--f-body); transition: background .3s;
+}
+.cx-apppill:hover { background: color-mix(in srgb, var(--pa) 30%, transparent); }
+.cx-apppill b { color: var(--pa); font: 700 .7rem/1 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; }
+.cx-apppill .pulse, .cx-app__tag .pulse { background: var(--pa); }
+.cx-app {
+  display: grid; grid-template-columns: 1fr 1.15fr; gap: clamp(2rem, 4vw, 4rem); align-items: center;
+  margin-top: clamp(3rem, 8vh, 5rem); padding: clamp(1.6rem, 3vw, 3rem); border-radius: 24px;
+  background: radial-gradient(120% 120% at 0% 0%, color-mix(in srgb, var(--pa) 22%, transparent), transparent 60%), var(--ink-2);
+  border: 1px solid color-mix(in srgb, var(--pa) 45%, transparent);
+}
+.cx-app__tag { display: inline-flex; align-items: center; gap: .55rem; margin: 0; font: 700 .72rem/1 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--pa); }
+.cx-app__title { margin: .6rem 0 0; font: 900 clamp(2.2rem, 4.4vw, 4.2rem)/.9 var(--f-display); letter-spacing: -.05em; text-transform: uppercase; }
+.cx-app__title em { font: 400 .85em/1 var(--f-serif); font-style: normal; color: var(--pa); text-transform: none; letter-spacing: -.01em; }
+.cx-app__text { margin: 1.2rem 0 1.4rem; font-size: 1.08rem; line-height: 1.6; color: rgb(228 236 232 / .85); }
+.cx-app__steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; counter-reset: s; }
+.cx-app__steps li { counter-increment: s; display: flex; gap: .9rem; align-items: center; padding: .8rem 1rem; border-radius: 12px; background: rgb(0 0 0 / .25); border: 1px solid var(--line); font-weight: 600; }
+.cx-app__steps li::before { content: counter(s, decimal-leading-zero); font: 700 .8rem/1 var(--f-mono); color: var(--pa-ink); background: var(--pa); padding: .45em .5em; border-radius: 6px; }
+.cx-app__img { margin: 0; border-radius: 16px; overflow: hidden; border: 1px solid color-mix(in srgb, var(--pa) 40%, transparent); box-shadow: 0 30px 80px rgb(0 0 0 / .5); }
+.cx-app__img img { display: block; width: 100%; }
+@media (max-width: 1000px) { .cx-app { grid-template-columns: 1fr; } .cx-hero { height: auto; } }
