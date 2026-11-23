@@ -728,7 +728,7 @@
       else if (t.dataset.go) openCase((caseIdx + +t.dataset.go + projects.length) % projects.length);
       else if (t.dataset.slide) setSlide(slideIdx + +t.dataset.slide);
       else if (t.dataset.to) setSlide(+t.dataset.to);
-      else if (t.dataset.scroll) { const g = $(t.dataset.scroll === "app" ? "#cx-app" : "#cx-gal", caseEl); if (g) caseEl.scrollTo({ top: g.getBoundingClientRect().top + caseEl.scrollTop - 90, behavior: "smooth" }); }
+      else if (t.dataset.scroll) { const g = $(t.dataset.scroll === "app" ? "#cx-app" : (t.dataset.scroll === "gal" ? "#cx-gal .gal__frame" : "#cx-gal"), caseEl); if (g) caseEl.scrollTo({ top: g.getBoundingClientRect().top + caseEl.scrollTop - 84, behavior: "smooth" }); }
     });
     document.addEventListener("keydown", (e) => {
       if (caseIdx === -1) return;
