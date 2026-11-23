@@ -310,13 +310,16 @@ html.anim body { overflow: hidden; }
    ========================================================================== */
 .statement {
   position: relative; overflow: hidden; isolation: isolate;
-  padding: clamp(5rem, 16vh, 10rem) var(--gutter);
+  /* ocupa exactamente una pantalla y la frase cabe entera (tamaño según ancho Y alto) */
+  min-height: 100vh; min-height: 100svh;
+  display: grid; place-items: center;
+  padding: calc(70px + 4vh) var(--gutter) 6vh;
   background: var(--ink);
 }
 .statement .topo { opacity: .7; }
 .statement__text {
-  margin: 0 auto; max-width: 15ch; text-align: center;
-  font: 900 clamp(2.6rem, 8.4vw, 8.2rem)/.92 var(--f-display);
+  margin: 0 auto; max-width: 17ch; text-align: center;
+  font: 900 min(7.4vw, 12.2svh, 8.2rem)/.92 var(--f-display);
   letter-spacing: -.045em; text-transform: uppercase; color: var(--paper);
 }
 .statement__text .wrap { display: inline-block; overflow: hidden; vertical-align: top; padding: .16em .02em .14em; margin: -.16em -.02em -.14em; }

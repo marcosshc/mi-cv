@@ -90,8 +90,8 @@ window.SITE = {
 
   // Próximos pasos (bloque del CV)
   nextSteps: [
-    { period: "2027", title: "Programa FORTE · UCLM", text: "Convenio de la UCLM con empresas del sector: mi primer paso profesional al terminar el grado.", icon: "rocket", color: "#00F0C0" },
-    { period: "2028 →", title: "Máster en Inteligencia Artificial · UPM", text: "Universidad Politécnica de Madrid: 1.º en Informática en el ranking de másteres de El Mundo 2026/27. Compaginado con el trabajo.", icon: "brain", color: "#6EE7FF" },
+    { period: "2027", title: "Programa FORTE · UCLM", text: "Convenio de la UCLM con empresas del sector: mi primer paso profesional al terminar el grado.", cvText: "convenio de la UCLM con empresas del sector", icon: "rocket", color: "#00F0C0" },
+    { period: "2028 →", title: "Máster en Inteligencia Artificial · UPM", text: "Universidad Politécnica de Madrid: 1.º en Informática en el ranking de másteres de El Mundo 2026/27. Compaginado con el trabajo.", cvText: "compaginado con el trabajo", icon: "brain", color: "#6EE7FF" },
   ],
 
   // Hall of Fame (fase 3)
