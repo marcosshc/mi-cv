@@ -28,9 +28,9 @@ Genera `assets/cv-marcos-heredia.pdf` (una página A4).
 
 ## Ver en local
 ```
-python -m http.server 8000
+python tools/servidor.py
 ```
-y abre http://localhost:8000
+y abre http://localhost:8765 (sin caché: siempre ves lo último)
 
 ## Desplegar
 Repo `mi-cv` (privado de momento). Para publicarlo: hazlo público → Settings → Pages → rama `main`, carpeta raíz. Quedará en https://marcosshc.github.io/mi-cv/
