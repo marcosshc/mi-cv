@@ -225,8 +225,8 @@ a { color: inherit; }
 
 /* Degradado inferior para leer el texto encima de la foto */
 .hero::after {
-  content: ""; position: absolute; inset: auto 0 0 0; height: 42%; z-index: 4;
-  background: linear-gradient(to top, var(--ink) 10%, rgb(7 17 15 / .75) 45%, transparent);
+  content: ""; position: absolute; inset: auto 0 0 0; height: 24%; z-index: 4;
+  background: linear-gradient(to top, var(--ink) 0%, rgb(7 17 15 / .45) 45%, transparent);
   pointer-events: none;
 }
 .hero__meta, .hero__cta, .hero__scroll { position: absolute; z-index: 5; }
@@ -321,13 +321,13 @@ html.anim body { overflow: hidden; }
   min-height: 100vh; min-height: 100svh;
   display: grid; place-items: center;
   height: 100vh; height: 100svh; min-height: 0;
-  padding: 76px var(--gutter) 3vh;
+  padding: 72px 2vw 1.5vh;
   background: var(--ink);
 }
 .statement .topo { opacity: .7; }
 .statement__text {
-  margin: 0 auto; max-width: 17ch; text-align: center;
-  font: 900 min(8.6vw, 14.2svh, 10rem)/.9 var(--f-display);
+  margin: 0 auto; max-width: 17.5ch; text-align: center;
+  font: 900 min(9.4vw, 16.4svh, 12rem)/.88 var(--f-display);
   letter-spacing: -.045em; text-transform: uppercase; color: var(--paper);
 }
 .statement__text .wrap { display: inline-block; overflow: hidden; vertical-align: top; padding: .16em .02em .14em; margin: -.16em -.02em -.14em; }
