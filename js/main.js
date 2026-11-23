@@ -546,7 +546,7 @@
 
     // ---- Galería grande
     const gal = el("section", "gal"); gal.id = "cx-gal"; gal.setAttribute("aria-label", "Galería de imágenes");
-    const ghead = el("div", "cx-sec"); ghead.append(el("span", null, "01"), el("h3", null, "Galería"));
+    const ghead = el("div", "cx-sec cx-sec--gal"); ghead.append(el("span", null, "01"), el("h3", null, "Galería"));
     const stage = el("div", "gal__stage");
     const track = el("div", "gal__track");
     p.gallery.forEach((g, k) => {
@@ -555,9 +555,12 @@
       im.alt = `${p.name}: ${g.caption}`; im.loading = k ? "lazy" : "eager"; im.decoding = "async";
       fig.append(im); track.append(fig);
     });
-    const gp = el("button", "gal__btn gal__btn--prev", "←"); gp.type = "button"; gp.dataset.slide = "-1"; gp.setAttribute("aria-label", "Imagen anterior");
-    const gn = el("button", "gal__btn gal__btn--next", "→"); gn.type = "button"; gn.dataset.slide = "1"; gn.setAttribute("aria-label", "Imagen siguiente");
-    stage.append(track, gp, gn);
+    const gp = el("button", "gal__btn gal__btn--prev"); gp.type = "button"; gp.dataset.slide = "-1"; gp.setAttribute("aria-label", "Imagen anterior");
+    const gn = el("button", "gal__btn gal__btn--next"); gn.type = "button"; gn.dataset.slide = "1"; gn.setAttribute("aria-label", "Imagen siguiente");
+    gp.innerHTML = gn.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+    const prog = el("div", "gal__prog"); prog.append(el("i"));
+    stage.append(track, prog);
+    const frame = el("div", "gal__frame"); frame.append(stage, gp, gn);
     const gbar = el("div", "gal__bar");
     const cap = el("p", "gal__cap"); cap.setAttribute("aria-live", "polite");
     const thumbs = el("div", "gal__thumbs");
@@ -566,7 +569,7 @@
       const ti = el("img"); ti.src = imgSet(g.src)[0]; ti.alt = ""; ti.loading = "lazy"; t.append(ti); thumbs.append(t);
     });
     gbar.append(cap, thumbs);
-    gal.append(ghead, stage, gbar);
+    gal.append(ghead, frame, gbar);
 
     // ---- El reto: banda de color a todo lo ancho
     const reto = el("section", "cx-reto");
@@ -638,7 +641,9 @@
     track.style.transition = instant ? "none" : "";
     track.style.transform = `translateX(${-slideIdx * 100}%)`;
     $(".gal__cap", caseEl).innerHTML = "";
-    $(".gal__cap", caseEl).append(el("b", null, `${pad(slideIdx + 1)} / ${pad(n)}`), p.gallery[slideIdx].caption);
+    const cnt = el("b"); cnt.append(el("strong", null, pad(slideIdx + 1)), el("i", null, ` / ${pad(n)}`));
+    $(".gal__cap", caseEl).append(cnt, el("span", null, p.gallery[slideIdx].caption));
+    const prog = $(".gal__prog i", caseEl); if (prog) prog.style.width = `${((slideIdx + 1) / n) * 100}%`;
     $$(".gal__thumb", caseEl).forEach((t, j) => { t.classList.toggle("is-on", j === slideIdx); t.setAttribute("aria-current", j === slideIdx ? "true" : "false"); });
   }
 
