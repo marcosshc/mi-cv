@@ -341,7 +341,7 @@
       const m = el("i", "meter");
       m.dataset.lv = lvl(s.level);
       m.setAttribute("role", "img");
-      m.setAttribute("aria-label", `Nivel: ${s.level}`);
+      m.setAttribute("aria-label", s.level);
       m.append(el("b"), el("b"), el("b"));
       li.append(logos, el("span", "skill__name", s.name), m);
       ul.append(li);
