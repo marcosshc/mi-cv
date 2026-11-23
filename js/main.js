@@ -175,7 +175,7 @@
     const top = el("div", "pcard__top");
     top.append(
       el("span", "pcard__num", pad(i + 1)),
-      el("span", p.status === "En desarrollo" ? "pill pill--live" : "pill", p.status || ""),
+      el("span", /^En (desarrollo|crecimiento)/.test(p.status) ? "pill pill--live" : "pill", p.status || ""),
       el("span", "pcard__year", p.year)
     );
     const body = el("div", "pcard__body");
@@ -467,6 +467,7 @@
     react: "React", typescript: "TypeScript", vite: "Vite", tailwindcss: "Tailwind", supabase: "Supabase",
     postgresql: "PostgreSQL", stripe: "Stripe", vercel: "Vercel", python: "Python", linux: "Linux",
     gnubash: "Bash", git: "Git", openjdk: "Java 21", springboot: "Spring Boot", angular: "Angular", mysql: "MySQL",
+    youtube: "YouTube Shorts", tiktok: "TikTok", instagram: "Instagram Reels",
   };
   const caseEl = $("#case");
   const projects = (SITE.projects || []).filter((p) => p.slug);
@@ -498,7 +499,7 @@
     const num = el("span", "cx-hero__num", pad(i + 1)); num.setAttribute("aria-hidden", "true");
     const txt = el("div", "cx-hero__txt");
     const meta = el("p", "case__meta");
-    meta.append(el("span", p.status === "En desarrollo" ? "pill pill--live" : "pill", p.status), el("span", null, p.context), el("b", null, p.year));
+    meta.append(el("span", /^En (desarrollo|crecimiento)/.test(p.status) ? "pill pill--live" : "pill", p.status), el("span", null, p.context), el("b", null, p.year));
     const h = el("h2", "cx-hero__title"); h.id = "case-title";
     p.name.split(" ").forEach((w, k, arr) => { const s = el("span", "cx-w", w); h.append(s); if (k < arr.length - 1) h.append(" "); });
     const sub = el("p", "cx-hero__sub"); richInto(sub, p.headline || "");

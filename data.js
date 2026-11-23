@@ -65,8 +65,8 @@ window.SITE = {
     {
       year: "2025", tag: "Rama TI", icon: "nodes", color: "#B794F6",
       title: "Rama de *TI*",
-      text: "Elijo Tecnologías de la Información: redes, sistemas y servicios. Construyo Spotifice, un sistema distribuido de streaming de música en Python.",
-      code: ["$ ./run.sh spotifice", "media_server  ▸ listo · 3 nodos conectados"],
+      text: "Elijo Tecnologías de la Información: redes, sistemas y servicios. Me especializo en redes, sistemas y servicios web.",
+      code: ["$ ssh marcos@esi-uclm", "Bienvenido a la rama de TI"],
     },
     {
       year: "2026", tag: "Cliente real", icon: "ball", color: "#FF5A4E",
@@ -95,7 +95,7 @@ window.SITE = {
   ],
 
   // Hall of Fame (fase 3)
-  // Los repos de Spotifice y Balonmano son privados: solo se enlaza lo que
+  // Los repos de Balonmano y Bicis son privados: solo se enlaza lo que
   // cualquiera puede abrir (la web en Vercel). Si algún repo se hace público,
   // añade su URL en "repo".
   projects: [
@@ -149,49 +149,54 @@ window.SITE = {
       ],
     },
     {
-      name: "Spotifice",
-      year: "2025",
-      status: "Terminado",
-      context: "Sistemas Distribuidos · ESI-UCLM",
+      name: "Trenox",
+      year: "2026",
+      status: "En crecimiento",
+      context: "Proyecto personal · creación de contenido con IA",
       tagline:
-        "Sistema distribuido de streaming de música: servidor de medios, reproductor y control remoto comunicados por middleware RPC, con playlists y usuarios.",
-      tags: ["Python", "ZeroC Ice", "RPC", "Linux"],
-      image: "assets/img/projects/spotifice",
-      linkLabel: "",
-      link: "",
+        "Mi canal de divulgación en vídeo corto: noticias y curiosidades del mundo contadas en menos de un minuto y producidas con IA. 7,8K suscriptores y 1,24 millones de visualizaciones en su primer mes.",
+      tags: ["IA generativa", "YouTube Shorts", "TikTok", "Instagram Reels"],
+      image: "assets/img/projects/trenox",
+      linkLabel: "Ver el canal",
+      link: "https://www.youtube.com/@SoyTrenox",
       repo: "",
-      slug: "spotifice",
-      accent: "#B794F6",
-      headline: "Streaming de música *distribuido*",
+      slug: "trenox",
+      accent: "#FFD23F",
+      headline: "El mundo en *1 minuto*",
       facts: [
-        { label: "Asignatura", value: "Sistemas Distribuidos" },
-        { label: "Curso", value: "2025/26 · ESI-UCLM" },
-        { label: "Tipo", value: "Práctica individual" },
-        { label: "Mi rol", value: "Diseño e implementación completa" },
-        { label: "Estado", value: "Terminado" },
+        { label: "Tipo", value: "Proyecto personal" },
+        { label: "Suscriptores", value: "7,8K en YouTube" },
+        { label: "Visualizaciones", value: "1,24 millones" },
+        { label: "Vídeo más visto", value: "890K visualizaciones" },
+        { label: "Desde", value: "Octubre de 2026" },
       ],
-      stack: ["python", "linux", "gnubash", "git"],
+      stack: ["youtube", "tiktok", "instagram"],
       challenge:
-        "Construir un servicio tipo Spotify repartido en varios procesos que se comunican por red: un servidor con el catálogo, un reproductor que suena de verdad y un cliente que lo controla todo.",
+        "Explicar lo que pasa en el mundo, y lo que nadie te cuenta, en menos de 60 segundos: con un gancho que retenga desde el primer segundo y un ritmo de publicación que solo es posible apoyándose en la IA.",
       contribution: [
-        "Implementación en Python de servidor, reproductor y cliente",
-        "Evolución del contrato Slice de la v0 a la v3",
-        "Autenticación de usuarios y streams seguros por sesión",
-        "Streaming de audio por trozos hacia GStreamer",
+        "Selección de temas a partir de noticias y tendencias del día",
+        "Guiones de menos de un minuto con gancho inicial",
+        "Producción con herramientas de IA: voz, imagen y montaje",
+        "Publicación en tres plataformas y análisis de la retención",
       ],
       features: [
-        "Catálogo de pistas y playlists por usuario",
-        "Comunicación RPC con ZeroC Ice (proxies, sesiones)",
-        "Excepciones tipadas y métodos idempotentes",
-        "Arranque de los tres nodos con tmux y Makefile",
+        "7,8K suscriptores y 1,24 M de visualizaciones en el primer mes",
+        "Un vídeo viral con 890K visualizaciones",
+        "Presencia en YouTube Shorts, TikTok e Instagram Reels",
+        "Próximo paso: una web con IA que ayude a otros creadores a producir este tipo de vídeos",
       ],
       gallery: [
-        { src: "assets/img/projects/spotifice", caption: "Portada" },
-        { src: "assets/img/projects/gallery/spotifice-2", caption: "Arquitectura distribuida" },
-        { src: "assets/img/projects/gallery/spotifice-3", caption: "Contrato Slice" },
-        { src: "assets/img/projects/gallery/spotifice-4", caption: "Evolución v0 → v3" },
-        { src: "assets/img/projects/gallery/spotifice-5", caption: "Tres nodos en tmux" },
+        { src: "assets/img/projects/trenox", caption: "Portada" },
+        { src: "assets/img/projects/gallery/trenox-2", caption: "Datos reales del canal" },
+        { src: "assets/img/projects/gallery/trenox-3", caption: "Flujo de producción con IA" },
+        { src: "assets/img/projects/gallery/trenox-4", caption: "Tres plataformas" },
+        { src: "assets/img/projects/gallery/trenox-5", caption: "Lo que viene" },
       ],
+      socials: {
+        youtube: "https://www.youtube.com/@SoyTrenox",
+        tiktok: "https://www.tiktok.com/@soytrenox",
+        instagram: "https://www.instagram.com/soytrenox",
+      },
     },
     {
       name: "Préstamo de bicis eléctricas",
@@ -252,7 +257,7 @@ window.SITE = {
   // CV clásico (fase 4)
   cv: {
     summary:
-      "Estudiante de 4º de Ingeniería Informática (Tecnologías de la Información) en la ESI de la UCLM. Me muevo con soltura entre el desarrollo web y los sistemas: he construido un sistema distribuido de streaming y, ahora, la plataforma de un club real en un equipo de cinco. Mi siguiente paso es el programa FORTE y, después, el Máster en Inteligencia Artificial de la UPM compaginado con el trabajo.",
+      "Estudiante de 4º de Ingeniería Informática (Tecnologías de la Información) en la ESI de la UCLM. Me muevo con soltura entre el desarrollo web y los sistemas: he desarrollado la plataforma de un club real en un equipo de cinco y he creado Trenox, un canal de divulgación con IA con más de un millón de visualizaciones. Mi siguiente paso es el programa FORTE y, después, el Máster en Inteligencia Artificial de la UPM compaginado con el trabajo.",
     facts: [
       { label: "Ubicación", value: "Ciudad Real, España" },
       { label: "Disponibilidad", value: "Programa FORTE · 2027" },
@@ -327,6 +332,7 @@ window.SITE = {
       items: [
         { name: "Git y GitHub (ramas, pull requests)", level: "Avanzado", icons: ["git", "github"] },
         { name: "Scrum y sprints", level: "Intermedio-alto", icons: ["scrum"] },
+        { name: "IA generativa (vídeo, voz e imagen)", level: "Avanzado", icons: ["ai"] },
         { name: "Despliegue en Vercel y GitHub Pages", level: "Intermedio-alto", icons: ["vercel", "github"] },
         { name: "Tests E2E con Playwright", level: "Intermedio", icons: ["tests"] },
       ],
@@ -337,7 +343,7 @@ window.SITE = {
     { name: "Constancia", text: "No suelto un problema hasta que funciona.", icon: "flame", color: "#FF8A65" },
     { name: "Trabajo en equipo", text: "Cinco personas, un repositorio, ramas y revisiones sin pisarnos.", icon: "users", color: "#61DAFB" },
     { name: "Resolución de problemas", text: "Divido, pruebo y depuro hasta encontrar la causa.", icon: "puzzle", color: "#B794F6" },
-    { name: "Aprendizaje rápido", text: "De ZeroC Ice a React y Supabase en el mismo curso.", icon: "zap", color: "#FCC624" },
+    { name: "Aprendizaje rápido", text: "De Spring Boot a React, Supabase y la IA generativa en el mismo curso.", icon: "zap", color: "#FCC624" },
     { name: "Trato con el cliente", text: "Requisitos, entregas y cambios con un club de verdad.", icon: "handshake", color: "#00F0C0" },
   ],
   languages: [
