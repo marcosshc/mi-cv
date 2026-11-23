@@ -1498,3 +1498,6 @@ html.motion .skills:not(.is-in) .meter b { transform: scaleY(0); }
   .cv__main .softs li:nth-child(4):nth-child(n), .cv__main .softs li:nth-child(5):last-child:nth-child(odd) { grid-column: span 3; }
 }
 .cv__main .skills { align-items: start; }
+.case-curtain { display: flex !important; flex-direction: column; align-items: center; justify-content: center; gap: 1.6rem; }
+.case-curtain__logo { width: clamp(110px, 14vw, 180px); height: auto; aspect-ratio: 1; object-fit: contain; border-radius: 28px; box-shadow: 0 30px 80px rgb(0 0 0 / .35); }
+.cx-hero__brand { display: block; width: 64px; height: 64px; margin-bottom: 1.2rem; border-radius: 16px; object-fit: contain; box-shadow: 0 0 40px color-mix(in srgb, var(--pa) 50%, transparent); }

@@ -510,6 +510,7 @@
     }
     const toGal = el("button", "btn btn--ghost"); toGal.type = "button"; toGal.dataset.scroll = "gal";
     toGal.append(el("span", null, "Ver galería ↓")); ctas.append(toGal);
+    if (p.logo) { const bl = el("img", "cx-hero__brand"); bl.src = p.logo; bl.alt = `Logo de ${p.name}`; txt.append(bl); }
     txt.append(meta, h, sub, ctas);
 
     const stageWrap = el("div", "cx-hero__mock"); stageWrap.setAttribute("aria-hidden", "true");
@@ -634,6 +635,10 @@
         // Cortina del color del proyecto: tapa mientras se monta la ficha y se retira
         const cur = el("div", "case-curtain");
         cur.style.setProperty("--pa", projects[i].accent || "#00F0C0");
+        if (projects[i].logo) {
+          const lg = el("img", "case-curtain__logo"); lg.src = projects[i].logo; lg.alt = "";
+          cur.append(lg);
+        }
         cur.append(el("span", null, projects[i].name));
         document.body.append(cur);
         gsap.set(caseEl, { visibility: "hidden" });
@@ -641,7 +646,7 @@
         const ready = Promise.race([heroImg && heroImg.decode ? heroImg.decode().catch(() => {}) : 0, new Promise((r) => setTimeout(r, 700))]);
         gsap.timeline()
           .fromTo(cur, { yPercent: 100 }, { yPercent: 0, duration: 0.5, ease: "power3.inOut" })
-          .from($("span", cur), { y: 40, opacity: 0, duration: 0.35, ease: "power3.out" }, 0.25)
+          .from($$(".case-curtain__logo, span", cur), { y: 40, opacity: 0, scale: 0.8, duration: 0.4, stagger: 0.08, ease: "back.out(1.8)" }, 0.22)
           .add(() => { ready.then(() => { gsap.set(caseEl, { visibility: "visible" }); intro.play(); gsap.to(cur, { yPercent: -100, duration: 0.6, ease: "power3.inOut", onComplete: () => cur.remove() }); }); });
       }
       const intro = gsap.timeline({ paused: first, delay: first ? 0.15 : 0 });

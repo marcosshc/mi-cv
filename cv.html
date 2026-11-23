@@ -15,7 +15,7 @@
     :root { --acc: #00F0C0; --acc-d: #00936F; --ink: #111; --muted: #4a4a4a; --rule: #111; }
     * { box-sizing: border-box; }
     html { background: #8a8f8d; }
-    body { margin: 0; font: 400 9.3pt/1.38 "Source Serif 4", Georgia, serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    body { margin: 0; font: 400 9.1pt/1.36 "Source Serif 4", Georgia, serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     .page { position: relative; width: 210mm; height: 297mm; margin: 0 auto; background: #fff; padding: 12mm 15mm 10mm; overflow: hidden; display: flex; flex-direction: column; }
     @media screen { .page { margin: 24px auto; box-shadow: 0 20px 60px rgb(0 0 0 / .35); } }
     .page::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2.4mm; background: var(--acc); }
@@ -95,7 +95,7 @@
     </footer>
   </article>
 
-  <script src="data.js?v=202611231943"></script>
+  <script src="data.js?v=202611231956"></script>
   <script>
     (() => {
       const S = window.SITE, $ = (id) => document.getElementById(id);
@@ -132,7 +132,7 @@
       S.projects.forEach((p) => {
         const ctx = (p.context || "").split("·")[0].trim();
         const st = h("p", "stack"); st.append(h("b", null, "Tecnologías: "), p.tags.join(", "));
-        const it = item(p.name, ctx, p.year, p.tagline, st);
+        const it = item(p.name, ctx, p.year, p.cvTagline || p.tagline, st);
         it.querySelector(".item__title").append(h("span", "badge", p.status));
         $("projects").append(it);
       });

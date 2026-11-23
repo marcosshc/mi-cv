@@ -113,6 +113,7 @@ window.SITE = {
       repo: "",
       // ---- Ficha del proyecto (vista al pulsar la tarjeta) ----
       slug: "balonmano",
+      logo: "assets/img/projects/balonmano-logo.webp",
       accent: "#FF4D5E",
       headline: "La web *oficial* de un club de élite",
       facts: [
@@ -154,20 +155,22 @@ window.SITE = {
       status: "En crecimiento",
       context: "Proyecto personal · creación de contenido con IA",
       tagline:
-        "Mi marca de divulgación en vídeo corto en YouTube, TikTok e Instagram: noticias y curiosidades contadas en menos de un minuto y producidas con IA. 7,8K suscriptores y 1,24 millones de visualizaciones en YouTube en su primer mes. Ahora desarrollo una app con IA que genera estos vídeos.",
+        "Mi marca de divulgación en vídeo corto en YouTube, TikTok e Instagram: noticias y curiosidades contadas en menos de un minuto y producidas con IA. Casi 19.000 seguidores y más de 3,8 millones de visualizaciones entre las tres redes en su primer mes. Ahora desarrollo una app con IA que genera estos vídeos.",
       tags: ["IA generativa", "Prompt engineering", "YouTube", "TikTok", "Instagram"],
       image: "assets/img/projects/trenox",
+      cvTagline: "Divulgación en vídeo corto con IA: 18,8K seguidores y +3,8M de visualizaciones en 3 redes. Desarrollando una app de IA que genera estos vídeos.",
       linkLabel: "Ver el canal",
       link: "https://www.youtube.com/@SoyTrenox",
       repo: "",
       slug: "trenox",
+      logo: "assets/img/projects/trenox-logo.webp",
       accent: "#FE6A00",
       headline: "El mundo en *1 minuto*",
       facts: [
         { label: "Tipo", value: "Proyecto personal" },
-        { label: "Suscriptores", value: "7,8K en YouTube" },
-        { label: "Visualizaciones", value: "1,24 millones" },
-        { label: "Vídeo más visto", value: "890K visualizaciones" },
+        { label: "Seguidores", value: "18,8K en 3 redes" },
+        { label: "Visualizaciones", value: "+3,8 millones" },
+        { label: "Vídeo más visto", value: "1,75M sumando redes" },
         { label: "En desarrollo", value: "App de IA para generar vídeos" },
       ],
       stack: ["youtube", "tiktok", "instagram"],
@@ -181,8 +184,10 @@ window.SITE = {
         "Desarrollo de una app con IA que genera los vídeos con mis prompts y mi método",
       ],
       features: [
-        "7,8K suscriptores y 1,24 M de visualizaciones en el primer mes",
-        "Un vídeo viral con 890K visualizaciones",
+        "YouTube: 7,8K suscriptores y 1,24M de visualizaciones",
+        "Instagram: 7,3K seguidores y 1,26M de visualizaciones en 30 días",
+        "TikTok: 3,7K seguidores, 1,3M de visualizaciones y 72K me gusta",
+        "98,3 % del alcance en Instagram llega a personas que no me siguen",
         "Presencia en YouTube Shorts, TikTok e Instagram Reels",
         "En desarrollo: app con IA que convierte un tema en un vídeo listo (guion, voz, escenas y montaje)",
         "Objetivo: abrir la app a otros creadores",
@@ -190,8 +195,8 @@ window.SITE = {
       gallery: [
         { src: "assets/img/projects/trenox", caption: "Portada" },
         { src: "assets/img/projects/gallery/trenox-2", caption: "Los vídeos más virales" },
-        { src: "assets/img/projects/gallery/trenox-3", caption: "Datos reales de YouTube" },
-        { src: "assets/img/projects/gallery/trenox-4", caption: "YouTube, TikTok e Instagram" },
+        { src: "assets/img/projects/gallery/trenox-3", caption: "Datos reales por plataforma" },
+        { src: "assets/img/projects/gallery/trenox-4", caption: "Alcance orgánico" },
         { src: "assets/img/projects/gallery/trenox-5", caption: "Flujo de producción con IA" },
         { src: "assets/img/projects/gallery/trenox-6", caption: "La app en desarrollo" },
       ],
@@ -214,6 +219,7 @@ window.SITE = {
       link: "",
       repo: "",
       slug: "bicis",
+      logo: "assets/img/projects/bicis-logo.svg",
       accent: "#6EE7FF",
       headline: "Movilidad eléctrica para *ayuntamientos*",
       facts: [
@@ -260,7 +266,7 @@ window.SITE = {
   // CV clásico (fase 4)
   cv: {
     summary:
-      "Estudiante de 4º de Ingeniería Informática (Tecnologías de la Información) en la ESI de la UCLM. Me muevo con soltura entre el desarrollo web y los sistemas: he desarrollado la plataforma de un club real en un equipo de cinco y he creado Trenox, un canal de divulgación con IA con más de un millón de visualizaciones. Mi siguiente paso es el programa FORTE y, después, el Máster en Inteligencia Artificial de la UPM compaginado con el trabajo.",
+      "Estudiante de 4º de Ingeniería Informática (Tecnologías de la Información) en la ESI de la UCLM. Me muevo con soltura entre el desarrollo web y los sistemas: he desarrollado la plataforma de un club real en un equipo de cinco y he creado Trenox, una marca de divulgación con IA con casi 19.000 seguidores y más de 3,8 millones de visualizaciones. Mi siguiente paso es el programa FORTE y, después, el Máster en Inteligencia Artificial de la UPM compaginado con el trabajo.",
     facts: [
       { label: "Ubicación", value: "Ciudad Real, España" },
       { label: "Disponibilidad", value: "Programa FORTE · 2027" },
