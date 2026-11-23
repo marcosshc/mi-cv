@@ -890,15 +890,21 @@
       let active = false;
       const enter = () => { active = true; gsap.to(lens, { r: R, duration: 0.6, ease: "back.out(1.6)", overwrite: true }); setStatus("ANDROIDE"); glitch(); };
       const leave = () => { if (!active) return; active = false; gsap.to(lens, { r: 0, duration: 0.35, ease: "power3.in", overwrite: true }); setStatus("HUMANO"); };
-      const move = (e) => {
-        lx(e.clientX); ly(e.clientY);
-        const f = onFace(e.clientX, e.clientY);
+      const ptr = { x: -1, y: -1 };
+      // Al hacer scroll la foto se mueve bajo el cursor quieto: se vuelve a comprobar,
+      // y la lente se apaga en cuanto se empieza a bajar
+      const check = () => {
+        if (ptr.x < 0) return;
+        const f = window.scrollY < innerHeight * 0.08 && onFace(ptr.x, ptr.y);
         if (f && !active) {
-          if (lens.r < 1) { lens.x = e.clientX; lens.y = e.clientY; } // aparece donde está el cursor
+          if (lens.r < 1) { lens.x = ptr.x; lens.y = ptr.y; } // aparece donde está el cursor
           enter();
         } else if (!f && active) leave();
       };
-      hero.addEventListener("pointerleave", leave);
+      const move = (e) => { ptr.x = e.clientX; ptr.y = e.clientY; lx(e.clientX); ly(e.clientY); check(); };
+      window.addEventListener("scroll", check, { passive: true });
+      cleanups.push(() => window.removeEventListener("scroll", check));
+      hero.addEventListener("pointerleave", () => { ptr.x = -1; leave(); });
       hero.addEventListener("pointermove", move);
       cleanups.push(() => {
         hero.removeEventListener("pointerleave", leave);
