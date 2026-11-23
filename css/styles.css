@@ -186,8 +186,15 @@ a { color: inherit; }
 .lens::before {
   width: var(--d, 300px); height: var(--d, 300px);
   border: 1.5px dashed rgb(var(--acc-rgb) / .8);
-  animation: spin 14s linear infinite;
+  /* cristal: borde iluminado + barrido de escáner */
+  background:
+    linear-gradient(to bottom, transparent calc(var(--sweep, 0%) - 2%), rgb(var(--acc-rgb) / .35) var(--sweep, 0%), transparent calc(var(--sweep, 0%) + 1%)),
+    radial-gradient(circle, transparent 62%, rgb(var(--acc-rgb) / .14) 88%, rgb(var(--acc-rgb) / .3) 100%);
+  box-shadow: 0 0 40px rgb(var(--acc-rgb) / .35), inset 0 0 30px rgb(var(--acc-rgb) / .25);
+  animation: spin 14s linear infinite, sweep 2.2s linear infinite;
 }
+@property --sweep { syntax: "<percentage>"; inherits: false; initial-value: 0%; }
+@keyframes sweep { from { --sweep: 0%; } to { --sweep: 100%; } }
 .lens::after { /* marcas de retícula */
   width: calc(var(--d, 300px) + 26px); height: calc(var(--d, 300px) + 26px);
   background:

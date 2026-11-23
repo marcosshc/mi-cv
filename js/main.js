@@ -864,14 +864,43 @@
     cleanups.push(() => gsap.ticker.remove(renderLens));
 
     if (fine) {
-      const enter = () => { gsap.to(lens, { r: R, duration: 0.6, ease: "back.out(1.6)" }); setStatus("ANDROIDE"); glitch(); };
-      const leave = () => { gsap.to(lens, { r: 0, duration: 0.4, ease: "power3.in" }); setStatus("HUMANO"); };
-      const move = (e) => { lx(e.clientX); ly(e.clientY); };
-      hero.addEventListener("pointerenter", enter);
+      // La lente solo se activa sobre la cara: se lee el canal alfa del recorte
+      // (cabeza = parte opaca de la foto por encima del cuello)
+      const alphaMap = { w: 0, h: 0, data: null };
+      const readAlpha = () => {
+        try {
+          const c = document.createElement("canvas");
+          c.width = 160; c.height = Math.round(160 * photo.naturalHeight / photo.naturalWidth);
+          const x = c.getContext("2d", { willReadFrequently: true });
+          x.drawImage(photo, 0, 0, c.width, c.height);
+          alphaMap.data = x.getImageData(0, 0, c.width, c.height).data;
+          alphaMap.w = c.width; alphaMap.h = c.height;
+        } catch (err) { alphaMap.data = null; } // file:// → se usa solo la zona rectangular
+      };
+      if (photo.complete && photo.naturalWidth) readAlpha(); else photo.addEventListener("load", readAlpha, { once: true });
+      const onFace = (cx, cy) => {
+        const r = figure.getBoundingClientRect();
+        const u = (cx - r.left) / r.width, v = (cy - r.top) / r.height;
+        if (u < 0 || u > 1 || v < 0 || v > 0.6) return false; // por debajo del 60 % ya es el cuello/camiseta
+        if (!alphaMap.data) return u > 0.2 && u < 0.8;
+        const px = Math.min(alphaMap.w - 1, Math.floor(u * alphaMap.w));
+        const py = Math.min(alphaMap.h - 1, Math.floor(v * alphaMap.h));
+        return alphaMap.data[(py * alphaMap.w + px) * 4 + 3] > 140;
+      };
+      let active = false;
+      const enter = () => { active = true; gsap.to(lens, { r: R, duration: 0.6, ease: "back.out(1.6)", overwrite: true }); setStatus("ANDROIDE"); glitch(); };
+      const leave = () => { if (!active) return; active = false; gsap.to(lens, { r: 0, duration: 0.35, ease: "power3.in", overwrite: true }); setStatus("HUMANO"); };
+      const move = (e) => {
+        lx(e.clientX); ly(e.clientY);
+        const f = onFace(e.clientX, e.clientY);
+        if (f && !active) {
+          if (lens.r < 1) { lens.x = e.clientX; lens.y = e.clientY; } // aparece donde está el cursor
+          enter();
+        } else if (!f && active) leave();
+      };
       hero.addEventListener("pointerleave", leave);
       hero.addEventListener("pointermove", move);
       cleanups.push(() => {
-        hero.removeEventListener("pointerenter", enter);
         hero.removeEventListener("pointerleave", leave);
         hero.removeEventListener("pointermove", move);
       });
