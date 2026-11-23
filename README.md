@@ -43,4 +43,5 @@ Repo `mi-cv` (privado de momento). Para publicarlo: hazlo público → Settings 
 | 2 | Trayectoria: película horizontal fijada con 6 capítulos, terminal que se escribe sola y línea de tiempo | ✅ |
 | 3 | Hall of Fame (tarjetas con duotono → color e inclinación 3D) + contadores | ✅ |
 | 4 | CV clásico (formación, experiencia, skills por niveles, soft skills, idiomas MCER), contacto, menú móvil, pie y PDF A4 | ✅ |
-| 5 | Pulido, responsive, accesibilidad, OG image | ⏳ |
+| 4b | Fichas de proyecto a pantalla completa (galería, ficha técnica, reto, mi parte, funcionalidades), #proyecto/slug | ✅ |
+| 5 | Pulido, OG image, publicar | ⏳ |

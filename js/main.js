@@ -193,10 +193,15 @@
       a.setAttribute("aria-label", `${p.linkLabel || "Ver proyecto"}: ${p.name} (se abre en otra pestaña)`);
       foot.append(a);
     }
-    if (p.repo && !p.link) {
-      foot.append(el("span", "pcard__private", "Lo estás viendo ahora mismo ✦"));
-    } else if (!p.repo) {
-      foot.append(el("span", "pcard__private", "Código en repositorio privado"));
+    if (p.slug) {
+      const open = el("button", "pcard__open");
+      open.type = "button";
+      open.dataset.case = p.slug;
+      open.append("Ver proyecto", el("i", null, "→"));
+      open.setAttribute("aria-label", `Ver el proyecto ${p.name} completo`);
+      foot.prepend(open);
+      card.dataset.case = p.slug;
+      card.style.setProperty("--pa", p.accent || "var(--acc)");
     }
     inner.append(el("p", "pcard__desc", p.tagline), tags, foot);
     reveal.append(inner);
@@ -403,6 +408,230 @@
   // El PDF del CV se enlaza en todos los botones
   if (SITE.contact && SITE.contact.cvPdf) $$("[data-cv-link]").forEach((a) => (a.href = SITE.contact.cvPdf));
 
+  /* ======================================================================
+     Ficha de proyecto (pantalla completa) — #proyecto/<slug>
+     ====================================================================== */
+  const STACK_NAMES = {
+    react: "React", typescript: "TypeScript", vite: "Vite", tailwindcss: "Tailwind", supabase: "Supabase",
+    postgresql: "PostgreSQL", stripe: "Stripe", vercel: "Vercel", python: "Python", linux: "Linux",
+    gnubash: "Bash", git: "Git", openjdk: "Java 21", springboot: "Spring Boot", angular: "Angular", mysql: "MySQL",
+  };
+  const caseEl = $("#case");
+  const projects = (SITE.projects || []).filter((p) => p.slug);
+  let caseIdx = -1, slideIdx = 0, lastFocus = null;
+
+  function buildCase(i) {
+    const p = projects[i];
+    const nxt = projects[(i + 1) % projects.length];
+    caseEl.style.setProperty("--pa", p.accent || "var(--acc)");
+    caseEl.innerHTML = "";
+
+    // Barra superior
+    const top = el("div", "case__top");
+    const back = el("button", "case__back");
+    back.type = "button"; back.dataset.close = "";
+    back.append(el("i", null, "←"), "Proyectos");
+    const nav = el("div", "case__nav");
+    const prev = el("button", "case__arrow", "←"); prev.type = "button"; prev.dataset.go = "-1"; prev.setAttribute("aria-label", "Proyecto anterior");
+    const next = el("button", "case__arrow", "→"); next.type = "button"; next.dataset.go = "1"; next.setAttribute("aria-label", "Proyecto siguiente");
+    nav.append(prev, el("span", "case__count", `${pad(i + 1)} / ${pad(projects.length)}`), next);
+    const close = el("button", "case__close"); close.type = "button"; close.dataset.close = ""; close.setAttribute("aria-label", "Cerrar proyecto");
+    close.append(el("i"), el("i"));
+    top.append(back, nav, close);
+
+    // Cabecera
+    const head = el("header", "case__head");
+    const meta = el("p", "case__meta");
+    meta.append(el("span", p.status === "En desarrollo" ? "pill pill--live" : "pill", p.status), el("span", null, p.context), el("b", null, p.year));
+    const h = el("h2", "case__title", p.name); h.id = "case-title";
+    const sub = el("p", "case__headline"); richInto(sub, p.headline || "");
+    head.append(meta, h, sub);
+
+    // Galería
+    const gal = el("section", "gal");
+    gal.setAttribute("aria-label", "Galería de imágenes");
+    const stage = el("div", "gal__stage");
+    const track = el("div", "gal__track");
+    p.gallery.forEach((g, k) => {
+      const fig = el("figure", "gal__slide");
+      const im = el("img");
+      im.src = `${g.src}.webp`;
+      im.srcset = /gallery\//.test(g.src) ? `${g.src}-800.webp 800w, ${g.src}.webp 1600w` : `${g.src}-640.webp 640w, ${g.src}.webp 1200w`;
+      im.sizes = "(max-width: 1000px) 100vw, 64vw";
+      im.alt = `${p.name}: ${g.caption}`;
+      im.loading = k ? "lazy" : "eager"; im.decoding = "async";
+      fig.append(im);
+      track.append(fig);
+    });
+    const gp = el("button", "gal__btn gal__btn--prev", "←"); gp.type = "button"; gp.dataset.slide = "-1"; gp.setAttribute("aria-label", "Imagen anterior");
+    const gn = el("button", "gal__btn gal__btn--next", "→"); gn.type = "button"; gn.dataset.slide = "1"; gn.setAttribute("aria-label", "Imagen siguiente");
+    stage.append(track, gp, gn);
+    const bar = el("div", "gal__bar");
+    const cap = el("p", "gal__cap"); cap.setAttribute("aria-live", "polite");
+    const thumbs = el("div", "gal__thumbs");
+    p.gallery.forEach((g, k) => {
+      const t = el("button", "gal__thumb"); t.type = "button"; t.dataset.to = k;
+      t.setAttribute("aria-label", `Ver imagen ${k + 1}: ${g.caption}`);
+      const ti = el("img"); ti.src = /gallery\//.test(g.src) ? `${g.src}-800.webp` : `${g.src}-640.webp`; ti.alt = ""; ti.loading = "lazy";
+      t.append(ti); thumbs.append(t);
+    });
+    bar.append(cap, thumbs);
+    gal.append(stage, bar);
+
+    // Ficha técnica
+    const aside = el("aside", "case__card");
+    aside.append(el("h3", "case__label", "Ficha técnica"));
+    const dl = el("dl", "case__facts");
+    p.facts.forEach((f) => { const d = el("div"); d.append(el("dt", null, f.label), el("dd", null, f.value)); dl.append(d); });
+    aside.append(dl, el("h3", "case__label", "Tecnologías"));
+    const st = el("ul", "case__stack");
+    p.stack.forEach((s) => {
+      const li = el("li"); const im = el("img"); im.src = `assets/icons/${s}.svg`; im.alt = ""; im.width = 18; im.height = 18;
+      li.append(im, STACK_NAMES[s] || s); st.append(li);
+    });
+    aside.append(st);
+    const cta = el("div", "case__cta");
+    if (p.link) {
+      const a = el("a", "btn btn--primary"); a.href = p.link; a.target = "_blank"; a.rel = "noopener";
+      a.append(el("span", null, `${p.linkLabel || "Ver proyecto"} ↗`)); cta.append(a);
+    }
+    cta.append(el("p", "case__private", p.repo ? "Repositorio en GitHub" : "Código en repositorio privado · demo bajo petición"));
+    aside.append(cta);
+
+    // Texto: reto, mi parte, funcionalidades
+    const body = el("div", "case__body");
+    const reto = el("section", "case__block");
+    reto.append(el("h3", "case__label", "El reto"), el("p", "case__challenge", p.challenge));
+    const mine = el("section", "case__block");
+    const ol = el("ol", "case__mine");
+    p.contribution.forEach((c) => ol.append(el("li", null, c)));
+    mine.append(el("h3", "case__label", "Lo que hice"), ol);
+    const feat = el("section", "case__block");
+    const fl = el("ul", "case__features");
+    p.features.forEach((f) => fl.append(el("li", null, f)));
+    feat.append(el("h3", "case__label", "Funcionalidades"), fl);
+    body.append(reto, mine, feat);
+
+    // Siguiente proyecto
+    const nextBox = el("button", "case__next"); nextBox.type = "button"; nextBox.dataset.go = "1";
+    nextBox.style.setProperty("--na", nxt.accent);
+    const nimg = el("img"); nimg.src = `${nxt.image}-640.webp`; nimg.alt = ""; nimg.loading = "lazy";
+    const ntxt = el("span", "case__next-txt");
+    ntxt.append(el("small", null, "Siguiente proyecto"), el("strong", null, nxt.name), el("i", null, "→"));
+    nextBox.append(nimg, ntxt);
+
+    const grid = el("div", "case__grid");
+    grid.append(gal, aside);
+    const inner = el("div", "case__inner");
+    inner.append(head, grid, body, nextBox);
+    caseEl.append(top, inner);
+    slideIdx = 0;
+    setSlide(0, true);
+  }
+
+  function setSlide(k, instant) {
+    const p = projects[caseIdx];
+    if (!p) return;
+    const n = p.gallery.length;
+    slideIdx = (k + n) % n;
+    const track = $(".gal__track", caseEl);
+    track.style.transition = instant ? "none" : "";
+    track.style.transform = `translateX(${-slideIdx * 100}%)`;
+    $(".gal__cap", caseEl).innerHTML = "";
+    $(".gal__cap", caseEl).append(el("b", null, `${pad(slideIdx + 1)} / ${pad(n)}`), p.gallery[slideIdx].caption);
+    $$(".gal__thumb", caseEl).forEach((t, j) => { t.classList.toggle("is-on", j === slideIdx); t.setAttribute("aria-current", j === slideIdx ? "true" : "false"); });
+  }
+
+  function openCase(i, fromEl) {
+    if (!caseEl || !projects[i]) return;
+    const first = caseIdx === -1;
+    caseIdx = i;
+    if (first) lastFocus = fromEl || document.activeElement;
+    buildCase(i);
+    caseEl.hidden = false;
+    caseEl.scrollTop = 0;
+    root.classList.add("case-open");
+    if (window.__lenis) window.__lenis.stop();
+    const slug = projects[i].slug;
+    if (location.hash !== `#proyecto/${slug}`) history.replaceState(null, "", `#proyecto/${slug}`);
+    document.title = `${projects[i].name} · Marcos Heredia Cerro`;
+    if (window.gsap && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      if (first) {
+        const r = fromEl && fromEl.getBoundingClientRect ? fromEl.getBoundingClientRect() : null;
+        const from = r ? `inset(${r.top}px ${innerWidth - r.right}px ${innerHeight - r.bottom}px ${r.left}px round 16px)` : "inset(50% 50% 50% 50% round 16px)";
+        gsap.fromTo(caseEl, { clipPath: from }, { clipPath: "inset(0px 0px 0px 0px round 0px)", duration: 0.75, ease: "expo.inOut", clearProps: "clipPath" });
+      }
+      gsap.from($$(".case__meta, .case__title, .case__headline, .gal, .case__card, .case__block", caseEl),
+        { y: 50, opacity: 0, duration: 0.8, stagger: 0.06, ease: "power3.out", delay: first ? 0.35 : 0 });
+    }
+    caseEl.tabIndex = -1;
+    caseEl.focus({ preventScroll: true });
+  }
+
+  function closeCase() {
+    if (caseIdx === -1) return;
+    const done = () => {
+      caseEl.hidden = true; caseEl.innerHTML = "";
+      root.classList.remove("case-open");
+      if (window.__lenis) window.__lenis.start();
+      caseIdx = -1;
+      if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+    };
+    history.replaceState(null, "", "#proyectos");
+    document.title = "Marcos Heredia Cerro · Ingeniero Informático";
+    if (window.gsap && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      gsap.to(caseEl, { opacity: 0, y: 40, duration: 0.4, ease: "power2.in", onComplete: () => { gsap.set(caseEl, { clearProps: "opacity,transform" }); done(); } });
+    } else done();
+  }
+
+  if (caseEl && projects.length) {
+    // Abrir desde la tarjeta (clic en cualquier parte que no sea un enlace) o desde el botón
+    document.addEventListener("click", (e) => {
+      const card = e.target.closest("[data-case]");
+      if (!card || e.target.closest("a") || caseEl.contains(card)) return;
+      const i = projects.findIndex((p) => p.slug === card.dataset.case);
+      openCase(i, card.closest(".pcard") || card);
+    });
+    $$(".pcard[data-case]").forEach((c) => c.addEventListener("keydown", (e) => {
+      if ((e.key === "Enter" || e.key === " ") && e.target === c) { e.preventDefault(); openCase(projects.findIndex((p) => p.slug === c.dataset.case), c); }
+    }));
+    caseEl.addEventListener("click", (e) => {
+      const t = e.target.closest("button");
+      if (!t) return;
+      if (t.hasAttribute("data-close")) closeCase();
+      else if (t.dataset.go) openCase((caseIdx + +t.dataset.go + projects.length) % projects.length);
+      else if (t.dataset.slide) setSlide(slideIdx + +t.dataset.slide);
+      else if (t.dataset.to) setSlide(+t.dataset.to);
+    });
+    document.addEventListener("keydown", (e) => {
+      if (caseIdx === -1) return;
+      if (e.key === "Escape") closeCase();
+      else if (e.key === "ArrowRight" && !e.target.closest("input,textarea")) setSlide(slideIdx + 1);
+      else if (e.key === "ArrowLeft" && !e.target.closest("input,textarea")) setSlide(slideIdx - 1);
+      else if (e.key === "Tab") { // mantener el foco dentro de la ficha
+        const f = $$("button, a[href]", caseEl).filter((n) => n.offsetParent);
+        if (!f.length) return;
+        if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+        else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+      }
+    });
+    // Deslizar en móvil / arrastrar en escritorio
+    let sx = null;
+    caseEl.addEventListener("pointerdown", (e) => { if (e.target.closest(".gal__stage")) sx = e.clientX; });
+    caseEl.addEventListener("pointerup", (e) => {
+      if (sx === null) return;
+      const dx = e.clientX - sx; sx = null;
+      if (Math.abs(dx) > 50) setSlide(slideIdx + (dx < 0 ? 1 : -1));
+    });
+    const fromHash = () => {
+      const m = location.hash.match(/^#proyecto\/([\w-]+)/);
+      if (m) { const i = projects.findIndex((p) => p.slug === m[1]); if (i > -1 && i !== caseIdx) openCase(i); }
+      else if (caseIdx !== -1) closeCase();
+    };
+    window.addEventListener("hashchange", fromHash);
+    fromHash();
+  }
+
   /* ---------- Indicador de sección + enlace activo en la nav ---------- */
   const secnav = $("[data-secnav]");
   const secIds = ["trayectoria", "proyectos", "cv", "contacto"];
@@ -564,7 +793,7 @@
       .to(".loader__panel", { yPercent: -200, duration: 0.8, ease: "power3.in" }, "<")
       .add(() => {
         root.classList.remove("anim");
-        if (lenis) lenis.start();
+        if (lenis && !root.classList.contains("case-open")) lenis.start();
         ScrollTrigger.refresh();
       });
     cleanups.push(() => { loader.kill(); root.classList.remove("anim"); });
