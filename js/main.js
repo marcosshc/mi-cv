@@ -210,7 +210,7 @@
     grid.append(card);
   });
 
-  const statsEl = $("[data-stats]");
+  const statsEl = null;
   (SITE.stats || []).forEach((s) => {
     if (!statsEl) return;
     const box = el("div", "stat");
@@ -448,11 +448,11 @@
     const nxt = projects[(i + 1) % projects.length];
     caseEl.style.setProperty("--pa", p.accent || "var(--acc)");
     caseEl.innerHTML = "";
+    const imgSet = (src) => /gallery\//.test(src) ? [`${src}-800.webp`, `${src}.webp`, "800w", "1600w"] : [`${src}-640.webp`, `${src}.webp`, "640w", "1200w"];
 
-    // Barra superior
+    // ---- Barra superior
     const top = el("div", "case__top");
-    const back = el("button", "case__back");
-    back.type = "button"; back.dataset.close = "";
+    const back = el("button", "case__back"); back.type = "button"; back.dataset.close = "";
     back.append(el("i", null, "←"), "Proyectos");
     const nav = el("div", "case__nav");
     const prev = el("button", "case__arrow", "←"); prev.type = "button"; prev.dataset.go = "-1"; prev.setAttribute("aria-label", "Proyecto anterior");
@@ -462,94 +462,115 @@
     close.append(el("i"), el("i"));
     top.append(back, nav, close);
 
-    // Cabecera
-    const head = el("header", "case__head");
+    // ---- HERO: portada a sangre + título gigante + maqueta 3D flotante
+    const hero = el("header", "cx-hero");
+    const bg = el("div", "cx-hero__bg"); bg.setAttribute("aria-hidden", "true");
+    const bgi = el("img"); [bgi.src] = imgSet(p.image); bgi.alt = ""; bg.append(bgi);
+    const num = el("span", "cx-hero__num", pad(i + 1)); num.setAttribute("aria-hidden", "true");
+    const txt = el("div", "cx-hero__txt");
     const meta = el("p", "case__meta");
     meta.append(el("span", p.status === "En desarrollo" ? "pill pill--live" : "pill", p.status), el("span", null, p.context), el("b", null, p.year));
-    const h = el("h2", "case__title", p.name); h.id = "case-title";
-    const sub = el("p", "case__headline"); richInto(sub, p.headline || "");
-    head.append(meta, h, sub);
+    const h = el("h2", "cx-hero__title"); h.id = "case-title";
+    p.name.split(" ").forEach((w, k, arr) => { const s = el("span", "cx-w", w); h.append(s); if (k < arr.length - 1) h.append(" "); });
+    const sub = el("p", "cx-hero__sub"); richInto(sub, p.headline || "");
+    const ctas = el("div", "cx-hero__cta");
+    if (p.link) {
+      const a = el("a", "btn btn--primary cx-btn"); a.href = p.link; a.target = "_blank"; a.rel = "noopener";
+      a.append(el("span", null, `${p.linkLabel || "Ver proyecto"} ↗`)); ctas.append(a);
+    }
+    const toGal = el("button", "btn btn--ghost"); toGal.type = "button"; toGal.dataset.scroll = "gal";
+    toGal.append(el("span", null, "Ver galería ↓")); ctas.append(toGal);
+    txt.append(meta, h, sub, ctas);
 
-    // Galería
-    const gal = el("section", "gal");
-    gal.setAttribute("aria-label", "Galería de imágenes");
+    const stageWrap = el("div", "cx-hero__mock"); stageWrap.setAttribute("aria-hidden", "true");
+    const mock = el("div", "cx-mock");
+    const bar = el("div", "cx-mock__bar"); bar.append(el("i"), el("i"), el("i"), el("span", null, p.link ? p.link.replace(/^https?:\/\//, "") : `${p.slug}.local`));
+    const mi = el("img"); const s0 = imgSet(p.image); mi.src = s0[1]; mi.alt = "";
+    mock.append(bar, mi);
+    stageWrap.append(mock);
+    // logos flotando alrededor
+    p.stack.slice(0, 6).forEach((s, k) => {
+      const f = el("span", "cx-float"); f.style.setProperty("--k", k);
+      const im = el("img"); im.src = `assets/icons/${s}.svg`; im.alt = ""; f.append(im, STACK_NAMES[s] || s);
+      stageWrap.append(f);
+    });
+    hero.append(bg, num, txt, stageWrap);
+
+    // ---- Datos clave en baldosas
+    const facts = el("dl", "cx-facts");
+    p.facts.forEach((f, k) => { const d = el("div", k === 0 ? "is-hl" : ""); d.append(el("dt", null, f.label), el("dd", null, f.value)); facts.append(d); });
+
+    // ---- Galería grande
+    const gal = el("section", "gal"); gal.id = "cx-gal"; gal.setAttribute("aria-label", "Galería de imágenes");
+    const ghead = el("div", "cx-sec"); ghead.append(el("span", null, "01"), el("h3", null, "Galería"));
     const stage = el("div", "gal__stage");
     const track = el("div", "gal__track");
     p.gallery.forEach((g, k) => {
-      const fig = el("figure", "gal__slide");
-      const im = el("img");
-      im.src = `${g.src}.webp`;
-      im.srcset = /gallery\//.test(g.src) ? `${g.src}-800.webp 800w, ${g.src}.webp 1600w` : `${g.src}-640.webp 640w, ${g.src}.webp 1200w`;
-      im.sizes = "(max-width: 1000px) 100vw, 64vw";
-      im.alt = `${p.name}: ${g.caption}`;
-      im.loading = k ? "lazy" : "eager"; im.decoding = "async";
-      fig.append(im);
-      track.append(fig);
+      const fig = el("figure", "gal__slide"); const im = el("img"); const s = imgSet(g.src);
+      im.src = s[1]; im.srcset = `${s[0]} ${s[2]}, ${s[1]} ${s[3]}`; im.sizes = "100vw";
+      im.alt = `${p.name}: ${g.caption}`; im.loading = k ? "lazy" : "eager"; im.decoding = "async";
+      fig.append(im); track.append(fig);
     });
     const gp = el("button", "gal__btn gal__btn--prev", "←"); gp.type = "button"; gp.dataset.slide = "-1"; gp.setAttribute("aria-label", "Imagen anterior");
     const gn = el("button", "gal__btn gal__btn--next", "→"); gn.type = "button"; gn.dataset.slide = "1"; gn.setAttribute("aria-label", "Imagen siguiente");
     stage.append(track, gp, gn);
-    const bar = el("div", "gal__bar");
+    const gbar = el("div", "gal__bar");
     const cap = el("p", "gal__cap"); cap.setAttribute("aria-live", "polite");
     const thumbs = el("div", "gal__thumbs");
     p.gallery.forEach((g, k) => {
-      const t = el("button", "gal__thumb"); t.type = "button"; t.dataset.to = k;
-      t.setAttribute("aria-label", `Ver imagen ${k + 1}: ${g.caption}`);
-      const ti = el("img"); ti.src = /gallery\//.test(g.src) ? `${g.src}-800.webp` : `${g.src}-640.webp`; ti.alt = ""; ti.loading = "lazy";
-      t.append(ti); thumbs.append(t);
+      const t = el("button", "gal__thumb"); t.type = "button"; t.dataset.to = k; t.setAttribute("aria-label", `Ver imagen ${k + 1}: ${g.caption}`);
+      const ti = el("img"); ti.src = imgSet(g.src)[0]; ti.alt = ""; ti.loading = "lazy"; t.append(ti); thumbs.append(t);
     });
-    bar.append(cap, thumbs);
-    gal.append(stage, bar);
+    gbar.append(cap, thumbs);
+    gal.append(ghead, stage, gbar);
 
-    // Ficha técnica
-    const aside = el("aside", "case__card");
-    aside.append(el("h3", "case__label", "Ficha técnica"));
-    const dl = el("dl", "case__facts");
-    p.facts.forEach((f) => { const d = el("div"); d.append(el("dt", null, f.label), el("dd", null, f.value)); dl.append(d); });
-    aside.append(dl, el("h3", "case__label", "Tecnologías"));
-    const st = el("ul", "case__stack");
-    p.stack.forEach((s) => {
-      const li = el("li"); const im = el("img"); im.src = `assets/icons/${s}.svg`; im.alt = ""; im.width = 18; im.height = 18;
-      li.append(im, STACK_NAMES[s] || s); st.append(li);
-    });
-    aside.append(st);
-    const cta = el("div", "case__cta");
-    if (p.link) {
-      const a = el("a", "btn btn--primary"); a.href = p.link; a.target = "_blank"; a.rel = "noopener";
-      a.append(el("span", null, `${p.linkLabel || "Ver proyecto"} ↗`)); cta.append(a);
-    }
-    cta.append(el("p", "case__private", p.repo ? "Repositorio en GitHub" : "Código en repositorio privado · demo bajo petición"));
-    aside.append(cta);
+    // ---- El reto: banda de color a todo lo ancho
+    const reto = el("section", "cx-reto");
+    reto.append(el("span", "cx-reto__lbl", "02 — El reto"), el("p", null, p.challenge));
 
-    // Texto: reto, mi parte, funcionalidades
-    const body = el("div", "case__body");
-    const reto = el("section", "case__block");
-    reto.append(el("h3", "case__label", "El reto"), el("p", "case__challenge", p.challenge));
-    const mine = el("section", "case__block");
-    const ol = el("ol", "case__mine");
-    p.contribution.forEach((c) => ol.append(el("li", null, c)));
-    mine.append(el("h3", "case__label", "Lo que hice"), ol);
-    const feat = el("section", "case__block");
-    const fl = el("ul", "case__features");
-    p.features.forEach((f) => fl.append(el("li", null, f)));
-    feat.append(el("h3", "case__label", "Funcionalidades"), fl);
-    body.append(reto, mine, feat);
+    // ---- Lo que hice + funcionalidades
+    const two = el("div", "cx-two");
+    const mine = el("section", "cx-col");
+    const mh = el("div", "cx-sec"); mh.append(el("span", null, "03"), el("h3", null, "Lo que hice"));
+    const ol = el("ol", "cx-mine"); p.contribution.forEach((c) => ol.append(el("li", null, c)));
+    mine.append(mh, ol);
+    const feat = el("section", "cx-col");
+    const fh = el("div", "cx-sec"); fh.append(el("span", null, "04"), el("h3", null, "Funcionalidades"));
+    const fl = el("ul", "cx-feat"); p.features.forEach((f) => fl.append(el("li", null, f)));
+    feat.append(fh, fl);
+    two.append(mine, feat);
 
-    // Siguiente proyecto
+    // ---- Tecnologías
+    const tech = el("section", "cx-tech");
+    const th = el("div", "cx-sec"); th.append(el("span", null, "05"), el("h3", null, "Tecnologías"));
+    const tl = el("ul", "cx-tech__list");
+    p.stack.forEach((s) => { const li = el("li"); const im = el("img"); im.src = `assets/icons/${s}.svg`; im.alt = ""; li.append(im, el("span", null, STACK_NAMES[s] || s)); tl.append(li); });
+    tech.append(th, tl, el("p", "case__private", p.repo ? "Repositorio en GitHub" : "Código en repositorio privado · demo bajo petición"));
+
+    // ---- Siguiente proyecto
     const nextBox = el("button", "case__next"); nextBox.type = "button"; nextBox.dataset.go = "1";
     nextBox.style.setProperty("--na", nxt.accent);
-    const nimg = el("img"); nimg.src = `${nxt.image}-640.webp`; nimg.alt = ""; nimg.loading = "lazy";
+    const nimg = el("img"); nimg.src = `${nxt.image}.webp`; nimg.alt = ""; nimg.loading = "lazy";
     const ntxt = el("span", "case__next-txt");
     ntxt.append(el("small", null, "Siguiente proyecto"), el("strong", null, nxt.name), el("i", null, "→"));
     nextBox.append(nimg, ntxt);
 
-    const grid = el("div", "case__grid");
-    grid.append(gal, aside);
     const inner = el("div", "case__inner");
-    inner.append(head, grid, body, nextBox);
-    caseEl.append(top, inner);
+    inner.append(facts, gal, reto, two, tech, nextBox);
+    caseEl.append(top, hero, inner);
     slideIdx = 0;
     setSlide(0, true);
+
+    // Inclinación 3D de la maqueta con el ratón
+    if (matchMedia("(pointer: fine)").matches && window.gsap) {
+      const rx = gsap.quickTo(mock, "rotationX", { duration: 0.8, ease: "power3" });
+      const ry = gsap.quickTo(mock, "rotationY", { duration: 0.8, ease: "power3" });
+      hero.addEventListener("pointermove", (e) => {
+        const r = hero.getBoundingClientRect();
+        ry(((e.clientX - r.left) / r.width - 0.5) * 18 - 12);
+        rx((0.5 - (e.clientY - r.top) / r.height) * 12 + 6);
+      });
+    }
   }
 
   function setSlide(k, instant) {
@@ -584,8 +605,15 @@
         const from = r ? `inset(${r.top}px ${innerWidth - r.right}px ${innerHeight - r.bottom}px ${r.left}px round 16px)` : "inset(50% 50% 50% 50% round 16px)";
         gsap.fromTo(caseEl, { clipPath: from }, { clipPath: "inset(0px 0px 0px 0px round 0px)", duration: 0.75, ease: "expo.inOut", clearProps: "clipPath" });
       }
-      gsap.from($$(".case__meta, .case__title, .case__headline, .gal, .case__card, .case__block", caseEl),
-        { y: 50, opacity: 0, duration: 0.8, stagger: 0.06, ease: "power3.out", delay: first ? 0.35 : 0 });
+      const d0 = first ? 0.35 : 0;
+      gsap.timeline({ delay: d0 })
+        .from($(".cx-hero__bg img", caseEl), { scale: 1.25, duration: 1.6, ease: "expo.out" }, 0)
+        .from($$(".cx-w", caseEl), { yPercent: 110, rotate: 4, duration: 1, stagger: 0.07, ease: "expo.out" }, 0.05)
+        .from($$(".case__meta, .cx-hero__sub, .cx-hero__cta", caseEl), { y: 30, opacity: 0, duration: 0.8, stagger: 0.08, ease: "power3.out" }, 0.3)
+        .from($(".cx-mock", caseEl), { y: 120, rotationX: 40, opacity: 0, duration: 1.3, ease: "expo.out" }, 0.2)
+        .from($$(".cx-float", caseEl), { scale: 0, opacity: 0, duration: 0.7, stagger: 0.07, ease: "back.out(2)" }, 0.7)
+        .from($(".cx-hero__num", caseEl), { opacity: 0, xPercent: 20, duration: 1.4, ease: "expo.out" }, 0)
+        .from($$(".cx-facts > div", caseEl), { y: 40, opacity: 0, duration: 0.7, stagger: 0.06, ease: "power3.out" }, 0.6);
     }
     caseEl.tabIndex = -1;
     caseEl.focus({ preventScroll: true });
@@ -625,6 +653,7 @@
       else if (t.dataset.go) openCase((caseIdx + +t.dataset.go + projects.length) % projects.length);
       else if (t.dataset.slide) setSlide(slideIdx + +t.dataset.slide);
       else if (t.dataset.to) setSlide(+t.dataset.to);
+      else if (t.dataset.scroll) { const g = $("#cx-gal", caseEl); if (g) caseEl.scrollTo({ top: g.offsetTop - 80, behavior: "smooth" }); }
     });
     document.addEventListener("keydown", (e) => {
       if (caseIdx === -1) return;
@@ -651,6 +680,7 @@
       if (m) { const i = projects.findIndex((p) => p.slug === m[1]); if (i > -1 && i !== caseIdx) openCase(i); }
       else if (caseIdx !== -1) closeCase();
     };
+    caseEl.addEventListener("scroll", () => caseEl.classList.toggle("is-scrolled", caseEl.scrollTop > 60), { passive: true });
     window.addEventListener("hashchange", fromHash);
     fromHash();
   }

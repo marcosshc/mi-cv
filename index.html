@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;800;900&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="assets/img/hero-front.webp" imagesrcset="assets/img/hero-front-640.webp 640w, assets/img/hero-front.webp 1086w" imagesizes="(max-width: 700px) 95vw, 50vw" fetchpriority="high">
-  <link rel="stylesheet" href="css/styles.css?v=202611231840">
+  <link rel="stylesheet" href="css/styles.css?v=202611231903">
   <script>
     (function () {
       var d = document.documentElement;
@@ -207,7 +207,6 @@
         <p class="sec-lead">Lo que he construido hasta ahora: de la idea al despliegue.</p>
       </header>
       <div class="fame__grid" data-projects></div>
-      <dl class="stats" data-stats></dl>
     </section>
 
     <!-- ============ 04 · CURRÍCULUM ============ -->
@@ -222,7 +221,7 @@
               <p class="idcard__role">Ingeniería Informática · TI</p>
             </div>
           </div>
-          <h2 class="sec-title" id="cv-title">El <em>CV</em><br>sin rodeos</h2>
+          <h2 class="sec-title" id="cv-title">Perfil <em>profesional</em></h2>
           <p class="cv__summary" data-bind="cv.summary"></p>
           <dl class="cv__facts" data-facts></dl>
           <div class="cv__actions">
@@ -283,19 +282,22 @@
 
   <footer class="footer">
     <svg class="footer__sig" viewBox="0 0 1542 459" aria-hidden="true"><path fill-rule="evenodd" data-sig-copy/></svg>
-    <p>© <span data-year>2026</span> Marcos Heredia Cerro</p>
-    <p>Ciudad Real · <time data-clock>--:--</time></p>
-    <p>Hecho a mano con HTML, CSS y JS</p>
+    <p>© <span data-year>2026</span> Marcos Heredia Cerro · Ingeniería Informática, ESI · UCLM</p>
+    <nav class="footer__links" aria-label="Enlaces del pie">
+      <a data-email-link href="mailto:marcos.heredia@alu.uclm.es">Email</a>
+      <a href="https://github.com/marcosshc" target="_blank" rel="noopener">GitHub</a>
+      <a href="assets/cv-marcos-heredia.pdf" download data-cv-link>CV en PDF</a>
+    </nav>
     <a class="footer__top" href="#inicio">Volver arriba <i aria-hidden="true">↑</i></a>
   </footer>
 
   <!-- Ficha de proyecto a pantalla completa (se rellena desde data.js) -->
   <div class="case" id="case" role="dialog" aria-modal="true" aria-labelledby="case-title" hidden data-lenis-prevent></div>
 
-  <script src="data.js?v=202611231840" defer></script>
+  <script src="data.js?v=202611231903" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
   <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
-  <script src="js/main.js?v=202611231840" defer></script>
+  <script src="js/main.js?v=202611231903" defer></script>
 </body>
 </html>
