@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;800;900&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="assets/img/hero-front.webp" imagesrcset="assets/img/hero-front-640.webp 640w, assets/img/hero-front.webp 1086w" imagesizes="(max-width: 700px) 95vw, 50vw" fetchpriority="high">
-  <link rel="stylesheet" href="css/styles.css?v=202611231405">
+  <link rel="stylesheet" href="css/styles.css?v=202611231420">
   <script>
     (function () {
       var d = document.documentElement;
@@ -218,8 +218,15 @@
     <section class="cv" id="cv" aria-labelledby="cv-title">
       <div class="cv__grid">
         <aside class="cv__side">
-          <p class="eyebrow">04 — Currículum</p>
-          <h2 class="sec-title" id="cv-title">El <em>CV</em>,<br>sin rodeos</h2>
+          <div class="idcard__top">
+            <img class="idcard__photo" src="assets/img/hero-front-640.webp" width="640" height="720" alt="" loading="lazy">
+            <div>
+              <p class="idcard__eyebrow">04 — Currículum</p>
+              <p class="idcard__name">Marcos Heredia Cerro</p>
+              <p class="idcard__role">Ingeniería Informática · TI</p>
+            </div>
+          </div>
+          <h2 class="sec-title" id="cv-title">El <em>CV</em><br>sin rodeos</h2>
           <p class="cv__summary" data-bind="cv.summary"></p>
           <dl class="cv__facts" data-facts></dl>
           <div class="cv__actions">
@@ -229,19 +236,19 @@
         </aside>
 
         <div class="cv__main">
-          <section class="cv-block" aria-labelledby="cvb-edu">
+          <section class="cv-block" aria-labelledby="cvb-edu" style="--bc:#4F8CFF" data-icon="cap">
             <h3 class="cv-block__title" id="cvb-edu"><span>01</span>Formación</h3>
             <ol class="cv-rows" data-education></ol>
           </section>
-          <section class="cv-block" aria-labelledby="cvb-exp">
+          <section class="cv-block" aria-labelledby="cvb-exp" style="--bc:#00F0C0" data-icon="briefcase">
             <h3 class="cv-block__title" id="cvb-exp"><span>02</span>Experiencia</h3>
             <div data-experience></div>
           </section>
-          <section class="cv-block" aria-labelledby="cvb-next">
+          <section class="cv-block" aria-labelledby="cvb-next" style="--bc:#B794F6" data-icon="rocket">
             <h3 class="cv-block__title" id="cvb-next"><span>03</span>Próximos pasos</h3>
             <ol class="next" data-next></ol>
           </section>
-          <section class="cv-block" aria-labelledby="cvb-skills">
+          <section class="cv-block" aria-labelledby="cvb-skills" style="--bc:#FFB547" data-icon="code">
             <h3 class="cv-block__title" id="cvb-skills"><span>04</span>Skills técnicas</h3>
             <p class="skills__legend" aria-hidden="true">
               <span><i class="meter" data-lv="3"><b></b><b></b><b></b></i>Avanzado</span>
@@ -250,11 +257,11 @@
             </p>
             <div class="skills" data-skills></div>
           </section>
-          <section class="cv-block" aria-labelledby="cvb-soft">
+          <section class="cv-block" aria-labelledby="cvb-soft" style="--bc:#FF5DA2" data-icon="users">
             <h3 class="cv-block__title" id="cvb-soft"><span>05</span>Soft skills</h3>
             <ul class="softs" data-softs></ul>
           </section>
-          <section class="cv-block" aria-labelledby="cvb-lang">
+          <section class="cv-block" aria-labelledby="cvb-lang" style="--bc:#6EE7FF" data-icon="globe">
             <h3 class="cv-block__title" id="cvb-lang"><span>06</span>Idiomas</h3>
             <div class="langs" data-languages></div>
           </section>
@@ -289,10 +296,10 @@
   <!-- Ficha de proyecto a pantalla completa (se rellena desde data.js) -->
   <div class="case" id="case" role="dialog" aria-modal="true" aria-labelledby="case-title" hidden data-lenis-prevent></div>
 
-  <script src="data.js?v=202611231405" defer></script>
+  <script src="data.js?v=202611231420" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
   <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
-  <script src="js/main.js?v=202611231405" defer></script>
+  <script src="js/main.js?v=202611231420" defer></script>
 </body>
 </html>

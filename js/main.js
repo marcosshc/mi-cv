@@ -277,6 +277,16 @@
     rocket: '<path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2-.1-2.8a2.1 2.1 0 0 0-2.9-.2z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.9A12.9 12.9 0 0 1 22 2c0 2.7-.8 7.5-6 11a22 22 0 0 1-4 2z"/><path d="M9 12H4s.6-3 2-4c1.6-1.1 5 0 5 0M12 15v5s3-.6 4-2c1.1-1.6 0-5 0-5"/>',
     brain: '<path d="M12 5a3 3 0 1 0-5.9.8A4 4 0 0 0 4 13a4 4 0 0 0 2 6.6A3 3 0 0 0 12 19z"/><path d="M12 5a3 3 0 1 1 5.9.8A4 4 0 0 1 20 13a4 4 0 0 1-2 6.6A3 3 0 0 1 12 19z"/><path d="M12 5v14"/>',
   };
+  Object.assign(ICONS, {
+    cap: '<path d="M2 9 12 4l10 5-10 5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5M22 9v6"/>',
+    briefcase: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/>',
+    globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+    pin: '<path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/>',
+    calendar: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+    target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>',
+    car: '<path d="M5 16V11l2-5h10l2 5v5"/><path d="M3 16h18v3H3z"/><circle cx="7.5" cy="13" r="1"/><circle cx="16.5" cy="13" r="1"/>',
+    layers: '<path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/>',
+  });
   const icon = (name, color) => {
     const t = el("span", "ico");
     t.style.setProperty("--c", color || "var(--acc)");
@@ -284,6 +294,19 @@
     t.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICONS[name] || ICONS.code}</svg>`;
     return t;
   };
+
+  // Cada bloque del CV: baldosa con su icono y color
+  $$(".cv-block[data-icon]").forEach((b) => {
+    const t = $(".cv-block__title", b);
+    if (t && !t.querySelector(".ico")) t.prepend(icon(b.dataset.icon, getComputedStyle(b).getPropertyValue("--bc").trim()));
+  });
+  // Datos clave con icono
+  const FACT_ICONS = [[/ubica/i, "pin"], [/dispon/i, "calendar"], [/objetiv/i, "target"], [/carn/i, "car"], [/área|area/i, "layers"]];
+  $$("[data-facts] > div").forEach((d) => {
+    const lab = d.querySelector("dt").textContent;
+    const m = FACT_ICONS.find(([re]) => re.test(lab));
+    d.prepend(icon(m ? m[1] : "target", "#07110F"));
+  });
 
   const nextEl = $("[data-next]");
   (SITE.nextSteps || []).forEach((n) => {
