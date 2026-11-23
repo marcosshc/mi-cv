@@ -848,12 +848,17 @@
     const lens = { x: innerWidth / 2, y: innerHeight / 2, r: 0 };
     const lx = gsap.quickTo(lens, "x", { duration: 0.45, ease: "power3" });
     const ly = gsap.quickTo(lens, "y", { duration: 0.45, ease: "power3" });
+    const androidLayers = $$(".hero__android");
+    const pctEl = $("[data-scan-pct]");
     const renderLens = () => {
       const rect = figure.getBoundingClientRect();
       const k = figure.offsetWidth / rect.width; // compensa el scale del parallax
-      android.style.setProperty("--mx", (lens.x - rect.left) * k + "px");
-      android.style.setProperty("--my", (lens.y - rect.top) * k + "px");
-      android.style.setProperty("--r", lens.r * k + "px");
+      for (const layer of androidLayers) {
+        layer.style.setProperty("--mx", (lens.x - rect.left) * k + "px");
+        layer.style.setProperty("--my", (lens.y - rect.top) * k + "px");
+        layer.style.setProperty("--r", lens.r * k + "px");
+      }
+      if (pctEl) pctEl.textContent = String(Math.round(Math.min(1, lens.r / R) * 100)).padStart(2, "0") + "%";
       lensEl.style.transform = `translate(${lens.x}px, ${lens.y}px)`;
       lensEl.style.setProperty("--d", lens.r * 2 + "px");
       // se apaga al salir del hero (si no, en móvil se queda flotando sobre otras secciones)
@@ -864,15 +869,48 @@
     cleanups.push(() => gsap.ticker.remove(renderLens));
 
     if (fine) {
-      const enter = () => { gsap.to(lens, { r: R, duration: 0.6, ease: "back.out(1.6)" }); setStatus("ANDROIDE"); glitch(); };
-      const leave = () => { gsap.to(lens, { r: 0, duration: 0.4, ease: "power3.in" }); setStatus("HUMANO"); };
-      const move = (e) => { lx(e.clientX); ly(e.clientY); };
-      hero.addEventListener("pointerenter", enter);
-      hero.addEventListener("pointerleave", leave);
+      // Solo sobre la cara: se lee el canal alfa del recorte (cabeza = parte opaca
+      // de la foto por encima del cuello). Fuera de ella no aparece nada.
+      const alphaMap = { w: 0, h: 0, data: null };
+      const readAlpha = () => {
+        try {
+          const c = document.createElement("canvas");
+          c.width = 160; c.height = Math.round(160 * photo.naturalHeight / photo.naturalWidth);
+          const x = c.getContext("2d", { willReadFrequently: true });
+          x.drawImage(photo, 0, 0, c.width, c.height);
+          alphaMap.data = x.getImageData(0, 0, c.width, c.height).data;
+          alphaMap.w = c.width; alphaMap.h = c.height;
+        } catch (err) { alphaMap.data = null; }
+      };
+      if (photo.complete && photo.naturalWidth) readAlpha(); else photo.addEventListener("load", readAlpha, { once: true });
+      const onFace = (cx, cy) => {
+        const r = figure.getBoundingClientRect();
+        const u = (cx - r.left) / r.width, v = (cy - r.top) / r.height;
+        if (u < 0 || u > 1 || v < 0 || v > 0.6) return false;
+        if (!alphaMap.data) return u > 0.25 && u < 0.75;
+        const px = Math.min(alphaMap.w - 1, Math.floor(u * alphaMap.w));
+        const py = Math.min(alphaMap.h - 1, Math.floor(v * alphaMap.h));
+        return alphaMap.data[(py * alphaMap.w + px) * 4 + 3] > 140;
+      };
+      let active = false;
+      const ptr = { x: -1, y: -1 };
+      // La transformación crece poco a poco mientras el cursor está en la cara
+      const enter = () => { active = true; gsap.to(lens, { r: R, duration: 1.1, ease: "power2.out", overwrite: true }); setStatus("ANDROIDE"); glitch(); };
+      const leave = () => { if (!active) return; active = false; gsap.to(lens, { r: 0, duration: 0.45, ease: "power3.in", overwrite: true }); setStatus("HUMANO"); };
+      const check = () => {
+        if (ptr.x < 0) return;
+        const f = window.scrollY < innerHeight * 0.45 && onFace(ptr.x, ptr.y);
+        if (f && !active) { if (lens.r < 1) { lens.x = ptr.x; lens.y = ptr.y; } enter(); }
+        else if (!f && active) leave();
+      };
+      const move = (e) => { ptr.x = e.clientX; ptr.y = e.clientY; lx(e.clientX); ly(e.clientY); check(); };
+      const out = () => { ptr.x = -1; leave(); };
+      window.addEventListener("scroll", check, { passive: true });
+      hero.addEventListener("pointerleave", out);
       hero.addEventListener("pointermove", move);
       cleanups.push(() => {
-        hero.removeEventListener("pointerenter", enter);
-        hero.removeEventListener("pointerleave", leave);
+        window.removeEventListener("scroll", check);
+        hero.removeEventListener("pointerleave", out);
         hero.removeEventListener("pointermove", move);
       });
     } else {

@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;800;900&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="assets/img/hero-front.webp" imagesrcset="assets/img/hero-front-640.webp 640w, assets/img/hero-front.webp 1086w" imagesizes="(max-width: 700px) 95vw, 50vw" fetchpriority="high">
-  <link rel="stylesheet" href="css/styles.css?v=202611231520">
+  <link rel="stylesheet" href="css/styles.css?v=202611231832">
   <script>
     (function () {
       var d = document.documentElement;
@@ -115,6 +115,12 @@
                srcset="assets/img/hero-android-640.webp 640w, assets/img/hero-android.webp 1086w"
                sizes="(max-width: 700px) 95vw, 50vw"
                width="1086" height="1222" decoding="async">
+          <!-- borde de luz entre la cara real y el robot -->
+          <img class="hero__android hero__edge" aria-hidden="true" alt=""
+               src="assets/img/hero-android.webp"
+               srcset="assets/img/hero-android-640.webp 640w, assets/img/hero-android.webp 1086w"
+               sizes="(max-width: 700px) 95vw, 50vw"
+               width="1086" height="1222" decoding="async">
         </div>
       </div>
 
@@ -123,7 +129,7 @@
         <span class="hud hud--r">ESI · UCLM<br><b>CIUDAD REAL</b></span>
       </div>
 
-      <div class="lens" aria-hidden="true"><span>MODO ANDROIDE</span></div>
+      <div class="lens" aria-hidden="true"><span><b data-scan-pct>00%</b> TRANSFORMANDO</span></div>
 
       <div class="hero__meta">
         <p class="hero__kicker"><span class="pulse" aria-hidden="true"></span><span data-bind="hero.kicker">Disponible para prácticas · 2027</span></p>
@@ -296,10 +302,10 @@
   <!-- Ficha de proyecto a pantalla completa (se rellena desde data.js) -->
   <div class="case" id="case" role="dialog" aria-modal="true" aria-labelledby="case-title" hidden data-lenis-prevent></div>
 
-  <script src="data.js?v=202611231520" defer></script>
+  <script src="data.js?v=202611231832" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
   <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
-  <script src="js/main.js?v=202611231520" defer></script>
+  <script src="js/main.js?v=202611231832" defer></script>
 </body>
 </html>

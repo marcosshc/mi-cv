@@ -1064,3 +1064,25 @@ html.case-open, html.case-open body { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+
+
+/* ==========================================================================
+   Transformación en la cara (estilo Lando): sin anillo, solo sobre la cabeza
+   ========================================================================== */
+.hero__edge {
+  -webkit-mask-image: radial-gradient(circle var(--r) at var(--mx) var(--my), transparent calc(100% - 34px), #000 calc(100% - 16px), transparent 100%) !important;
+          mask-image: radial-gradient(circle var(--r) at var(--mx) var(--my), transparent calc(100% - 34px), #000 calc(100% - 16px), transparent 100%) !important;
+  filter: brightness(2.4) saturate(1.6) drop-shadow(0 0 10px rgb(var(--acc-rgb) / .9));
+  mix-blend-mode: screen;
+}
+.lens::before, .lens::after { display: none; }
+.lens span {
+  left: 26px !important; top: 18px !important; translate: 0 !important;
+  display: inline-flex; gap: .6em; align-items: center;
+  padding: .55em .8em !important; border-radius: 6px;
+  background: rgb(7 17 15 / .82) !important; color: var(--paper) !important;
+  border: 1px solid rgb(var(--acc-rgb) / .6) !important;
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  font-size: .64rem !important;
+}
+.lens span b { color: var(--acc); font-weight: 700; font-variant-numeric: tabular-nums; }
