@@ -383,26 +383,37 @@
     $$("[data-email-link]").forEach((a) => (a.href = `mailto:${email}`));
     $$("[data-email]").forEach((s) => (s.textContent = email));
   }
-  const links = $("[data-contact-links]");
-  if (links && SITE.contact) {
-    const add = (node) => { const li = el("li"); li.append(node); links.append(li); };
-    if (SITE.contact.github) {
-      const a = el("a", "chip-link", "GitHub ↗");
-      a.href = SITE.contact.github; a.target = "_blank"; a.rel = "noopener";
-      add(a);
-    }
-    if (SITE.contact.linkedin) {
-      const a = el("a", "chip-link", "LinkedIn ↗");
+  // LinkedIn: cuando exista, se pone la URL en data.js y el icono se activa solo
+  $$("[data-linkedin]").forEach((a) => {
+    if (SITE.contact && SITE.contact.linkedin) {
       a.href = SITE.contact.linkedin; a.target = "_blank"; a.rel = "noopener";
-      add(a);
-    } else {
-      const s = el("span", "chip-link chip-link--off", "LinkedIn · ");
-      s.append(el("em", null, "próximamente"));
-      add(s);
-    }
-    const cv = el("a", "chip-link", "Descargar CV ↓");
-    cv.href = SITE.contact.cvPdf; cv.setAttribute("download", "");
-    add(cv);
+      a.classList.remove("soc--soon"); a.dataset.tip = "LinkedIn"; a.setAttribute("aria-label", "LinkedIn (se abre en otra pestaña)");
+    } else a.addEventListener("click", (e) => e.preventDefault());
+  });
+
+  // Formulario de contacto: se envía sin salir de la página (FormSubmit);
+  // si falla, abre el correo del visitante con todo rellenado.
+  const cform = $("[data-cform]");
+  if (cform) {
+    const status = $(".cform__status", cform);
+    const btn = $("button[type=submit]", cform);
+    cform.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!cform.checkValidity()) { cform.reportValidity(); return; }
+      const data = Object.fromEntries(new FormData(cform));
+      if (data._honey) return;
+      btn.disabled = true; status.className = "cform__status"; status.textContent = "Enviando…";
+      try {
+        const r = await fetch(cform.action, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(data) });
+        if (!r.ok) throw new Error(r.status);
+        cform.reset();
+        status.classList.add("is-ok"); status.textContent = "¡Mensaje enviado! Te respondo lo antes posible.";
+      } catch (err) {
+        const body = `${data.mensaje}\n\n— ${data.nombre}${data.empresa ? " · " + data.empresa : ""} (${data.email})`;
+        location.href = `mailto:${email}?subject=${encodeURIComponent("Contacto desde tu web")}&body=${encodeURIComponent(body)}`;
+        status.textContent = "Abriendo tu correo para enviarlo…";
+      } finally { btn.disabled = false; }
+    });
   }
   const copyBtn = $("[data-copy]");
   if (copyBtn) {
@@ -489,7 +500,7 @@
     mock.append(bar, mi);
     stageWrap.append(mock);
     // logos flotando alrededor
-    p.stack.slice(0, 6).forEach((s, k) => {
+    p.stack.slice(0, 4).forEach((s, k) => {
       const f = el("span", "cx-float"); f.style.setProperty("--k", k);
       const im = el("img"); im.src = `assets/icons/${s}.svg`; im.alt = ""; f.append(im, STACK_NAMES[s] || s);
       stageWrap.append(f);
@@ -601,12 +612,21 @@
     document.title = `${projects[i].name} · Marcos Heredia Cerro`;
     if (window.gsap && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
       if (first) {
-        const r = fromEl && fromEl.getBoundingClientRect ? fromEl.getBoundingClientRect() : null;
-        const from = r ? `inset(${r.top}px ${innerWidth - r.right}px ${innerHeight - r.bottom}px ${r.left}px round 16px)` : "inset(50% 50% 50% 50% round 16px)";
-        gsap.fromTo(caseEl, { clipPath: from }, { clipPath: "inset(0px 0px 0px 0px round 0px)", duration: 0.75, ease: "expo.inOut", clearProps: "clipPath" });
+        // Cortina del color del proyecto: tapa mientras se monta la ficha y se retira
+        const cur = el("div", "case-curtain");
+        cur.style.setProperty("--pa", projects[i].accent || "#00F0C0");
+        cur.append(el("span", null, projects[i].name));
+        document.body.append(cur);
+        gsap.set(caseEl, { visibility: "hidden" });
+        const heroImg = $(".cx-hero__bg img", caseEl);
+        const ready = Promise.race([heroImg && heroImg.decode ? heroImg.decode().catch(() => {}) : 0, new Promise((r) => setTimeout(r, 700))]);
+        gsap.timeline()
+          .fromTo(cur, { yPercent: 100 }, { yPercent: 0, duration: 0.5, ease: "power3.inOut" })
+          .from($("span", cur), { y: 40, opacity: 0, duration: 0.35, ease: "power3.out" }, 0.25)
+          .add(() => { ready.then(() => { gsap.set(caseEl, { visibility: "visible" }); intro.play(); gsap.to(cur, { yPercent: -100, duration: 0.6, ease: "power3.inOut", onComplete: () => cur.remove() }); }); });
       }
-      const d0 = first ? 0.35 : 0;
-      gsap.timeline({ delay: d0 })
+      const intro = gsap.timeline({ paused: first, delay: first ? 0.15 : 0 });
+      intro
         .from($(".cx-hero__bg img", caseEl), { scale: 1.25, duration: 1.6, ease: "expo.out" }, 0)
         .from($$(".cx-w", caseEl), { yPercent: 110, rotate: 4, duration: 1, stagger: 0.07, ease: "expo.out" }, 0.05)
         .from($$(".case__meta, .cx-hero__sub, .cx-hero__cta", caseEl), { y: 30, opacity: 0, duration: 0.8, stagger: 0.08, ease: "power3.out" }, 0.3)
