@@ -1497,3 +1497,4 @@ html.motion .skills:not(.is-in) .meter b { transform: scaleY(0); }
 @media (min-width: 1101px) {
   .cv__main .softs li:nth-child(4):nth-child(n), .cv__main .softs li:nth-child(5):last-child:nth-child(odd) { grid-column: span 3; }
 }
+.cv__main .skills { align-items: start; }

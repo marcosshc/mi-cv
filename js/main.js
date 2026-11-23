@@ -1236,9 +1236,12 @@
         scrollTrigger: { trigger: b, start: "top 82%" },
       });
     });
-    gsap.from(".cv-rows li, .skill-group, .softs li", {
-      y: 30, opacity: 0, duration: 0.7, stagger: 0.05, ease: "power2.out",
-      scrollTrigger: { trigger: ".cv__main", start: "top 75%" },
+    // Cada grupo de tarjetas aparece solo con opacidad: siempre alineadas
+    $$(".cv-rows, .skills, .softs").forEach((grp) => {
+      gsap.fromTo(grp.children, { opacity: 0 }, {
+        opacity: 1, duration: 0.6, stagger: 0.06, ease: "power2.out", clearProps: "opacity",
+        scrollTrigger: { trigger: grp, start: "top 85%", once: true },
+      });
     });
     const skillsBox = $(".skills");
     if (skillsBox) ScrollTrigger.create({ trigger: skillsBox, start: "top 75%", onEnter: () => skillsBox.classList.add("is-in") });
