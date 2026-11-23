@@ -895,7 +895,7 @@
       // y la lente se apaga en cuanto se empieza a bajar
       const check = () => {
         if (ptr.x < 0) return;
-        const f = window.scrollY < innerHeight * 0.08 && onFace(ptr.x, ptr.y);
+        const f = window.scrollY < innerHeight * 0.45 && onFace(ptr.x, ptr.y);
         if (f && !active) {
           if (lens.r < 1) { lens.x = ptr.x; lens.y = ptr.y; } // aparece donde está el cursor
           enter();
