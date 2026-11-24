@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;800;900&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="assets/img/hero-front.webp" imagesrcset="assets/img/hero-front-640.webp 640w, assets/img/hero-front.webp 1086w" imagesizes="(max-width: 700px) 95vw, 50vw" fetchpriority="high">
-  <link rel="stylesheet" href="css/styles.css?v=202611242042">
+  <link rel="stylesheet" href="css/styles.css?v=202611242046">
   <script>
     (function () {
       var d = document.documentElement;
@@ -131,6 +131,20 @@
       <div class="hero__cta">
         <a class="btn btn--primary" href="#trayectoria"><span>Ver mi trayectoria</span></a>
         <a class="btn btn--ghost" href="#cv"><span>Ir al CV</span></a>
+      </div>
+
+      <a class="hero__badge" href="#contacto" aria-label="Disponible para prácticas en 2027: ir a contacto">
+        <svg viewBox="0 0 200 200" aria-hidden="true"><defs><path id="badge-circle" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs>
+          <text><textPath href="#badge-circle" textLength="486" lengthAdjust="spacingAndGlyphs" data-badge>DISPONIBLE · PRÁCTICAS 2027 · PROGRAMA FORTE · </textPath></text></svg>
+        <span>MH<i>.</i></span>
+      </a>
+
+      <div class="hero__live" aria-live="off">
+        <p class="hero__live-top"><span class="pulse"></span>En directo</p>
+        <p class="hero__live-num"><b data-live-num>3,8</b><i data-live-suf>M</i></p>
+        <p class="hero__live-lbl" data-live-lbl>visualizaciones · Trenox</p>
+        <svg class="hero__live-spark" viewBox="0 0 120 30" preserveAspectRatio="none" aria-hidden="true"><path data-live-spark d="M0 28 L120 28"/></svg>
+        <div class="hero__live-dots" data-live-dots></div>
       </div>
 
       <div class="hero__scroll" aria-hidden="true"><span>Scroll</span><i></i></div>
@@ -328,11 +342,11 @@
   <!-- Ficha de proyecto a pantalla completa (se rellena desde data.js) -->
   <div class="case" id="case" role="dialog" aria-modal="true" aria-labelledby="case-title" hidden data-lenis-prevent></div>
 
-  <script src="data.js?v=202611242042" defer></script>
+  <script src="data.js?v=202611242046" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
   <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
-  <script src="js/boot.js?v=202611242042" defer></script>
-  <script src="js/main.js?v=202611242042" defer></script>
+  <script src="js/boot.js?v=202611242046" defer></script>
+  <script src="js/main.js?v=202611242046" defer></script>
 </body>
 </html>

@@ -804,6 +804,60 @@
     });
   }
 
+  /* ---------- Portada: palabra que rota, sello y tarjeta en directo ---------- */
+  const HERO = SITE.hero || {};
+  const hl = $(".hero__headline");
+  if (hl && HERO.rotating && HERO.rotating.length) {
+    hl.textContent = (HERO.headline || "") + " Construyo ";
+    const rot = el("span", "rot"); rot.textContent = HERO.rotating[0];
+    hl.append(rot, ".");
+    hl.setAttribute("aria-label", `${HERO.headline} Construyo ${HERO.rotating.join(", ")}.`);
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      let k = 0;
+      const type = (word) => {
+        let n = rot.textContent.length;
+        const del = setInterval(() => {
+          rot.textContent = rot.textContent.slice(0, --n);
+          if (n <= 0) {
+            clearInterval(del); let m = 0;
+            const add = setInterval(() => { rot.textContent = word.slice(0, ++m); if (m >= word.length) clearInterval(add); }, 55);
+          }
+        }, 28);
+      };
+      setInterval(() => { k = (k + 1) % HERO.rotating.length; type(HERO.rotating[k]); }, 2800);
+    }
+  }
+  const badgeTxt = $("[data-badge]");
+  if (badgeTxt && HERO.badge) badgeTxt.textContent = HERO.badge;
+  const live = $(".hero__live");
+  if (live && HERO.live && HERO.live.length) {
+    const numEl = $("[data-live-num]", live), sufEl = $("[data-live-suf]", live), lblEl = $("[data-live-lbl]", live);
+    const spark = $("[data-live-spark]", live), dots = $("[data-live-dots]", live);
+    HERO.live.forEach(() => dots.append(el("i")));
+    const fmt = (v, d) => v.toFixed(d).replace(".", ",");
+    let li = -1;
+    const show = () => {
+      li = (li + 1) % HERO.live.length;
+      const it = HERO.live[li];
+      sufEl.textContent = it.suffix; lblEl.textContent = it.label;
+      $$("i", dots).forEach((x, q) => x.classList.toggle("on", q === li));
+      // mini gráfica ascendente distinta en cada dato
+      let y = 26, pts = [];
+      for (let x = 0; x <= 120; x += 12) { y = Math.max(3, y - Math.random() * 6 - (x > 80 ? 5 : 0)); pts.push(`${x} ${y.toFixed(1)}`); }
+      spark.setAttribute("d", "M" + pts.join(" L"));
+      live.classList.remove("swap"); void live.offsetWidth; live.classList.add("swap");
+      const t0 = performance.now(), dur = 1100;
+      const step = (now) => {
+        const p = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+        numEl.textContent = fmt(it.value * e, it.decimals);
+        if (p < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    };
+    show();
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) setInterval(show, 3200);
+  }
+
   /* ---------- Nav con fondo al hacer scroll ---------- */
   const nav = $("[data-nav]");
   const onScroll = () => nav.classList.toggle("is-scrolled", window.scrollY > 40);
@@ -1028,7 +1082,7 @@
     })
       .to(".hero__name--fill", { yPercent: 45, scale: 0.92, ease: "none" }, 0)
       .to(".hero__figure", { yPercent: -6, scale: 1.08, ease: "none" }, 0)
-      .to([".hero__meta", ".hero__cta", ".hero__scroll"], { y: -60, opacity: 0, ease: "none" }, 0)
+      .to([".hero__meta", ".hero__cta", ".hero__scroll", ".hero__badge", ".hero__live"], { y: -60, opacity: 0, ease: "none" }, 0)
       .to(".hero__glow", { opacity: 0.3, ease: "none" }, 0);
 
     /* ---------- Mensaje: la firma se escribe entera al llegar ---------- */
