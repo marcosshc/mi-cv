@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;800;900&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="assets/img/hero-front.webp" imagesrcset="assets/img/hero-front-640.webp 640w, assets/img/hero-front.webp 1086w" imagesizes="(max-width: 700px) 95vw, 50vw" fetchpriority="high">
-  <link rel="stylesheet" href="css/styles.css?v=202611232011">
+  <link rel="stylesheet" href="css/styles.css?v=202611242037">
   <script>
     (function () {
       var d = document.documentElement;
@@ -68,20 +68,20 @@
 
   <!-- Indicador de sección (escritorio): siempre sabes dónde estás -->
   <nav class="secnav" aria-label="Secciones" data-secnav>
-    <a href="#trayectoria" data-sec="trayectoria"><b>02</b><span>Trayectoria</span></a>
-    <a href="#proyectos" data-sec="proyectos"><b>03</b><span>Proyectos</span></a>
-    <a href="#cv" data-sec="cv"><b>04</b><span>Currículum</span></a>
-    <a href="#contacto" data-sec="contacto"><b>05</b><span>Contacto</span></a>
+    <a href="#trayectoria" data-sec="trayectoria"><b>01</b><span>Trayectoria</span></a>
+    <a href="#proyectos" data-sec="proyectos"><b>02</b><span>Proyectos</span></a>
+    <a href="#cv" data-sec="cv"><b>03</b><span>Currículum</span></a>
+    <a href="#contacto" data-sec="contacto"><b>04</b><span>Contacto</span></a>
   </nav>
 
   <!-- Menú a pantalla completa (móvil) -->
   <div class="menu" id="menu" hidden data-menu>
     <nav aria-label="Menú móvil">
       <ol class="menu__links">
-        <li><a href="#trayectoria"><span>02</span>Trayectoria</a></li>
-        <li><a href="#proyectos"><span>03</span>Proyectos</a></li>
-        <li><a href="#cv"><span>04</span>Currículum</a></li>
-        <li><a href="#contacto"><span>05</span>Contacto</a></li>
+        <li><a href="#trayectoria"><span>01</span>Trayectoria</a></li>
+        <li><a href="#proyectos"><span>02</span>Proyectos</a></li>
+        <li><a href="#cv"><span>03</span>Currículum</a></li>
+        <li><a href="#contacto"><span>04</span>Contacto</a></li>
       </ol>
     </nav>
     <p class="menu__foot"><a data-email-link href="mailto:marcos.heredia@alu.uclm.es">marcos.heredia@alu.uclm.es</a></p>
@@ -185,7 +185,7 @@
     <section class="journey" id="trayectoria" aria-labelledby="journey-title">
       <div class="journey__pin">
         <header class="journey__head">
-          <p class="eyebrow">02 — Trayectoria</p>
+          <p class="eyebrow">01 — Trayectoria</p>
           <h2 class="sec-title" id="journey-title" data-rich="journeyTitle">De player one a ingeniero</h2>
         </header>
         <ol class="journey__track" data-journey></ol>
@@ -202,7 +202,7 @@
     <!-- ============ 03 · HALL OF FAME ============ -->
     <section class="fame" id="proyectos" aria-labelledby="fame-title">
       <header class="sec-head">
-        <p class="eyebrow">03 — Proyectos</p>
+        <p class="eyebrow">02 — Proyectos</p>
         <h2 class="sec-title" id="fame-title">Hall of <em>fame</em></h2>
         <p class="sec-lead">Lo que he construido hasta ahora: de la idea al despliegue.</p>
       </header>
@@ -216,7 +216,7 @@
           <div class="idcard__top">
             <img class="idcard__photo" src="assets/img/hero-front-640.webp" width="640" height="720" alt="" loading="lazy">
             <div>
-              <p class="idcard__eyebrow">04 — Currículum</p>
+              <p class="idcard__eyebrow">03 — Currículum</p>
               <p class="idcard__name">Marcos Heredia Cerro</p>
               <p class="idcard__role">Ingeniería Informática · TI</p>
             </div>
@@ -267,7 +267,7 @@
     <!-- ============ 05 · CONTACTO ============ -->
     <section class="contact" id="contacto" aria-labelledby="contact-title">
       <img class="topo" src="assets/img/topo.svg" alt="" aria-hidden="true" loading="lazy">
-      <p class="eyebrow">05 — Contacto</p>
+      <p class="eyebrow">04 — Contacto</p>
       <h2 class="contact__title" id="contact-title">
         <span class="contact__line">¿Trabajamos</span>
         <span class="contact__line"><em>juntos</em>?</span>
@@ -326,10 +326,10 @@
   <!-- Ficha de proyecto a pantalla completa (se rellena desde data.js) -->
   <div class="case" id="case" role="dialog" aria-modal="true" aria-labelledby="case-title" hidden data-lenis-prevent></div>
 
-  <script src="data.js?v=202611232011" defer></script>
+  <script src="data.js?v=202611242037" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
   <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
-  <script src="js/main.js?v=202611232011" defer></script>
+  <script src="js/main.js?v=202611242037" defer></script>
 </body>
 </html>
