@@ -894,36 +894,18 @@
       .from([".hero__kicker", ".hero__headline", ".hero__cta .btn"], { y: 24, opacity: 0, duration: 1, stagger: 0.1 }, 0.8)
       .from(".nav", { y: -30, opacity: 0, duration: 1 }, 0.8);
 
-    /* ---------- Preloader ---------- */
-    const count = $("[data-count]");
-    const bar = $("[data-bar]");
-    const counter = { v: 0 };
-    const loader = gsap.timeline({ defaults: { ease: "power3.inOut" } });
-    loader
-      .from(".loader__logo, .loader__motto", { y: 30, opacity: 0, duration: 0.8, stagger: 0.1, ease: "power3.out" })
-      .to(counter, {
-        v: 100, duration: 1.6, ease: "power2.inOut",
-        onUpdate: () => {
-          const n = Math.round(counter.v);
-          count.textContent = String(n).padStart(2, "0");
-          bar.style.transform = `scaleX(${n / 100})`;
-        },
-      }, 0)
-      .add(() => { // espera a que la foto y las fuentes estén listas
-        loader.pause();
-        Promise.race([assetsReady, new Promise((r) => setTimeout(r, 2500))]).then(() => loader.resume());
-      })
-      .to(".loader__panel", { yPercent: -100, duration: 0.7 })
-      .set(".loader__inner, .loader__bar", { opacity: 0 })
-      .set(".loader", { background: "transparent" })
-      .add(() => intro.play())
-      .to(".loader__panel", { yPercent: -200, duration: 0.8, ease: "power3.in" }, "<")
-      .add(() => {
+    /* ---------- Intro: arranque + partículas (js/boot.js) ---------- */
+    const startIntro = () => {
+      intro.play();
+      setTimeout(() => {
         root.classList.remove("anim");
         if (lenis && !root.classList.contains("case-open")) lenis.start();
         ScrollTrigger.refresh();
-      });
-    cleanups.push(() => { loader.kill(); root.classList.remove("anim"); });
+      }, 450);
+    };
+    if (window.Boot) window.Boot.run({ ready: assetsReady, onReveal: startIntro });
+    else startIntro();
+    cleanups.push(() => root.classList.remove("anim"));
 
     /* ---------- Parallax con el ratón ---------- */
     if (fine) {

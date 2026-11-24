@@ -1597,3 +1597,50 @@ img[src*="trenox-logo"].case-curtain__logo, img[src*="trenox-logo"].cx-hero__bra
 .case .gal__frame .gal__stage { width: 100%; }
 .case .gal__bar { margin-top: 10px; }
 .case .gal { scroll-margin-top: 80px; }
+
+
+/* ==========================================================================
+   INTRO — arranque del sistema + partículas
+   ========================================================================== */
+html.anim .loader.boot { display: block; background: transparent; }
+.boot { position: fixed; inset: 0; z-index: 200; overflow: hidden; color: var(--paper); cursor: crosshair; }
+.boot__half { position: absolute; left: 0; right: 0; height: 50.5%; background: var(--ink); transition: transform .95s cubic-bezier(.75,0,.15,1); }
+.boot__half--t { top: 0; } .boot__half--b { bottom: 0; }
+.boot__half--t::after, .boot__half--b::before { content: ""; position: absolute; left: 0; right: 0; height: 1px; background: var(--acc); box-shadow: 0 0 24px 2px var(--acc); opacity: 0; transition: opacity .3s; }
+.boot__half--t::after { bottom: 0; } .boot__half--b::before { top: 0; }
+.boot.is-out .boot__half--t { transform: translateY(-101%); }
+.boot.is-out .boot__half--b { transform: translateY(101%); }
+.boot.is-out .boot__half--t::after, .boot.is-out .boot__half--b::before { opacity: 1; }
+.boot__scan { position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(to bottom, rgb(255 255 255 / .025) 0 1px, transparent 1px 3px); }
+.boot__scan::after { content: ""; position: absolute; left: 0; right: 0; height: 22vh; background: linear-gradient(to bottom, transparent, rgb(var(--acc-rgb) / .06), transparent); animation: bootscan 2.4s linear infinite; }
+@keyframes bootscan { from { top: -22vh; } to { top: 100vh; } }
+.boot__cv { position: absolute; inset: 0; }
+.boot__top { position: absolute; top: 28px; left: var(--gutter); right: var(--gutter); display: flex; justify-content: space-between; align-items: center; font: 500 .72rem/1 var(--f-mono); letter-spacing: .2em; color: var(--muted); }
+.boot__logo { font: 900 1.5rem/1 var(--f-display); letter-spacing: -.04em; color: var(--paper); }
+.boot__logo i { font-style: normal; color: var(--acc); }
+.boot__term { position: absolute; left: var(--gutter); bottom: 120px; width: min(560px, 80vw); font: 500 clamp(.72rem, .95vw, .9rem)/1.75 var(--f-mono); color: var(--muted); transition: opacity .5s, transform .6s var(--ease); }
+.boot__ln { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.boot__p { color: var(--acc); }
+.boot__t { color: var(--paper); }
+.boot__ok { color: var(--acc); font-weight: 700; }
+.boot__ok:not(:empty)::before { content: "["; color: var(--muted); font-weight: 400; } .boot__ok:not(:empty)::after { content: "]"; color: var(--muted); font-weight: 400; }
+.boot.is-form .boot__term { opacity: .18; transform: translateY(10px); }
+.boot__hud { position: absolute; right: var(--gutter); bottom: 96px; display: flex; align-items: flex-end; gap: 14px; }
+.boot__pct { font: 900 clamp(4rem, 10vw, 9rem)/.8 var(--f-display); letter-spacing: -.06em; font-variant-numeric: tabular-nums; color: transparent; -webkit-text-stroke: 1.5px var(--acc); }
+.boot.is-form .boot__pct { color: var(--acc); -webkit-text-stroke: 0; transition: color .4s; }
+.boot__lbl { margin-bottom: .6rem; font: 500 .7rem/1.4 var(--f-mono); letter-spacing: .18em; text-transform: uppercase; color: var(--muted); }
+.boot__bar { position: absolute; left: var(--gutter); right: var(--gutter); bottom: 64px; height: 2px; background: var(--line); }
+.boot__bar i { display: block; height: 100%; background: var(--acc); box-shadow: 0 0 14px var(--acc); transform-origin: left; transform: scaleX(0); }
+.boot__motto { position: absolute; left: 0; right: 0; top: 74%; margin: 0; text-align: center; font: italic 400 clamp(1.2rem, 2.2vw, 2rem)/1.2 var(--f-serif); color: var(--paper); opacity: 0; transform: translateY(14px); transition: opacity .6s, transform .7s var(--ease); }
+.boot__motto em { color: var(--acc); }
+.boot__motto.is-in { opacity: 1; transform: none; }
+.boot__skip { position: absolute; right: var(--gutter); bottom: 24px; background: none; border: 0; cursor: pointer; font: 500 .7rem/1 var(--f-mono); letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+.boot__skip:hover { color: var(--acc); }
+.boot.is-out .boot__top, .boot.is-out .boot__term, .boot.is-out .boot__hud, .boot.is-out .boot__bar, .boot.is-out .boot__motto, .boot.is-out .boot__skip, .boot.is-out .boot__scan { opacity: 0; transition: opacity .25s; }
+@media (max-width: 700px) { .boot__term { bottom: 150px; } .boot__hud { bottom: 150px; } .boot__pct { font-size: 3.2rem; } }
+@media (max-width: 700px) {
+  .boot__term { bottom: 210px; font-size: .68rem; }
+  .boot.is-form .boot__term { opacity: 0; }
+  .boot__motto { top: 62%; padding: 0 var(--gutter); font-size: 1.15rem; }
+  .boot__hud { bottom: 92px; }
+}

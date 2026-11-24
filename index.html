@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;800;900&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="assets/img/hero-front.webp" imagesrcset="assets/img/hero-front-640.webp 640w, assets/img/hero-front.webp 1086w" imagesizes="(max-width: 700px) 95vw, 50vw" fetchpriority="high">
-  <link rel="stylesheet" href="css/styles.css?v=202611242037">
+  <link rel="stylesheet" href="css/styles.css?v=202611242042">
   <script>
     (function () {
       var d = document.documentElement;
@@ -38,14 +38,16 @@
 <body>
   <a class="skip-link" href="#cv">Saltar directamente al CV</a>
 
-  <div class="loader" aria-hidden="true">
-    <div class="loader__inner">
-      <span class="loader__logo">MH<span>.</span></span>
-      <p class="loader__motto" data-bind="motto">El esfuerzo no se ve, hasta que se nota.</p>
-      <span class="loader__count" data-count>00</span>
-    </div>
-    <div class="loader__bar"><i data-bar></i></div>
-    <div class="loader__panel"></div>
+  <div class="loader boot" aria-hidden="true">
+    <div class="boot__half boot__half--t"></div><div class="boot__half boot__half--b"></div>
+    <div class="boot__scan"></div>
+    <canvas class="boot__cv"></canvas>
+    <div class="boot__top"><span class="boot__logo">MH<i>.</i></span><span class="boot__sys">SYSTEM BOOT · ESI-UCLM</span></div>
+    <div class="boot__term" data-boot-log></div>
+    <p class="boot__motto">El esfuerzo no se ve, <em>hasta que se nota.</em></p>
+    <div class="boot__hud"><span class="boot__pct" data-boot-pct>000</span><span class="boot__lbl">cargando<br>perfil</span></div>
+    <div class="boot__bar"><i data-boot-bar></i></div>
+    <button class="boot__skip" type="button">Saltar intro ↵</button>
   </div>
 
   <header class="nav" data-nav>
@@ -326,10 +328,11 @@
   <!-- Ficha de proyecto a pantalla completa (se rellena desde data.js) -->
   <div class="case" id="case" role="dialog" aria-modal="true" aria-labelledby="case-title" hidden data-lenis-prevent></div>
 
-  <script src="data.js?v=202611242037" defer></script>
+  <script src="data.js?v=202611242042" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
   <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
-  <script src="js/main.js?v=202611242037" defer></script>
+  <script src="js/boot.js?v=202611242042" defer></script>
+  <script src="js/main.js?v=202611242042" defer></script>
 </body>
 </html>
