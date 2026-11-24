@@ -27,16 +27,8 @@ window.SITE = {
 
   hero: {
     kicker: "Disponible para prácticas · 2027", // TODO: confirma qué buscas y cuándo
-    headline: "Ingeniero informático en formación, rama de Tecnologías de la Información.",
-    // Palabras que rotan tras "Construyo"
-    rotating: ["webs rápidas", "plataformas reales", "apps con IA", "vídeos virales"],
-    // Tarjeta "en directo" junto a la foto
-    live: [
-      { value: 3.8, decimals: 1, suffix: "M", label: "visualizaciones · Trenox" },
-      { value: 18.8, decimals: 1, suffix: "K", label: "seguidores en 3 redes" },
-      { value: 3, decimals: 0, suffix: "", label: "proyectos reales" },
-      { value: 5, decimals: 0, suffix: "", label: "personas en mi equipo · Pozuelo" },
-    ],
+    headline:
+      "Ingeniero informático en formación, rama de Tecnologías de la Información. Construyo webs rápidas, accesibles y con carácter.",
     badge: "DISPONIBLE · PRÁCTICAS 2027 · PROGRAMA FORTE · ",
     image: {
       src: "assets/img/hero-front.webp",
