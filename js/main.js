@@ -109,7 +109,8 @@
 
       const body = el("div", "chapter__body");
       const idx = el("p", "chapter__idx");
-      const lvlBadge = el("span", "lvl", `Nivel ${pad(i + 1)}`);
+      if (c.future) li.classList.add("is-future");
+      const lvlBadge = el("span", "lvl", c.future ? "Objetivo" : `Nivel ${pad(i + 1)}`);
       idx.append(lvlBadge, el("b", null, c.year), el("span", "chapter__tag", c.tag || ""));
       const h = el("h3", "chapter__title");
       richInto(h, c.title);
@@ -118,7 +119,9 @@
       const xpBar = el("i");
       xpBar.style.setProperty("--p", ((i + 1) / chaptersData.length).toFixed(3));
       xp.append(el("span", null, "Progreso"), xpBar, el("span", null, `${Math.round(((i + 1) / chaptersData.length) * 100)}%`));
-      body.append(idx, h, el("p", "chapter__text", c.text), xp);
+      const fut = el("p", "chapter__future");
+      fut.append(el("span", "pulse"), "Próximo paso · aún por conseguir");
+      body.append(idx, h, el("p", "chapter__text", c.text), c.future ? fut : xp);
 
       const art = el("div", "chapter__art");
       art.setAttribute("aria-hidden", "true");
@@ -145,11 +148,21 @@
     });
     // Mapa de niveles: punto + año + etiqueta
     const ticks = $("[data-journey-ticks]");
+    // Marca de "hoy": separa lo conseguido del futuro
+    const firstFut = chaptersData.findIndex((c) => c.future);
+    if (firstFut > 0) {
+      const map = ticks.closest(".journey__map");
+      const pos = (firstFut - 0.5) / (chaptersData.length - 1);
+      map.style.setProperty("--today", pos.toFixed(4));
+      const today = el("span", "journey__today", "Hoy");
+      map.append(today, el("span", "journey__futlbl", "Objetivos"));
+    }
     chaptersData.forEach((c, i) => {
       const li = el("li");
       li.style.setProperty("--c", c.color || "var(--acc)");
       li.append(el("i"), el("b", null, c.year), el("span", null, c.tag || ""));
       li.dataset.i = i;
+      if (c.future) li.classList.add("is-future");
       ticks.append(li);
     });
   }
@@ -858,6 +871,12 @@
     if (!matchMedia("(prefers-reduced-motion: reduce)").matches) setInterval(show, 3200);
   }
 
+  const hlEl = $("[data-highlights]");
+  ((SITE.hero && SITE.hero.highlights) || []).forEach((x) => {
+    if (!hlEl) return;
+    const li = el("li"); li.append(el("b", null, x.value), el("span", null, x.label)); hlEl.append(li);
+  });
+
   /* ---------- Nav con fondo al hacer scroll ---------- */
   const nav = $("[data-nav]");
   const onScroll = () => nav.classList.toggle("is-scrolled", window.scrollY > 40);
@@ -945,7 +964,7 @@
       .add(() => { setStatus("ESCANEANDO…"); glitch(); }, 1.1)
       .to(scan, { p: 125, duration: 1.8, ease: "power2.inOut", onUpdate: setScan }, 1.1)
       .add(() => setStatus("HUMANO"), 2.9)
-      .from([".hero__kicker", ".hero__headline", ".hero__cta .btn"], { y: 24, opacity: 0, duration: 1, stagger: 0.1 }, 0.8)
+      .from([".hero__kicker", ".hero__headline", ".hero__hl li", ".hero__cta .btn"], { y: 24, opacity: 0, duration: 1, stagger: 0.1 }, 0.8)
       .from(".nav", { y: -30, opacity: 0, duration: 1 }, 0.8);
 
     /* ---------- Intro: arranque + partículas (js/boot.js) ---------- */
@@ -1212,7 +1231,7 @@
         if (now) {
           const d = chaptersData[a];
           now.innerHTML = "";
-          now.append(el("b", null, `Nivel ${pad(a + 1)}/${pad(chaptersData.length)}`), el("span", null, `${d.year} · ${d.tag}`));
+          now.classList.toggle("is-future", !!d.future); now.append(el("b", null, d.future ? "Objetivo · futuro" : `Nivel ${pad(a + 1)}/${pad(chaptersData.filter((x) => !x.future).length)}`), el("span", null, `${d.year} · ${d.tag}`));
           gsap.fromTo(now, { y: 8, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "power3.out" });
         }
       };
@@ -1226,7 +1245,8 @@
           snap: { snapTo: 1 / (chapters.length - 1), duration: { min: 0.25, max: 0.7 }, delay: 0.12, ease: "power2.inOut" },
           onToggle: (self) => root.classList.toggle("in-journey", self.isActive),
           onUpdate: (self) => {
-            fill.style.transform = `scaleX(${self.progress})`;
+            const tdy = parseFloat(getComputedStyle(fill.closest(".journey__map")).getPropertyValue("--today")) || 1;
+            fill.style.transform = `scaleX(${Math.min(self.progress, tdy)})`;
             setActive(Math.round(self.progress * (ticks.length - 1)));
           },
         },

@@ -29,6 +29,12 @@ window.SITE = {
     kicker: "Disponible para prácticas · 2027", // TODO: confirma qué buscas y cuándo
     headline:
       "Ingeniero informático en formación, rama de Tecnologías de la Información. Construyo webs rápidas, accesibles y con carácter.",
+    // Tres datos que me destacan (bajo la frase de la portada)
+    highlights: [
+      { value: "Cliente real", label: "Web y tienda del Club Balonmano Pozuelo" },
+      { value: "+3,8M", label: "visualizaciones con mi proyecto de IA" },
+      { value: "Inglés B1", label: "Cambridge · preparando B2" },
+    ],
     badge: "DISPONIBLE · PRÁCTICAS 2027 · PROGRAMA FORTE · ",
     image: {
       src: "assets/img/hero-front.webp",
@@ -76,13 +82,13 @@ window.SITE = {
       code: ["$ git push origin marcos", "✓ PR aprobado · desplegado en Vercel"],
     },
     {
-      year: "2027", tag: "FORTE", icon: "briefcase", color: "#00F0C0",
+      year: "2027", future: true, tag: "FORTE", icon: "briefcase", color: "#00F0C0",
       title: "Programa *FORTE*",
       text: "Termino el grado y entro en el programa FORTE de la UCLM, el convenio con empresas del sector para dar el salto profesional: aprender rápido y aportar desde el primer día.",
       code: ["$ git checkout -b forte", "Switched to a new branch 'forte'"],
     },
     {
-      year: "2028", tag: "Máster IA · UPM", icon: "brain", color: "#6EE7FF",
+      year: "2028", future: true, tag: "Máster IA · UPM", icon: "brain", color: "#6EE7FF",
       title: "Máster en *IA*",
       text: "El siguiente nivel: el Máster Universitario en Inteligencia Artificial de la Universidad Politécnica de Madrid, primero en la categoría de Informática del ranking de El Mundo 2026/27, compaginado con el trabajo.",
       code: ["model.fit(experiencia, epochs=∞)", "// ¿lo escribimos juntos? _"],
@@ -310,54 +316,36 @@ window.SITE = {
     {
       group: "Lenguajes", icon: "code", color: "#00F0C0",
       items: [
-        { name: "Python", level: "Avanzado", icons: ["python"] },
         { name: "Java", level: "Avanzado", icons: ["openjdk"] },
-        { name: "JavaScript", level: "Avanzado", icons: ["javascript"] },
-        { name: "SQL", level: "Avanzado", icons: ["sql"] },
-        { name: "TypeScript", level: "Intermedio-alto", icons: ["typescript"] },
-        { name: "C", level: "Intermedio-alto", icons: ["c"] },
-        { name: "Bash", level: "Intermedio-alto", icons: ["gnubash"] },
+        { name: "Python", level: "Avanzado", icons: ["python"] },
+        { name: "JavaScript", level: "Intermedio-alto", icons: ["javascript"] },
+        { name: "SQL", level: "Intermedio-alto", icons: ["sql"] },
+        { name: "TypeScript", level: "Intermedio", icons: ["typescript"] },
       ],
     },
     {
       group: "Desarrollo web", icon: "layout", color: "#61DAFB",
       items: [
         { name: "HTML y CSS", level: "Avanzado", icons: ["html5", "css3"] },
-        { name: "React + Vite", level: "Intermedio-alto", icons: ["react", "vite"] },
-        { name: "Angular", level: "Intermedio-alto", icons: ["angular"] },
-        { name: "Tailwind CSS", level: "Intermedio-alto", icons: ["tailwindcss"] },
-        { name: "GSAP (animación)", level: "Intermedio-alto", icons: ["greensock"] },
-        { name: "WordPress", level: "Intermedio-alto", icons: ["wordpress"] },
-        { name: "Spring Boot (APIs REST)", level: "Intermedio-alto", icons: ["springboot"] },
-        { name: "APIs REST", level: "Intermedio-alto", icons: ["api"] },
+        { name: "React", level: "Intermedio-alto", icons: ["react"] },
+        { name: "Spring Boot", level: "Intermedio-alto", icons: ["springboot"] },
+        { name: "Angular", level: "Intermedio", icons: ["angular"] },
       ],
     },
     {
-      group: "Datos y servicios", icon: "database", color: "#3FCF8E",
+      group: "Bases de datos", icon: "database", color: "#3FCF8E",
       items: [
-        { name: "PostgreSQL", level: "Intermedio-alto", icons: ["postgresql"] },
         { name: "MySQL", level: "Intermedio-alto", icons: ["mysql"] },
-        { name: "Supabase", level: "Intermedio-alto", icons: ["supabase"] },
-        { name: "Pagos con Stripe", level: "Intermedio", icons: ["stripe"] },
+        { name: "PostgreSQL", level: "Intermedio", icons: ["postgresql"] },
+        { name: "Supabase", level: "Intermedio", icons: ["supabase"] },
       ],
     },
     {
-      group: "Sistemas y redes", icon: "server", color: "#FCC624",
+      group: "Herramientas", icon: "tools", color: "#FF8A65",
       items: [
-        { name: "Linux", level: "Avanzado", icons: ["linux"] },
-        { name: "Redes TCP/IP", level: "Intermedio-alto", icons: ["network"] },
-        { name: "Sistemas distribuidos (ZeroC Ice, RPC)", level: "Intermedio-alto", icons: ["distributed"] },
-        { name: "Docker", level: "Intermedio", icons: ["docker"] },
-      ],
-    },
-    {
-      group: "Herramientas y forma de trabajar", icon: "tools", color: "#FF8A65",
-      items: [
-        { name: "Git y GitHub (ramas, pull requests)", level: "Avanzado", icons: ["git", "github"] },
-        { name: "Scrum y sprints", level: "Intermedio-alto", icons: ["scrum"] },
-        { name: "IA generativa (vídeo, voz e imagen)", level: "Avanzado", icons: ["ai"] },
-        { name: "Despliegue en Vercel y GitHub Pages", level: "Intermedio-alto", icons: ["vercel", "github"] },
-        { name: "Tests E2E con Playwright", level: "Intermedio", icons: ["tests"] },
+        { name: "Git y GitHub", level: "Avanzado", icons: ["git", "github"] },
+        { name: "IA generativa", level: "Avanzado", icons: ["ai"] },
+        { name: "Scrum", level: "Intermedio", icons: ["scrum"] },
       ],
     },
   ],
