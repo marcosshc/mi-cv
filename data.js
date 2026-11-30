@@ -320,7 +320,8 @@ window.SITE = {
         { name: "Python", level: "Avanzado", icons: ["python"] },
         { name: "JavaScript", level: "Intermedio-alto", icons: ["javascript"] },
         { name: "SQL", level: "Intermedio-alto", icons: ["sql"] },
-        { name: "TypeScript", level: "Intermedio", icons: ["typescript"] },
+        { name: "TypeScript", level: "Intermedio-alto", icons: ["typescript"] },
+        { name: "C", level: "Intermedio", icons: ["c"] },
       ],
     },
     {
@@ -329,15 +330,15 @@ window.SITE = {
         { name: "HTML y CSS", level: "Avanzado", icons: ["html5", "css3"] },
         { name: "React", level: "Intermedio-alto", icons: ["react"] },
         { name: "Spring Boot", level: "Intermedio-alto", icons: ["springboot"] },
-        { name: "Angular", level: "Intermedio", icons: ["angular"] },
+        { name: "Angular", level: "Intermedio-alto", icons: ["angular"] },
       ],
     },
     {
       group: "Bases de datos", icon: "database", color: "#3FCF8E",
       items: [
         { name: "MySQL", level: "Intermedio-alto", icons: ["mysql"] },
-        { name: "PostgreSQL", level: "Intermedio", icons: ["postgresql"] },
-        { name: "Supabase", level: "Intermedio", icons: ["supabase"] },
+        { name: "PostgreSQL", level: "Intermedio-alto", icons: ["postgresql"] },
+        { name: "Supabase", level: "Intermedio-alto", icons: ["supabase"] },
       ],
     },
     {
@@ -345,7 +346,7 @@ window.SITE = {
       items: [
         { name: "Git y GitHub", level: "Avanzado", icons: ["git", "github"] },
         { name: "IA generativa", level: "Avanzado", icons: ["ai"] },
-        { name: "Scrum", level: "Intermedio", icons: ["scrum"] },
+        { name: "Scrum", level: "Intermedio-alto", icons: ["scrum"] },
       ],
     },
   ],

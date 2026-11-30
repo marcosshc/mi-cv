@@ -110,6 +110,7 @@
       const body = el("div", "chapter__body");
       const idx = el("p", "chapter__idx");
       if (c.future) li.classList.add("is-future");
+      if (c.future && !(chaptersData[i - 1] || {}).future) li.classList.add("is-first-future");
       const lvlBadge = el("span", "lvl", c.future ? "Objetivo" : `Nivel ${pad(i + 1)}`);
       idx.append(lvlBadge, el("b", null, c.year), el("span", "chapter__tag", c.tag || ""));
       const h = el("h3", "chapter__title");
@@ -144,6 +145,11 @@
       const side = el("div", "chapter__side");
       side.append(art, term);
       li.append(yr, body, side);
+      if (c.future && !(chaptersData[i - 1] || {}).future) {
+        const gate = el("div", "today-gate"); gate.setAttribute("aria-hidden", "true");
+        const sp = el("span"); sp.append(el("i", null, "← Conseguido"), el("i", null, "Objetivos →"));
+        gate.append(el("b", null, "HOY"), sp); li.append(gate);
+      }
       jTrack.append(li);
     });
     // Mapa de niveles: punto + año + etiqueta
