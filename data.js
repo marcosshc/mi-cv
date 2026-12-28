@@ -26,16 +26,16 @@ window.SITE = {
   },
 
   hero: {
-    kicker: "Disponible para prácticas · 2027", // TODO: confirma qué buscas y cuándo
+    kicker: "Prácticas · desde septiembre 2027",
     headline:
       "Ingeniero informático en formación, rama de Tecnologías de la Información. Construyo webs rápidas, accesibles y con carácter.",
     // Tres datos que me destacan (bajo la frase de la portada)
     highlights: [
-      { value: "Cliente real", label: "Web y tienda del Club Balonmano Pozuelo" },
-      { value: "+3,8M", label: "visualizaciones con mi proyecto de IA" },
-      { value: "Inglés B1", label: "Cambridge · preparando B2" },
+      { value: "3 proyectos", label: "de desarrollo web, IA y microservicios" },
+      { value: "+3,8M", label: "visualizaciones con Trenox, mi proyecto de IA" },
+      { value: "Inglés B1", label: "Cambridge, 2023 · preparando el B2" },
     ],
-    badge: "DISPONIBLE · PRÁCTICAS 2027 · PROGRAMA FORTE · ",
+    badge: "DISPONIBLE · PRÁCTICAS · SEPTIEMBRE 2027 · ",
     image: {
       src: "assets/img/hero-front.webp",
       srcSmall: "assets/img/hero-front-640.webp",
@@ -72,34 +72,22 @@ window.SITE = {
     {
       year: "2025", tag: "Rama TI", icon: "nodes", color: "#B794F6",
       title: "Rama de *TI*",
-      text: "Elijo Tecnologías de la Información: redes, sistemas y servicios. Me especializo en redes, sistemas y servicios web.",
+      text: "Elijo la especialidad de Tecnologías de la Información: redes, sistemas y servicios web.",
       code: ["$ ssh marcos@esi-uclm", "Bienvenido a la rama de TI"],
     },
     {
-      year: "2026", tag: "Cliente real", icon: "ball", color: "#FF5A4E",
-      title: "Primer cliente *real*",
-      text: "En un equipo de cinco desarrollamos la plataforma web y la tienda del Club Balonmano Pozuelo de Calatrava, con sprints, ramas y revisiones.",
-      code: ["$ git push origin marcos", "✓ PR aprobado · desplegado en Vercel"],
-    },
-    {
-      year: "2027", future: true, tag: "FORTE", icon: "briefcase", color: "#00F0C0",
-      title: "Programa *FORTE*",
-      text: "Termino el grado y entro en el programa FORTE de la UCLM, el convenio con empresas del sector para dar el salto profesional: aprender rápido y aportar desde el primer día.",
-      code: ["$ git checkout -b forte", "Switched to a new branch 'forte'"],
-    },
-    {
-      year: "2028", future: true, tag: "Máster IA · UPM", icon: "brain", color: "#6EE7FF",
-      title: "Máster en *IA*",
-      text: "El siguiente nivel: el Máster Universitario en Inteligencia Artificial de la Universidad Politécnica de Madrid, primero en la categoría de Informática del ranking de El Mundo 2026/27, compaginado con el trabajo.",
-      code: ["model.fit(experiencia, epochs=∞)", "// ¿lo escribimos juntos? _"],
+      year: "2026", tag: "Proyectos", icon: "briefcase", color: "#FF5A4E",
+      title: "Del aula a los *proyectos*",
+      text: "Último curso del grado. Llevo lo aprendido a aplicaciones web completas y lanzo Trenox, mi propio proyecto con inteligencia artificial.",
+      code: ["$ git push origin main", "✓ 3 proyectos en marcha"],
     },
   ],
 
-  // Próximos pasos (bloque del CV)
-  nextSteps: [
-    { period: "2027", title: "Programa FORTE · UCLM", text: "Convenio de la UCLM con empresas del sector: mi primer paso profesional al terminar el grado.", cvText: "convenio de la UCLM con empresas del sector", icon: "rocket", color: "#00F0C0" },
-    { period: "2028 →", title: "Máster en Inteligencia Artificial · UPM", text: "Universidad Politécnica de Madrid: 1.º en Informática en el ranking de másteres de El Mundo 2026/27. Compaginado con el trabajo.", cvText: "compaginado con el trabajo", icon: "brain", color: "#6EE7FF" },
-  ],
+  // Qué busco: una sola idea clara (web y PDF)
+  goal: {
+    lead: "Empezar en una empresa con el programa FORTE de la UCLM y *quedarme para crecer* en ella.",
+    text: "Puedo incorporarme a partir de septiembre de 2027. Me interesa especialmente la inteligencia artificial, que ya aplico en Trenox, y estoy valorando distintos másteres para seguir formándome en este campo sin dejar de trabajar.",
+  },
 
   // Hall of Fame (fase 3)
   // Los repos de Balonmano y Bicis son privados: solo se enlaza lo que
@@ -109,39 +97,41 @@ window.SITE = {
     {
       name: "Club Balonmano Pozuelo CVA",
       year: "2026",
-      status: "En desarrollo",
-      context: "Comercio Electrónico · equipo de 5 · cliente real",
+      status: "Propuesta",
+      context: "Comercio Electrónico · equipo de 5 · propuesta para el club",
       tagline:
-        "Plataforma web y tienda online de Las Espartanas, primer equipo femenino de Castilla-La Mancha en la Liga Guerreras Iberdrola: web pública, panel para que el club lo edite todo en tiempo real, tienda con pagos y cuentas de socios.",
+        "Propuesta de web y tienda online para Las Espartanas, primer equipo femenino de Castilla-La Mancha en la Liga Guerreras Iberdrola. La desarrollamos en un equipo de cinco: yo me encargué del diseño, la web pública y la tienda.",
+      cvTagline:
+        "Propuesta de web y tienda online para el club, desarrollada en un equipo de cinco. Me encargué del diseño de la interfaz, la web pública y la tienda con pagos en línea.",
       tags: ["React", "TypeScript", "Supabase", "Stripe", "Playwright"],
       image: "assets/img/projects/balonmano",
-      linkLabel: "Ver la web",
+      linkLabel: "Ver la propuesta",
       link: "https://pagina-balonmano-fem.vercel.app",
       repo: "",
       // ---- Ficha del proyecto (vista al pulsar la tarjeta) ----
       slug: "balonmano",
       logo: "assets/img/projects/balonmano-logo.webp",
       accent: "#D2152B",
-      headline: "La web *oficial* de un club de élite",
+      headline: "Una *propuesta* para un club de élite",
       facts: [
         { label: "Asignatura", value: "Comercio Electrónico" },
-        { label: "Cliente", value: "Club Balonmano Pozuelo de Calatrava" },
+        { label: "Dirigida a", value: "Club Balonmano Pozuelo de Calatrava" },
         { label: "Equipo", value: "5 personas" },
-        { label: "Mi rol", value: "Desarrollo front-end y back-end" }, // TODO: concreta tu parte
-        { label: "Estado", value: "En desarrollo · desplegada en Vercel" },
+        { label: "Mi rol", value: "Diseño, web pública y tienda" },
+        { label: "Estado", value: "Propuesta pendiente de la decisión del club" },
       ],
       stack: ["react", "typescript", "vite", "tailwindcss", "supabase", "postgresql", "stripe", "vercel"],
       challenge:
-        "El club estrenaba categoría en la Liga Guerreras Iberdrola y necesitaba una web a la altura: vender socios, entradas y camisetas, y que su gente pudiera actualizarlo todo sin depender de nadie.",
-      contribution: [ // TODO: revisa que esto sea exactamente lo que hiciste tú
-        "Trabajo diario en mi rama y entrega por pull requests revisados",
-        "Desarrollo de páginas y componentes en React + TypeScript",
-        "Integración con Supabase para que el contenido se edite en tiempo real",
-        "Pruebas en local con Playwright antes de cada entrega",
+        "El club estrenaba categoría en la Liga Guerreras Iberdrola. Nuestra propuesta le plantea una web a la altura: vender abonos, entradas y camisetas, y poder actualizar el contenido sin depender de nadie.",
+      contribution: [
+        "Diseño de la interfaz, adaptado a la identidad del club y a cualquier pantalla",
+        "Desarrollo de la web pública en React y TypeScript",
+        "Desarrollo de la tienda online, con pagos por Stripe y precio especial para socios",
+        "Trabajo coordinado entre cinco personas en un mismo repositorio, con ramas y revisiones de código",
       ],
       features: [
-        "Web pública de 15+ páginas migrada píxel a píxel desde Eleventy",
-        "Panel para que el club edite todo en tiempo real",
+        "Web pública de más de 15 páginas, adaptada a móvil",
+        "Panel de edición en tiempo real, a cargo de otros miembros del equipo",
         "Tienda con pagos por Stripe y precio especial para socios",
         "Venta de entradas con QR y campaña de socios",
         "Clasificación, calendario y estadísticas de la liga",
@@ -149,7 +139,7 @@ window.SITE = {
       ],
       gallery: [
         { src: "assets/img/projects/balonmano", caption: "Portada de la web" },
-        { src: "assets/img/projects/gallery/balonmano-2", caption: "Tienda oficial" },
+        { src: "assets/img/projects/gallery/balonmano-2", caption: "Tienda online" },
         { src: "assets/img/projects/gallery/balonmano-3", caption: "Campaña de socios" },
         { src: "assets/img/projects/gallery/balonmano-4", caption: "Entradas con QR" },
         { src: "assets/img/projects/gallery/balonmano-5", caption: "Liga en directo" },
@@ -280,19 +270,18 @@ window.SITE = {
     { value: 3, suffix: "", label: "Proyectos destacados" },
     { value: 8, suffix: "+", label: "Lenguajes y tecnologías web" },
     { value: 5, suffix: "", label: "Años programando" },
-    { value: 1, suffix: "", label: "Cliente real" },
   ],
 
   // CV clásico (fase 4)
   cv: {
     summary:
-      "Estudiante de 4º de Ingeniería Informática (Tecnologías de la Información) en la ESI de la UCLM. Me muevo con soltura entre el desarrollo web y los sistemas: he desarrollado la plataforma de un club real en un equipo de cinco y he creado Trenox, una marca de divulgación con IA con casi 19.000 seguidores y más de 3,8 millones de visualizaciones. Mi siguiente paso es el programa FORTE y, después, el Máster en Inteligencia Artificial de la UPM compaginado con el trabajo.",
+      "Estudiante de 4.º de Ingeniería Informática en la UCLM, en la especialidad de Tecnologías de la Información. Me gusta crear aplicaciones web completas, del diseño a la base de datos, y cuidar cada detalle. También he creado Trenox, un proyecto de divulgación con IA con casi 19.000 seguidores y más de 3,8 millones de visualizaciones. Busco una empresa en la que aprender, aportar y crecer a largo plazo.",
     facts: [
       { label: "Ubicación", value: "Ciudad Real, España" },
-      { label: "Disponibilidad", value: "Programa FORTE · 2027" },
-      { label: "Objetivo", value: "Máster en IA · UPM" },
+      { label: "Formación", value: "4.º de Ing. Informática · UCLM" },
+      { label: "Disponibilidad", value: "Desde septiembre de 2027" },
+      { label: "Objetivo", value: "FORTE y seguir en la empresa" },
       { label: "Carné de conducir", value: "Permiso B" },
-      { label: "Áreas", value: "Desarrollo web · Sistemas" },
     ],
   },
   education: [
@@ -317,11 +306,9 @@ window.SITE = {
       group: "Lenguajes", icon: "code", color: "#00F0C0",
       items: [
         { name: "Java", level: "Avanzado", icons: ["openjdk"] },
-        { name: "Python", level: "Avanzado", icons: ["python"] },
         { name: "JavaScript", level: "Intermedio-alto", icons: ["javascript"] },
         { name: "SQL", level: "Intermedio-alto", icons: ["sql"] },
         { name: "TypeScript", level: "Intermedio-alto", icons: ["typescript"] },
-        { name: "C", level: "Intermedio", icons: ["c"] },
       ],
     },
     {
@@ -352,16 +339,23 @@ window.SITE = {
   ],
   // icon: uno de los iconos de trazo definidos en main.js (ICONS)
   softSkills: [
+    { name: "Trabajo en equipo", text: "Escucho las propuestas y los cambios de mis compañeros, y estoy disponible cuando el equipo me necesita.", icon: "users", color: "#61DAFB" },
+    { name: "Atención al detalle", text: "Me fijo bien en lo que se pide y lo reviso hasta dejarlo lo mejor posible.", icon: "target", color: "#B794F6" },
+    { name: "Curiosidad", text: "Pregunto todo lo que haga falta: prefiero resolver una duda a tiempo que quedarme con ella.", icon: "puzzle", color: "#FCC624" },
     { name: "Constancia", text: "No suelto un problema hasta que funciona.", icon: "flame", color: "#FF8A65" },
-    { name: "Trabajo en equipo", text: "Cinco personas, un repositorio, ramas y revisiones sin pisarnos.", icon: "users", color: "#61DAFB" },
-    { name: "Resolución de problemas", text: "Divido, pruebo y depuro hasta encontrar la causa.", icon: "puzzle", color: "#B794F6" },
-    { name: "Aprendizaje rápido", text: "De Spring Boot a React, Supabase y la IA generativa en el mismo curso.", icon: "zap", color: "#FCC624" },
-    { name: "Trato con el cliente", text: "Requisitos, entregas y cambios con un club de verdad.", icon: "handshake", color: "#00F0C0" },
+    { name: "Motivación", text: "Tengo muchas ganas de empezar mi carrera profesional y de aprender de gente con experiencia.", icon: "rocket", color: "#00F0C0" },
   ],
   languages: [
     { name: "Español", level: "Nativo" },
-    { name: "Inglés", level: "B1 · Cambridge B1 Preliminary", note: "Preparando el Cambridge B2 First" },
+    { name: "Inglés", level: "B1 · Cambridge B1 Preliminary (2023)", note: "Preparando el Cambridge B2 First para el verano de 2027" },
   ],
+
+  // Algo personal
+  personal: [
+    { name: "Entrenamiento", text: "Voy al gimnasio con regularidad. Me da energía y me ha enseñado que los resultados llegan con constancia.", icon: "dumbbell", color: "#FF8A65" },
+    { name: "Vida saludable", text: "Cuido la alimentación y mis hábitos: estar bien físicamente me ayuda a rendir y a concentrarme mejor.", icon: "leaf", color: "#3FCF8E" },
+  ],
+  personalCv: "gimnasio, alimentación y vida saludable",
 
   contact: {
     email: "marcos.heredia@alu.uclm.es",

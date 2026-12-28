@@ -77,7 +77,7 @@
 
     <h2>Formación</h2><div id="edu"></div>
     <h2>Proyectos</h2><div id="projects"></div>
-    <h2>Objetivos profesionales</h2><div id="next"></div>
+    <h2>Objetivo profesional</h2><p id="goal" style="margin:0;text-align:justify"></p>
     <h2>Tecnologías y conocimientos</h2>
     <div id="skills"></div>
     <p class="skillnote" id="skillnote"></p>
@@ -92,7 +92,7 @@
     </footer>
   </article>
 
-  <script src="data.js?v=202611301929"></script>
+  <script src="data.js?v=202612282010"></script>
   <script>
     (() => {
       const S = window.SITE, $ = (id) => document.getElementById(id);
@@ -133,12 +133,7 @@
         it.querySelector(".item__title").append(h("span", "badge", p.status));
         $("projects").append(it);
       });
-      (S.nextSteps || []).forEach((n) => {
-        const [t, sub] = n.title.split("·");
-        const it = item(t.trim(), (sub || "").trim(), n.period);
-        if (n.cvText) it.querySelector(".item__title").append(h("span", "note", " — " + n.cvText));
-        $("next").append(it);
-      });
+      $("goal").textContent = S.goal.lead.replace(/\*/g, "") + " " + S.goal.text;
 
       // Tecnologías: lista en columnas (lo "Avanzado" en negrita)
       S.skills.forEach((g) => {
@@ -158,8 +153,10 @@
         const p = h("p", "inline"); p.append(h("b", null, l.name + ": "), l.level + (l.note ? ` (${l.note.charAt(0).toLowerCase() + l.note.slice(1)})` : ""));
         $("langs").append(p);
       });
-      const other = h("p", "inline"); other.append(h("b", null, "Disponibilidad: "), "programa FORTE · 2027");
+      const other = h("p", "inline"); other.append(h("b", null, "Disponibilidad: "), "desde septiembre de 2027");
       $("langs").append(other);
+      const life = h("p", "inline"); life.append(h("b", null, "Aficiones: "), S.personalCv + ".");
+      $("langs").append(life);
       $("updated").textContent = "Versión interactiva: marcosshc.github.io/mi-cv · Actualizado en " +
         new Date().toLocaleDateString("es-ES", { month: "long", year: "numeric" });
       fetch("index.html").then((r) => r.text()).then((t) => {

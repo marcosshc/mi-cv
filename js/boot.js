@@ -11,8 +11,8 @@
     ["Ingeniería Informática · ESI-UCLM · 4º", "ok"],
     ["Proyectos: Balonmano · Trenox · Bicis", "3/3"],
     ["Trenox: 18,8K seguidores · 3,8M visualizaciones", "ok"],
-    ["Stack: Java · Python · React · Spring · IA", "ok"],
-    ["Objetivo: FORTE 2027 → Máster IA · UPM", "ok"],
+    ["Stack: Java · React · Spring · SQL · IA", "ok"],
+    ["Disponible: prácticas · septiembre 2027", "ok"],
     ["Compilando ambición", "100%"],
   ];
 

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Marcos Heredia Cerro · Ingeniero Informático</title>
+  <title>Marcos Heredia Cerro · Ingeniería Informática</title>
   <meta name="description" content="Portfolio y CV de Marcos Heredia Cerro, estudiante de 4º de Ingeniería Informática (Tecnologías de la Información) en la ESI de la UCLM. Disponible para prácticas.">
   <meta name="author" content="Marcos Heredia Cerro">
   <meta name="theme-color" content="#07110F">
@@ -11,7 +11,7 @@
 
   <!-- Open Graph / LinkedIn -->
   <meta property="og:type" content="profile">
-  <meta property="og:title" content="Marcos Heredia Cerro · Ingeniero Informático">
+  <meta property="og:title" content="Marcos Heredia Cerro · Ingeniería Informática">
   <meta property="og:description" content="Estudiante de 4º de Ingeniería Informática en la UCLM. Trayectoria, proyectos y CV.">
   <meta property="og:url" content="https://marcosshc.github.io/mi-cv/">
   <meta property="og:image" content="https://marcosshc.github.io/mi-cv/assets/img/og-image.jpg">
@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;800;900&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="assets/img/hero-front.webp" imagesrcset="assets/img/hero-front-640.webp 640w, assets/img/hero-front.webp 1086w" imagesizes="(max-width: 700px) 95vw, 50vw" fetchpriority="high">
-  <link rel="stylesheet" href="css/styles.css?v=202611301929">
+  <link rel="stylesheet" href="css/styles.css?v=202612282010">
   <script>
     (function () {
       var d = document.documentElement;
@@ -124,7 +124,7 @@
 
 
       <div class="hero__meta">
-        <p class="hero__kicker"><span class="pulse" aria-hidden="true"></span><span data-bind="hero.kicker">Disponible para prácticas · 2027</span></p>
+        <p class="hero__kicker"><span class="pulse" aria-hidden="true"></span><span data-bind="hero.kicker">Prácticas · desde septiembre 2027</span></p>
         <p class="hero__headline" data-bind="hero.headline">Ingeniero informático en formación, rama de Tecnologías de la Información.</p>
         <ul class="hero__hl" data-highlights></ul>
       </div>
@@ -134,9 +134,9 @@
         <a class="btn btn--ghost" href="#cv"><span>Ir al CV</span></a>
       </div>
 
-      <a class="hero__badge" href="#contacto" aria-label="Disponible para prácticas en 2027: ir a contacto">
+      <a class="hero__badge" href="#contacto" aria-label="Disponible para prácticas desde septiembre de 2027: ir a contacto">
         <svg viewBox="0 0 200 200" aria-hidden="true"><defs><path id="badge-circle" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs>
-          <text><textPath href="#badge-circle" textLength="486" lengthAdjust="spacingAndGlyphs" data-badge>DISPONIBLE · PRÁCTICAS 2027 · PROGRAMA FORTE · </textPath></text></svg>
+          <text><textPath href="#badge-circle" textLength="486" lengthAdjust="spacingAndGlyphs" data-badge>DISPONIBLE · PRÁCTICAS · SEPTIEMBRE 2027 · </textPath></text></svg>
         <span>MH<i>.</i></span>
       </a>
 
@@ -241,34 +241,33 @@
         </aside>
 
         <div class="cv__main">
-          <section class="cv-block" aria-labelledby="cvb-edu" style="--bc:#4F8CFF" data-icon="cap">
-            <h3 class="cv-block__title" id="cvb-edu"><span>01</span>Formación</h3>
-            <ol class="cv-rows" data-education></ol>
+          <section class="cv-block" aria-labelledby="cvb-goal" style="--bc:#00F0C0" data-icon="target">
+            <h3 class="cv-block__title" id="cvb-goal">Qué busco</h3>
+            <div class="goal"><p class="goal__lead" data-rich="goal.lead"></p><p class="goal__text" data-bind="goal.text"></p></div>
           </section>
-          <section class="cv-block" aria-labelledby="cvb-exp" style="--bc:#00F0C0" data-icon="briefcase">
-            <h3 class="cv-block__title" id="cvb-exp"><span>02</span>Experiencia</h3>
+          <section class="cv-block" aria-labelledby="cvb-exp" style="--bc:#4F8CFF" data-icon="briefcase" hidden>
+            <h3 class="cv-block__title" id="cvb-exp">Experiencia</h3>
             <div data-experience></div>
           </section>
-          <section class="cv-block" aria-labelledby="cvb-next" style="--bc:#B794F6" data-icon="rocket">
-            <h3 class="cv-block__title" id="cvb-next"><span>03</span>Próximos pasos</h3>
-            <ol class="next" data-next></ol>
-          </section>
           <section class="cv-block" aria-labelledby="cvb-skills" style="--bc:#FFB547" data-icon="code">
-            <h3 class="cv-block__title" id="cvb-skills"><span>04</span>Skills técnicas</h3>
+            <h3 class="cv-block__title" id="cvb-skills">Skills técnicas</h3>
             <p class="skills__legend" aria-hidden="true">
               <span><i class="meter" data-lv="3"><b></b><b></b><b></b></i>Avanzado</span>
               <span><i class="meter" data-lv="2"><b></b><b></b><b></b></i>Intermedio-alto</span>
-              <span><i class="meter" data-lv="1"><b></b><b></b><b></b></i>Intermedio</span>
             </p>
             <div class="skills" data-skills></div>
           </section>
           <section class="cv-block" aria-labelledby="cvb-soft" style="--bc:#FF5DA2" data-icon="users">
-            <h3 class="cv-block__title" id="cvb-soft"><span>05</span>Soft skills</h3>
+            <h3 class="cv-block__title" id="cvb-soft">Cómo trabajo</h3>
             <ul class="softs" data-softs></ul>
           </section>
           <section class="cv-block" aria-labelledby="cvb-lang" style="--bc:#6EE7FF" data-icon="globe">
-            <h3 class="cv-block__title" id="cvb-lang"><span>06</span>Idiomas</h3>
+            <h3 class="cv-block__title" id="cvb-lang">Idiomas</h3>
             <div class="langs" data-languages></div>
+          </section>
+          <section class="cv-block" aria-labelledby="cvb-life" style="--bc:#FF8A65" data-icon="dumbbell">
+            <h3 class="cv-block__title" id="cvb-life">Más allá del código</h3>
+            <ul class="next" data-personal></ul>
           </section>
         </div>
       </div>
@@ -336,11 +335,11 @@
   <!-- Ficha de proyecto a pantalla completa (se rellena desde data.js) -->
   <div class="case" id="case" role="dialog" aria-modal="true" aria-labelledby="case-title" hidden data-lenis-prevent></div>
 
-  <script src="data.js?v=202611301929" defer></script>
+  <script src="data.js?v=202612282010" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
   <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
-  <script src="js/boot.js?v=202611301929" defer></script>
-  <script src="js/main.js?v=202611301929" defer></script>
+  <script src="js/boot.js?v=202612282010" defer></script>
+  <script src="js/main.js?v=202612282010" defer></script>
 </body>
 </html>

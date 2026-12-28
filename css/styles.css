@@ -1810,3 +1810,28 @@ html.anim .loader.boot { display: block; background: transparent; }
   .journey--h .today-gate span { flex-direction: column; gap: .55rem; }
   .journey--h .today-gate b { font-size: 1.15rem; }
 }
+
+/* ==========================================================================
+   Revisión de la profesora: objetivo, bloque personal y sello sin tapar nada
+   ========================================================================== */
+.goal { padding: clamp(1.5rem, 3vw, 2.6rem); border-radius: 18px; border: 1px solid rgb(var(--acc-rgb) / .28); background: linear-gradient(120deg, rgb(var(--acc-rgb) / .1), rgb(var(--acc-rgb) / .02) 60%); }
+.goal__lead { margin: 0; max-width: 34ch; font: 800 clamp(1.45rem, 2.7vw, 2.5rem)/1.14 var(--f-display); letter-spacing: -.03em; text-wrap: balance; }
+.goal__lead em { font: italic 400 1.08em/1 var(--f-serif); letter-spacing: -.01em; color: var(--acc); }
+.goal__text { margin: 1.1rem 0 0; max-width: 72ch; color: rgb(228 236 232 / .78); font-size: 1.05rem; line-height: 1.6; }
+.cv-block[hidden] { display: none; }
+.cv__main > .cv-block[aria-labelledby="cvb-lang"] { padding-bottom: clamp(2.2rem, 5vh, 3.4rem); margin-bottom: clamp(2.2rem, 5vh, 3.4rem); }
+.cv__main > .cv-block[aria-labelledby="cvb-lang"]::after { display: block; }
+/* Sello: sobre los botones, lejos del nombre; en móvil no cabe sin tapar texto */
+.hero__badge { top: auto; bottom: calc(clamp(28px, 6vh, 64px) + 62px); width: 128px; }
+@media (max-width: 1100px), (max-height: 760px) { .hero__badge { display: none; } }
+@media (min-width: 1000px) {
+  .goal { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(2rem, 4vw, 4rem); align-items: center; }
+  .goal__text { margin: 0; padding-left: clamp(1.5rem, 2.5vw, 2.5rem); border-left: 1px solid rgb(var(--acc-rgb) / .28); }
+}
+@media (max-width: 700px) {
+  .hero__hl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: .8rem .7rem; }
+  .hero__hl li { padding: 0 .55rem; align-content: start; }
+  .hero__hl b { font-size: .95rem; }
+  .hero__hl span { font-size: .68rem; }
+  .contact__title { font-size: 12.2vw; }
+}

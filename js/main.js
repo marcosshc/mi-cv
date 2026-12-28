@@ -118,8 +118,8 @@
       const xp = el("div", "xp");
       xp.setAttribute("aria-hidden", "true");
       const xpBar = el("i");
-      xpBar.style.setProperty("--p", ((i + 1) / chaptersData.length).toFixed(3));
-      xp.append(el("span", null, "Progreso"), xpBar, el("span", null, `${Math.round(((i + 1) / chaptersData.length) * 100)}%`));
+      xpBar.style.setProperty("--p", ((i + 1) / (chaptersData.length + 1)).toFixed(3));
+      xp.append(el("span", null, "Progreso"), xpBar, el("span", null, `${Math.round(((i + 1) / (chaptersData.length + 1)) * 100)}%`));
       const fut = el("p", "chapter__future");
       fut.append(el("span", "pulse"), "Próximo paso · aún por conseguir");
       body.append(idx, h, el("p", "chapter__text", c.text), c.future ? fut : xp);
@@ -249,37 +249,19 @@
     d.append(el("dt", null, f.label), el("dd", null, f.value));
     facts && facts.append(d);
   });
-  const edu = $("[data-education]");
-  (SITE.education || []).forEach((e) => {
-    const li = el("li");
-    const box = el("div");
-    box.append(el("h4", null, e.title), el("p", null, e.place));
-    li.append(el("time", null, e.period), box);
-    edu && edu.append(li);
-  });
+  // Experiencia: el bloque aparece solo cuando haya algo en data.js
   const exp = $("[data-experience]");
-  if (exp) {
-    if ((SITE.experience || []).length) {
-      const ol = el("ol", "cv-rows");
-      SITE.experience.forEach((e) => {
-        const li = el("li");
-        const box = el("div");
-        box.append(el("h4", null, e.title), el("p", null, e.place));
-        li.append(el("time", null, e.period), box);
-        ol.append(li);
-      });
-      exp.append(ol);
-    } else {
-      const box = el("div", "cv-empty");
-      const txt = el("div");
-      const sub = el("span", null, "Si tu empresa tiene un hueco, ");
-      const a = el("a", null, "hablemos");
-      a.href = "#contacto";
-      sub.append(a, ".");
-      txt.append(el("strong", null, "Abierto a prácticas y al programa FORTE · 2027"), sub);
-      box.append(el("span", "pulse"), txt);
-      exp.append(box);
-    }
+  if (exp && (SITE.experience || []).length) {
+    const ol = el("ol", "cv-rows");
+    SITE.experience.forEach((e) => {
+      const li = el("li");
+      const box = el("div");
+      box.append(el("h4", null, e.title), el("p", null, e.place));
+      li.append(el("time", null, e.period), box);
+      ol.append(li);
+    });
+    exp.append(ol);
+    exp.closest(".cv-block").hidden = false;
   }
   // Iconos de trazo (24×24) para grupos, soft skills y próximos pasos
   const ICONS = {
@@ -304,6 +286,8 @@
     calendar: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
     target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>',
     car: '<path d="M5 16V11l2-5h10l2 5v5"/><path d="M3 16h18v3H3z"/><circle cx="7.5" cy="13" r="1"/><circle cx="16.5" cy="13" r="1"/>',
+    dumbbell: '<path d="M6.5 6v12M3.5 9v6M17.5 6v12M20.5 9v6M6.5 12h11"/>',
+    leaf: '<path d="M5 19C4 10 9 4 20 4c0 11-6 16-15 15z"/><path d="M5 19c3-5 6-8 10-10"/>',
     layers: '<path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/>',
   });
   const icon = (name, color) => {
@@ -320,22 +304,22 @@
     if (t && !t.querySelector(".ico")) t.prepend(icon(b.dataset.icon, getComputedStyle(b).getPropertyValue("--bc").trim()));
   });
   // Datos clave con icono
-  const FACT_ICONS = [[/ubica/i, "pin"], [/dispon/i, "calendar"], [/objetiv/i, "target"], [/carn/i, "car"], [/área|area/i, "layers"]];
+  const FACT_ICONS = [[/ubica/i, "pin"], [/formaci/i, "cap"], [/dispon/i, "calendar"], [/objetiv/i, "target"], [/carn/i, "car"], [/área|area/i, "layers"]];
   $$("[data-facts] > div").forEach((d) => {
     const lab = d.querySelector("dt").textContent;
     const m = FACT_ICONS.find(([re]) => re.test(lab));
     d.prepend(icon(m ? m[1] : "target", "#07110F"));
   });
 
-  const nextEl = $("[data-next]");
-  (SITE.nextSteps || []).forEach((n) => {
-    if (!nextEl) return;
+  const personalEl = $("[data-personal]");
+  (SITE.personal || []).forEach((n) => {
+    if (!personalEl) return;
     const li = el("li", "next__item");
     li.style.setProperty("--c", n.color);
     const box = el("div");
-    box.append(el("time", null, n.period), el("h4", null, n.title), el("p", null, n.text));
+    box.append(el("h4", null, n.name), el("p", null, n.text));
     li.append(icon(n.icon, n.color), box);
-    nextEl.append(li);
+    personalEl.append(li);
   });
 
   const lvl = (l) => (/^avanzado/i.test(l) ? 3 : /alto/i.test(l) ? 2 : 1);

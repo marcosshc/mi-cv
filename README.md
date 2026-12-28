@@ -33,7 +33,7 @@ python tools/servidor.py
 y abre http://localhost:8765 (sin caché: siempre ves lo último)
 
 ## Desplegar
-Repo `mi-cv` (privado de momento). Para publicarlo: hazlo público → Settings → Pages → rama `main`, carpeta raíz. Quedará en https://marcosshc.github.io/mi-cv/
+GitHub Pages desde la rama `main`: cada push se publica solo en https://marcosshc.github.io/mi-cv/
 
 ## Bitácora
 | Fase | Contenido | Estado |
