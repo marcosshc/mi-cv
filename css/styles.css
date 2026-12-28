@@ -1835,3 +1835,8 @@ html.anim .loader.boot { display: block; background: transparent; }
   .hero__hl span { font-size: .68rem; }
   .contact__title { font-size: 12.2vw; }
 }
+
+/* Proyectos con varias redes: enlaces compactos */
+.pcard__link--net { padding: .62rem .85rem; font-size: .74rem; }
+.pcard__foot:has(.pcard__link--net) { gap: .6rem; }
+.pcard__num { padding: .5em .6em; border-radius: 6px; background: rgba(7, 17, 15, .82); }

@@ -10,7 +10,7 @@
     ["Cargando perfil · Marcos Heredia Cerro", "ok"],
     ["Ingeniería Informática · ESI-UCLM · 4º", "ok"],
     ["Proyectos: Balonmano · Trenox · Bicis", "3/3"],
-    ["Trenox: 18,8K seguidores · 3,8M visualizaciones", "ok"],
+    ["Trenox: 23,3K seguidores · 4,4M visualizaciones", "ok"],
     ["Stack: Java · React · Spring · SQL · IA", "ok"],
     ["Disponible: prácticas · septiembre 2027", "ok"],
     ["Compilando ambición", "100%"],

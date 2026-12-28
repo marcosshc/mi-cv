@@ -8,6 +8,8 @@
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const get = (obj, path) => path.split(".").reduce((o, k) => (o ? o[k] : undefined), obj);
   const root = document.documentElement;
+  // Enlaces de un proyecto: varios (links) o uno solo (link)
+  const projectLinks = (p) => p.links || (p.link ? [{ label: p.linkLabel || "Ver proyecto", url: p.link }] : []);
   const el = (tag, cls, text) => {
     const n = document.createElement(tag);
     if (cls) n.className = cls;
@@ -205,13 +207,13 @@
     const tags = el("ul", "tags");
     (p.tags || []).forEach((t) => tags.append(el("li", null, t)));
     const foot = el("div", "pcard__foot");
-    if (p.link) {
-      const a = el("a", "pcard__link");
-      a.href = p.link; a.target = "_blank"; a.rel = "noopener";
-      a.append(p.linkLabel || "Ver proyecto", el("i", null, "↗"));
-      a.setAttribute("aria-label", `${p.linkLabel || "Ver proyecto"}: ${p.name} (se abre en otra pestaña)`);
+    projectLinks(p).forEach(({ label, url }, k, all) => {
+      const a = el("a", all.length > 1 ? "pcard__link pcard__link--net" : "pcard__link");
+      a.href = url; a.target = "_blank"; a.rel = "noopener";
+      a.append(label, el("i", null, "↗"));
+      a.setAttribute("aria-label", `${label}: ${p.name} (se abre en otra pestaña)`);
       foot.append(a);
-    }
+    });
     if (p.slug) {
       const open = el("button", "pcard__open");
       open.type = "button";
@@ -470,7 +472,7 @@
     react: "React", typescript: "TypeScript", vite: "Vite", tailwindcss: "Tailwind", supabase: "Supabase",
     postgresql: "PostgreSQL", stripe: "Stripe", vercel: "Vercel", python: "Python", linux: "Linux",
     gnubash: "Bash", git: "Git", openjdk: "Java 21", springboot: "Spring Boot", angular: "Angular", mysql: "MySQL",
-    youtube: "YouTube Shorts", tiktok: "TikTok", instagram: "Instagram Reels",
+    youtube: "YouTube", tiktok: "TikTok", instagram: "Instagram",
   };
   const caseEl = $("#case");
   const projects = (SITE.projects || []).filter((p) => p.slug);
@@ -514,10 +516,10 @@
     p.name.split(" ").forEach((w, k, arr) => { const s = el("span", "cx-w", w); h.append(s); if (k < arr.length - 1) h.append(" "); });
     const sub = el("p", "cx-hero__sub"); richInto(sub, p.headline || "");
     const ctas = el("div", "cx-hero__cta");
-    if (p.link) {
-      const a = el("a", "btn btn--primary cx-btn"); a.href = p.link; a.target = "_blank"; a.rel = "noopener";
-      a.append(el("span", null, `${p.linkLabel || "Ver proyecto"} ↗`)); ctas.append(a);
-    }
+    projectLinks(p).forEach(({ label, url }) => {
+      const a = el("a", "btn btn--primary cx-btn"); a.href = url; a.target = "_blank"; a.rel = "noopener";
+      a.append(el("span", null, `${label} ↗`)); ctas.append(a);
+    });
     const toGal = el("button", "btn btn--ghost"); toGal.type = "button"; toGal.dataset.scroll = "gal";
     toGal.append(el("span", null, "Ver galería ↓")); ctas.append(toGal);
     if (p.logo) { const bl = el("img", "cx-hero__brand"); bl.src = p.logo; bl.alt = `Logo de ${p.name}`; txt.append(bl); }
@@ -531,7 +533,7 @@
 
     const stageWrap = el("div", "cx-hero__mock"); stageWrap.setAttribute("aria-hidden", "true");
     const mock = el("div", "cx-mock");
-    const bar = el("div", "cx-mock__bar"); bar.append(el("i"), el("i"), el("i"), el("span", null, p.link ? p.link.replace(/^https?:\/\//, "") : `${p.slug}.local`));
+    const bar = el("div", "cx-mock__bar"); bar.append(el("i"), el("i"), el("i"), el("span", null, projectLinks(p).length ? projectLinks(p)[0].url.replace(/^https?:\/\/(www\.)?/, "") : `${p.slug}.local`));
     const mi = el("img"); const s0 = imgSet(p.image); mi.src = s0[1]; mi.alt = "";
     mock.append(bar, mi);
     stageWrap.append(mock);
